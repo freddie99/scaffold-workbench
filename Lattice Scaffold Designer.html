@@ -1768,22 +1768,43 @@
     }
 
     .sel-chk {
-      width: auto;
-      margin: 3px 2px 0 0;
+      width: 16px;
+      height: 16px;
+      margin: 2px 3px 0 0;
       cursor: pointer;
+      flex-shrink: 0;
       accent-color: var(--acc)
     }
 
+    .grp-chk {
+      width: 15px;
+      height: 15px;
+      margin: 0 2px 0 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      accent-color: var(--acc)
+    }
+
+    .paper-card.selected {
+      border-color: var(--acc);
+      background: color-mix(in srgb, var(--acc) 7%, var(--bg));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 35%, transparent)
+    }
+
     .bulk-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 20;
       display: flex;
       gap: 7px;
       align-items: center;
       flex-wrap: wrap;
-      padding: 8px 11px;
+      padding: 9px 12px;
       margin: 0 0 11px;
       border-radius: 9px;
-      background: color-mix(in srgb, var(--acc) 10%, var(--panel));
-      border: 1px solid color-mix(in srgb, var(--acc) 38%, var(--line))
+      background: color-mix(in srgb, var(--acc) 12%, var(--panel));
+      border: 1px solid color-mix(in srgb, var(--acc) 45%, var(--line));
+      box-shadow: 0 6px 18px rgba(0, 0, 0, .12)
     }
 
     .bulk-bar[hidden] {
@@ -1794,6 +1815,16 @@
       width: auto;
       padding: 4px 7px;
       font-size: 12px
+    }
+
+    .act.danger {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff
+    }
+
+    .act.danger:hover {
+      filter: brightness(.92)
     }
 
     .pdf-link {
@@ -2733,7 +2764,7 @@
           <button type="button" class="act ghost sm" id="r_bulkNlmOn">✓ NotebookLM</button>
           <button type="button" class="act ghost sm" id="r_bulkNlmOff">− NotebookLM</button>
           <button type="button" class="act ghost sm" id="r_bulkRis">Export .ris</button>
-          <button type="button" class="act ghost sm" id="r_bulkDel">Delete</button>
+          <button type="button" class="act danger sm" id="r_bulkDel">Delete selected</button>
           <button type="button" class="act ghost sm" id="r_bulkClear">Clear</button>
         </div>
         <div id="r_paperList" class="paper-list"></div>
@@ -4954,6 +4985,7 @@
       const openDrawers = new Set();
       const collapsedGroups = new Set();
       const selectedIds = new Set();
+      let lastSelectedId = null;
 
       function emptyExtract() {
         return { system: '', cells: '', doseMech: '', finding: '' };
@@ -5554,7 +5586,10 @@
         const bar = $('r_bulkBar');
         const n = selectedIds.size;
         bar.hidden = n === 0;
-        if (n > 0) $('r_bulkCount').textContent = `${n} selected`;
+        if (n > 0) {
+          $('r_bulkCount').textContent = `${n} selected`;
+          $('r_bulkDel').textContent = `Delete selected (${n})`;
+        }
         const allShownSelected = shown.length > 0 && shown.every(p => selectedIds.has(p.id));
         $('r_selAllBtn').textContent = allShownSelected ? 'Deselect all' : `Select all (${shown.length})`;
       }
@@ -5585,7 +5620,7 @@
         const catOpts = cats.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
         const pdf = pdfLinksFor(p);
 
-        return `<article class="paper-card ${citable ? 'citable' : 'flagged'}${density === 'compact' ? ' compact' : ''}${isOpen ? ' drawer-open' : ''}" data-pid="${esc(p.id)}">` +
+        return `<article class="paper-card ${citable ? 'citable' : 'flagged'}${density === 'compact' ? ' compact' : ''}${isOpen ? ' drawer-open' : ''}${isSel ? ' selected' : ''}" data-pid="${esc(p.id)}">` +
           '<div class="paper-head">' +
           '<div class="paper-title-wrap">' +
           `<input type="checkbox" class="sel-chk" data-act="sel"${isSel ? ' checked' : ''} aria-label="Select paper">` +
@@ -5782,10 +5817,12 @@
         let runningIdx = 0;
         listEl.innerHTML = groups.map(g => {
           const isCol = collapsedGroups.has(g.key);
+          const grpAllSel = g.items.length > 0 && g.items.every(p => selectedIds.has(p.id));
           const cardsHtml = g.items.map(p => renderPaperCardHtml(p, ++runningIdx, cutoff, cutShort, style, cats)).join('');
           return `<section class="r-group${isCol ? ' collapsed' : ''}" data-gkey="${esc(g.key)}" style="border-left:3px solid ${esc(g.color)}">` +
             '<div class="r-group-head" data-gtoggle="1">' +
             '<div class="r-group-title">' +
+            `<input type="checkbox" class="grp-chk" data-gsel="${esc(g.key)}"${grpAllSel ? ' checked' : ''} title="Select all papers in ${esc(g.title)}" aria-label="Select all papers in ${esc(g.title)}">` +
             `<span class="r-group-chev">${isCol ? '▸' : '▾'}</span>` +
             `<span class="cat-dot" style="background:${esc(g.color)}"></span>` +
             `<span class="r-group-name">${esc(g.title)}</span>` +
@@ -5991,6 +6028,42 @@
 
       // Event delegation for paper cards & group headers
       $('r_paperList').addEventListener('click', e => {
+        const gSel = e.target.closest('[data-gsel]');
+        if (gSel) {
+          e.stopPropagation();
+          const grp = lastRenderedGroups.find(g => g.key === gSel.dataset.gsel);
+          if (!grp) return;
+          if (gSel.checked) { for (const p of grp.items) selectedIds.add(p.id); }
+          else { for (const p of grp.items) selectedIds.delete(p.id); }
+          renderResearch();
+          return;
+        }
+        const selBox = e.target.closest('[data-act="sel"]');
+        if (selBox) {
+          const card = selBox.closest('[data-pid]');
+          if (!card) return;
+          const pid = card.dataset.pid;
+          if (e.shiftKey && lastSelectedId && lastSelectedId !== pid) {
+            const ordered = lastRenderedGroups.length
+              ? lastRenderedGroups.flatMap(g => g.items)
+              : getFilteredPapers();
+            const i1 = ordered.findIndex(x => x.id === lastSelectedId);
+            const i2 = ordered.findIndex(x => x.id === pid);
+            if (i1 !== -1 && i2 !== -1) {
+              const [lo, hi] = i1 < i2 ? [i1, i2] : [i2, i1];
+              for (let i = lo; i <= hi; i++) {
+                if (selBox.checked) selectedIds.add(ordered[i].id);
+                else selectedIds.delete(ordered[i].id);
+              }
+            }
+          } else {
+            if (selBox.checked) selectedIds.add(pid);
+            else selectedIds.delete(pid);
+          }
+          lastSelectedId = pid;
+          renderResearch();
+          return;
+        }
         const gCopy = e.target.closest('[data-gcopy]');
         if (gCopy) {
           e.stopPropagation();
@@ -6045,18 +6118,14 @@
       });
 
       $('r_paperList').addEventListener('change', e => {
+        if (e.target.closest('[data-gsel]')) return;
         const el = e.target.closest('[data-act]');
-        if (!el) return;
+        if (!el || el.dataset.act === 'sel') return;
         const card = el.closest('[data-pid]');
         if (!card) return;
         const p = papers.find(x => x.id === card.dataset.pid);
         if (!p) return;
-        if (el.dataset.act === 'sel') {
-          if (el.checked) selectedIds.add(p.id);
-          else selectedIds.delete(p.id);
-          renderBulkBar(getFilteredPapers());
-          renderMatrix();
-        } else if (el.dataset.act === 'type') {
+        if (el.dataset.act === 'type') {
           p.sourceType = el.value;
           savePapers(); renderResearch();
         } else if (el.dataset.act === 'status') {
