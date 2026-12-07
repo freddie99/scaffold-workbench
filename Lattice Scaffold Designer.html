@@ -2100,10 +2100,12 @@
       <fieldset>
         <legend>Import &amp; Add Papers</legend>
         <div class="actions" style="margin-top:4px">
-          <button type="button" class="act" id="r_importRisBtn">Import .ris file</button>
+          <button type="button" class="act" id="r_loadStarter">Load starter papers</button>
+          <button type="button" class="act ghost" id="r_importRisBtn">Import .ris file…</button>
           <input type="file" id="r_risFile" accept=".ris,.txt" hidden>
         </div>
-        <p class="hint" style="margin-top:6px">Load any <code>.ris</code> export (PubMed, Scopus, Zotero, or local literature alerts). Duplicates by DOI or title are skipped automatically.</p>
+        <div id="r_starterMsg" class="msg"></div>
+        <p class="hint" style="margin-top:6px"><strong>First time?</strong> Click <strong>Load starter papers</strong> for an instant baseline of public peer-reviewed papers (&ge; Dec 2023), or import any <code>.ris</code> export from PubMed, Scopus, or Zotero. Duplicates are skipped automatically.</p>
         <label class="sel" style="margin-top:10px">Quick add by DOI (Crossref)
           <div class="r-doi-row">
             <input id="r_doiIn" type="text" placeholder="10.1016/... or https://doi.org/...">
@@ -2233,6 +2235,7 @@
   </main>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="starter_papers.js"></script>
   <script>
     {
       const $ = id => document.getElementById(id);
@@ -4791,13 +4794,18 @@
 
         const listEl = $('r_paperList');
         if (papers.length === 0) {
+          const starter = Array.isArray(window.__STARTER_PAPERS) ? window.__STARTER_PAPERS : [];
+          const starterBtnHtml = starter.length
+            ? `<div style="margin:10px 0 12px"><button type="button" class="act" data-act="loadStarter">Load ${starter.length} Starter Papers (First-Time Setup)</button></div>`
+            : '';
           listEl.innerHTML =
             '<div class="r-onboard">' +
-            '<strong>Your private local library is empty.</strong>' +
+            '<strong>Welcome — your private local library is ready.</strong>' +
+            starterBtnHtml +
             '<ol>' +
-            '<li>Click <strong>Import .ris file</strong> on the left to load a literature export (for example <code>Literature_Audit.ris</code> or a Zotero/PubMed export), <em>or</em> paste any DOI to auto-fetch metadata from Crossref.</li>' +
-            '<li>Verify the <strong>Primary</strong> and <strong>&ge; cutoff</strong> badges, mark papers uploaded to <strong>NotebookLM</strong>, and add private chapter notes.</li>' +
-            '<li>Copy <strong>Harvard / Vancouver / APA</strong> references straight into your thesis, or export <strong>.ris</strong> to Zotero anytime.</li>' +
+            '<li>Click <strong>Load starter papers</strong> above to populate the baseline peer-reviewed primary literature (&ge; Dec 2023) in 1 click, <em>or</em> use <strong>Import .ris file…</strong> / DOI lookup on the left.</li>' +
+            '<li>Verify the <strong>Primary</strong> and <strong>&ge; cutoff</strong> badges, mark papers uploaded to <strong>NotebookLM</strong>, and add private chapter notes (stored in this browser only).</li>' +
+            '<li>Copy <strong>Harvard / Vancouver / APA</strong> references straight into your thesis, export <strong>.ris</strong> to Zotero, or save a 4-tab <strong>.json</strong> backup anytime.</li>' +
             '</ol>' +
             '</div>';
           return;
@@ -4887,6 +4895,7 @@
       $('r_paperList').addEventListener('click', e => {
         const btn = e.target.closest('[data-act]');
         if (!btn) return;
+        if (btn.dataset.act === 'loadStarter') { loadStarterPack(); return; }
         const card = btn.closest('[data-pid]');
         if (!card) return;
         const p = papers.find(x => x.id === card.dataset.pid);
@@ -4989,6 +4998,49 @@
         const md = notes.map(n => `## ${n.title}\n\n${n.body}`).join('\n\n---\n\n') + '\n';
         copyText(md, $('r_noteMsg'), `Copied all ${notes.length} notes as Markdown.`);
       });
+
+      // 1-click First-Time Starter Pack loader (public peer-reviewed literature bundle)
+      function loadStarterPack() {
+        const raw = Array.isArray(window.__STARTER_PAPERS) ? window.__STARTER_PAPERS : [];
+        if (!raw.length) {
+          $('r_starterMsg').textContent = 'Starter bundle (starter_papers.js) not found alongside this HTML. Use "Import .ris file…" instead.';
+          return;
+        }
+        const today = new Date().toISOString().slice(0, 10);
+        const incoming = raw.map(item => ({
+          id: uid('p'),
+          title: String(item.title || 'Untitled').trim(),
+          authors: Array.isArray(item.authors) ? item.authors.slice() : [],
+          date: normalizeDate(item.date),
+          journal: String(item.journal || '').trim(),
+          volume: String(item.volume || ''),
+          issue: String(item.issue || ''),
+          pages: String(item.pages || ''),
+          doi: cleanDoi(item.doi),
+          url: item.url || (item.doi ? 'https://doi.org/' + cleanDoi(item.doi) : ''),
+          abstract: String(item.abstract || '').trim(),
+          tags: Array.isArray(item.tags) ? item.tags.slice() : [],
+          notes: '',
+          sourceType: item.sourceType || inferSourceType(item.title, item.journal, item.doi, item.url, 'JOUR'),
+          inNotebookLM: false,
+          starred: false,
+          addedAt: today
+        }));
+        const { added, skipped } = mergePapers(incoming);
+        const msg = added
+          ? `Loaded ${added} starter paper${added === 1 ? '' : 's'} into your private browser library` + (skipped ? ` (${skipped} already present).` : '.')
+          : `All ${skipped} starter papers are already in your library (your notes & tags were untouched).`;
+        $('r_starterMsg').textContent = msg;
+        $('r_libMsg').textContent = msg;
+      }
+
+      const starterCount = Array.isArray(window.__STARTER_PAPERS) ? window.__STARTER_PAPERS.length : 0;
+      if (starterCount > 0) {
+        $('r_loadStarter').textContent = `Load ${starterCount} starter papers`;
+      } else {
+        $('r_loadStarter').hidden = true;
+      }
+      $('r_loadStarter').addEventListener('click', loadStarterPack);
 
       // Import .ris file
       $('r_importRisBtn').addEventListener('click', () => $('r_risFile').click());
