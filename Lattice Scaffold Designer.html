@@ -1460,6 +1460,313 @@
       color: var(--mute)
     }
 
+    /* Tab 4 Organization UI: Sub-view tabs, Category pills, Group headers, Compact cards */
+    .r-subtabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center
+    }
+
+    .r-subtab {
+      font: 600 13px "IBM Plex Sans", sans-serif;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--mute);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .r-subtab:hover {
+      border-color: var(--ink);
+      color: var(--ink)
+    }
+
+    .r-subtab.on {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff
+    }
+
+    .cat-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 0 0 10px
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font: 500 12.5px "IBM Plex Sans", sans-serif;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all .15s
+    }
+
+    .cat-pill:hover {
+      border-color: var(--ink)
+    }
+
+    .cat-pill.on {
+      border-color: var(--acc);
+      background: color-mix(in srgb, var(--acc) 12%, var(--panel));
+      font-weight: 600
+    }
+
+    .cat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0
+    }
+
+    .cat-cnt {
+      font: 600 11px "IBM Plex Mono", monospace;
+      padding: 0 5px;
+      border-radius: 99px;
+      background: var(--soft);
+      color: var(--mute)
+    }
+
+    .cat-del {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 13px;
+      line-height: 1
+    }
+
+    .cat-del:hover {
+      color: var(--bad)
+    }
+
+    .new-cat-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 9px 11px;
+      margin: 0 0 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--line)
+    }
+
+    .new-cat-bar[hidden] {
+      display: none
+    }
+
+    .new-cat-bar input[type=text] {
+      flex: 1 1 180px;
+      padding: 5px 8px;
+      font-size: 13px
+    }
+
+    .new-cat-bar select {
+      width: auto;
+      padding: 5px 8px;
+      font-size: 12.5px
+    }
+
+    .r-orgbar {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      padding: 8px 10px;
+      margin: 0 0 12px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--line)
+    }
+
+    .r-orgbar .org-left,
+    .r-orgbar .org-right {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap
+    }
+
+    .r-orgbar label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--mute);
+      font-weight: 500
+    }
+
+    .r-orgbar select {
+      width: auto;
+      padding: 4px 8px;
+      font-size: 12.5px
+    }
+
+    .dens-seg {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--panel)
+    }
+
+    .dens-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--mute);
+      font: 500 12px "IBM Plex Sans", sans-serif;
+      padding: 4px 9px;
+      cursor: pointer
+    }
+
+    .dens-seg button.on {
+      background: var(--acc);
+      color: #fff;
+      font-weight: 600
+    }
+
+    .r-group {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+      overflow: hidden
+    }
+
+    .r-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--soft);
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: wrap
+    }
+
+    .r-group.collapsed .r-group-head {
+      border-bottom: 0
+    }
+
+    .r-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 240px
+    }
+
+    .r-group-chev {
+      font-size: 12px;
+      color: var(--mute);
+      width: 14px;
+      text-align: center
+    }
+
+    .r-group-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink)
+    }
+
+    .r-group-desc {
+      font-size: 12px;
+      color: var(--mute);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .r-group-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .r-group-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .r-group.collapsed .r-group-body {
+      display: none
+    }
+
+    .cat-sel,
+    .stat-sel {
+      font: 500 11.5px "IBM Plex Sans", sans-serif;
+      padding: 2px 7px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      cursor: pointer;
+      width: auto;
+      max-width: 195px
+    }
+
+    .stat-sel.s-reading {
+      border-color: color-mix(in srgb, #2563eb 45%, transparent);
+      color: #2563eb;
+      background: color-mix(in srgb, #2563eb 10%, var(--panel))
+    }
+
+    .stat-sel.s-cited {
+      border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+      color: var(--ok);
+      background: color-mix(in srgb, var(--ok) 11%, var(--panel))
+    }
+
+    .paper-card.compact {
+      padding: 8px 11px
+    }
+
+    .paper-card.compact .paper-title {
+      font-size: 13.5px
+    }
+
+    .paper-card.compact .paper-meta {
+      margin-top: 2px;
+      font-size: 12px
+    }
+
+    .paper-card.compact .paper-tags,
+    .paper-card.compact .paper-actions {
+      display: none
+    }
+
+    .paper-card.compact.drawer-open .paper-actions {
+      display: flex;
+      margin-top: 6px
+    }
+
+    .compact-btns {
+      display: none;
+      gap: 5px;
+      align-items: center
+    }
+
+    .paper-card.compact .compact-btns {
+      display: inline-flex
+    }
+
     @media print {
       body {
         background: #fff;
@@ -1471,8 +1778,13 @@
       .tabs-wrap,
       .syncbar,
       .privbar,
+      .r-subtabs,
+      .cat-bar,
+      .new-cat-bar,
+      .r-orgbar,
       .actions,
       .paper-actions,
+      .compact-btns,
       .note-row,
       .sim-ctrl,
       details.icp,
@@ -2127,8 +2439,9 @@
                 <option value="needs_pdf">Needs PDF check</option>
               </select></label>
             <label class="full">Journal / venue <input id="r_mJournal" type="text" placeholder="Biomaterials"></label>
+            <label>Category <select id="r_mCat"></select></label>
             <label>DOI (optional) <input id="r_mDoi" type="text" placeholder="10.xxxx/..."></label>
-            <label>Tags (comma-separated) <input id="r_mTag" type="text" placeholder="ga-bg, ch2"></label>
+            <label class="full">Tags (comma-separated) <input id="r_mTag" type="text" placeholder="ga-bg, ch2"></label>
             <label class="full">Abstract or reading notes <textarea id="r_mNotes" rows="3" placeholder="Key takeaway, assays, Ga dose..."></textarea></label>
           </div>
           <div class="actions" style="margin-top:8px">
@@ -2203,11 +2516,17 @@
           <div><b>Total papers</b><span class="num" id="r_statTot">0</span><span class="sub" id="r_statTotSub">0 shown</span></div>
           <div><b>Citable primary (&ge; cutoff)</b><span class="num" id="r_statCite">0</span><span class="sub" id="r_statCiteSub">Verified currency</span></div>
           <div><b>In NotebookLM</b><span class="num" id="r_statNlm">0</span><span class="sub" id="r_statNlmSub">Tracked PDFs</span></div>
-          <div><b>Flagged to check</b><span class="num" id="r_statFlag">0</span><span class="sub" id="r_statFlagSub">Old / review / PDF</span></div>
+          <div><b>Read &amp; cited</b><span class="num" id="r_statFlag">0</span><span class="sub" id="r_statFlagSub">0 flagged to check</span></div>
         </div>
       </div>
 
-      <div class="card">
+      <div class="r-subtabs" role="tablist" aria-label="Research view">
+        <button type="button" class="r-subtab on" id="r_viewLib">Research Library</button>
+        <button type="button" class="r-subtab" id="r_viewNotes">Private Notebook</button>
+        <button type="button" class="r-subtab" id="r_viewBoth">Show Both</button>
+      </div>
+
+      <div class="card" id="r_libCard">
         <div class="sec-h">
           <h2>Research Library</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -2215,10 +2534,49 @@
             <button type="button" class="act ghost sm" id="r_resetFilters">Reset filters</button>
           </div>
         </div>
+        <div id="r_catBar" class="cat-bar" aria-label="Categories"></div>
+        <div id="r_newCatBar" class="new-cat-bar" hidden>
+          <input id="r_newCatName" type="text" placeholder="New category name (e.g. Chapter 2 Intro, In Vivo Models)">
+          <select id="r_newCatColor" aria-label="Category colour">
+            <option value="#2563eb">Cobalt blue</option>
+            <option value="#2a7b6f">Teal</option>
+            <option value="#b93822">Terracotta</option>
+            <option value="#8b46a6">Plum</option>
+            <option value="#b4761a">Amber</option>
+            <option value="#0f766e">Emerald</option>
+            <option value="#be185d">Rose</option>
+          </select>
+          <button type="button" class="act sm" id="r_addCatBtn">Create</button>
+          <button type="button" class="act ghost sm" id="r_cancelCatBtn">Cancel</button>
+        </div>
+        <div class="r-orgbar">
+          <div class="org-left">
+            <label>Group by <select id="r_groupBy">
+                <option value="category" selected>Category</option>
+                <option value="status">Reading status</option>
+                <option value="year">Publication year</option>
+                <option value="type">Source type</option>
+                <option value="none">Flat list</option>
+              </select></label>
+            <label>Status <select id="r_fStatus">
+                <option value="all" selected>All statuses</option>
+                <option value="to_read">To read</option>
+                <option value="reading">Reading</option>
+                <option value="cited">Read &amp; cited</option>
+              </select></label>
+          </div>
+          <div class="org-right">
+            <div class="dens-seg" role="group" aria-label="View density">
+              <button type="button" id="r_densDetail" class="on">Detailed</button>
+              <button type="button" id="r_densCompact">Compact</button>
+            </div>
+            <button type="button" class="act ghost sm" id="r_toggleGroups">Collapse all</button>
+          </div>
+        </div>
         <div id="r_paperList" class="paper-list"></div>
       </div>
 
-      <div class="card">
+      <div class="card" id="r_noteCard" hidden>
         <div class="sec-h">
           <h2>Private Research Notebook</h2>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -4339,6 +4697,7 @@
       const PAPERS_KEY = 'boneResearchPapers_v1';
       const NOTES_KEY = 'boneResearchNotes_v1';
       const PREFS_KEY = 'boneResearchPrefs_v1';
+      const CATS_KEY = 'boneResearchCats_v1';
       const WORKSPACE_KEYS = [
         'latticeSettings',
         'latticeTheme',
@@ -4348,8 +4707,32 @@
         'bonePlatePlan_v1',
         PAPERS_KEY,
         NOTES_KEY,
-        PREFS_KEY
+        PREFS_KEY,
+        CATS_KEY
       ];
+
+      const DEFAULT_CATEGORIES = [
+        { id: 'ga_bg', name: 'Gallium & Bioactive Glass', color: '#b93822', desc: 'Ga³⁺ release, bioactivity & antibacterial glass', builtin: true },
+        { id: 'gellan_comp', name: 'Gellan Gum, HA & BG', color: '#2a7b6f', desc: 'Hydrogel matrices, crosslinking & ceramic composites', builtin: true },
+        { id: 'osteosarcoma', name: 'Osteosarcoma Models', color: '#8b46a6', desc: 'Bone tumor lines & anti-cancer scaffolds', builtin: true },
+        { id: 'tpms_3d', name: '3D TPMS & Lattices', color: '#2563eb', desc: 'Gyroid / Diamond / Schwarz P printing & mechanics', builtin: true },
+        { id: 'methods', name: 'Methods & Standards', color: '#b4761a', desc: 'ASTM / ISO protocols, ICP-OES, rheology & assays', builtin: true },
+        { id: 'uncat', name: 'Uncategorized', color: '#64748b', desc: 'Inbox — assign a category', builtin: true }
+      ];
+
+      const STATUS_META = {
+        to_read: { label: 'To read', color: '#64748b' },
+        reading: { label: 'Reading', color: '#2563eb' },
+        cited: { label: 'Read & cited', color: '#1f6f4a' }
+      };
+
+      const TYPE_META = {
+        primary: { label: 'Primary research', color: '#1f6f4a' },
+        review: { label: 'Reviews', color: '#b4761a' },
+        thesis: { label: 'Theses', color: '#8b46a6' },
+        preprint: { label: 'Preprints', color: '#d97706' },
+        needs_pdf: { label: 'Needs PDF check', color: '#b42318' }
+      };
 
       const DEFAULT_NOTES = [
         {
@@ -4383,7 +4766,39 @@
 
       let papers = [];
       let notes = [];
+      let customCats = [];
+      let activeCat = 'all';
+      let density = 'detail';
+      let viewMode = 'lib';
       const openDrawers = new Set();
+      const collapsedGroups = new Set();
+
+      function allCategories() {
+        return [...DEFAULT_CATEGORIES.slice(0, -1), ...customCats, DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1]];
+      }
+
+      function catById(id) {
+        return allCategories().find(c => c.id === id) || DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1];
+      }
+
+      function inferCategory(p) {
+        const tags = (p.tags || []).map(t => String(t).toLowerCase());
+        if (tags.some(t => t === 'gellan-osteosarcoma' || t === 'gg_osteosarcoma')) return 'osteosarcoma';
+        if (tags.some(t => t === 'ga-bioglass' || t === 'ga_bg_osteosarcoma' || t === 'gellan-gallium' || t === 'novelty_gg_ga')) return 'ga_bg';
+        if (tags.some(t => t === 'gellan-ha' || t === 'gellan-bioglass' || t === 'gg_ha_bone' || t === 'gg_bg')) return 'gellan_comp';
+        if (tags.some(t => t === 'tpms-lattice' || t === 'tpms_gyroid_bone')) return 'tpms_3d';
+        const hay = `${p.title || ''} ${tags.join(' ')}`.toLowerCase();
+        if (/\b(osteosarcoma|mg-?63|saos-?2|u-?2\s*os)\b/.test(hay)) return 'osteosarcoma';
+        if (/\bgallium\b|\bga-?bg\b|\bga2o3\b/.test(hay)) return 'ga_bg';
+        if (/\bgellan\b/.test(hay)) return 'gellan_comp';
+        if (/\b(gyroid|tpms|triply periodic|schwarz|lattice scaffold|fused filament)\b/.test(hay)) return 'tpms_3d';
+        if (/\b(astm|iso 10993|icp-oes|protocol|standard)\b/.test(hay)) return 'methods';
+        return 'uncat';
+      }
+
+      function saveCats() {
+        try { localStorage.setItem(CATS_KEY, JSON.stringify(customCats)); } catch (e) { }
+      }
 
       function uid(prefix) {
         return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
@@ -4548,8 +4963,8 @@
           const date = normalizeDate(rec.da, rec.py);
           const pages = rec.sp ? (rec.ep ? `${rec.sp}-${rec.ep}` : rec.sp) : '';
           const url = rec.url || (doi ? `https://doi.org/${doi}` : '');
-          const tags = [...new Set(rec.tags.map(t => t.trim()).filter(Boolean))];
-          out.push({
+          const tags = [...new Set(rec.tags.flatMap(t => t.split(',')).map(t => t.trim()).filter(Boolean))];
+          const recObj = {
             id: uid('p'),
             title: rec.title.trim() || 'Untitled',
             authors: rec.authors.filter(Boolean),
@@ -4564,10 +4979,13 @@
             tags,
             notes: rec.notes.join('\n').trim(),
             sourceType: inferSourceType(rec.title, rec.journal, doi, url, rec.ty),
+            readingStatus: 'to_read',
             inNotebookLM: false,
             starred: false,
             addedAt: new Date().toISOString().slice(0, 10)
-          });
+          };
+          recObj.category = inferCategory(recObj);
+          out.push(recObj);
           rec = null;
           lastTag = '';
         };
@@ -4685,7 +5103,10 @@
           localStorage.setItem(PREFS_KEY, JSON.stringify({
             cutoff: $('r_cutoff').value,
             citeStyle: $('r_citeStyle').value,
-            sort: $('r_sort').value
+            sort: $('r_sort').value,
+            groupBy: $('r_groupBy').value,
+            density,
+            viewMode
           }));
         } catch (e) { }
       }
@@ -4723,11 +5144,59 @@
         sel.value = counts.has(cur) ? cur : 'all';
       }
 
+      function refreshCategorySelectors() {
+        const mCat = $('r_mCat');
+        if (mCat) {
+          const cur = mCat.value;
+          const cats = allCategories();
+          mCat.innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+          mCat.value = cats.some(c => c.id === cur) ? cur : 'uncat';
+        }
+      }
+
+      function renderCategoryBar() {
+        const cats = allCategories();
+        const counts = new Map();
+        for (const p of papers) {
+          const cid = catById(p.category).id;
+          counts.set(cid, (counts.get(cid) || 0) + 1);
+        }
+        if (activeCat !== 'all' && !cats.some(c => c.id === activeCat)) activeCat = 'all';
+
+        let html = `<button type="button" class="cat-pill${activeCat === 'all' ? ' on' : ''}" data-cat="all">All <span class="cat-cnt">${papers.length}</span></button>`;
+        for (const c of cats) {
+          const cnt = counts.get(c.id) || 0;
+          if (c.id === 'uncat' && cnt === 0 && activeCat !== 'uncat') continue;
+          const delBtn = !c.builtin
+            ? `<span class="cat-del" data-delcat="${esc(c.id)}" title="Delete category (papers move to Uncategorized)">×</span>`
+            : '';
+          html += `<button type="button" class="cat-pill${activeCat === c.id ? ' on' : ''}" data-cat="${esc(c.id)}" title="${esc(c.desc || c.name)}">` +
+            `<span class="cat-dot" style="background:${esc(c.color)}"></span>${esc(c.name)} <span class="cat-cnt">${cnt}</span>${delBtn}</button>`;
+        }
+        html += '<button type="button" class="cat-pill" data-catact="new">+ New category</button>';
+        $('r_catBar').innerHTML = html;
+      }
+
+      function applySubView() {
+        const libCard = $('r_libCard');
+        const noteCard = $('r_noteCard');
+        if (libCard) libCard.hidden = viewMode === 'notes';
+        if (noteCard) noteCard.hidden = viewMode === 'lib';
+        $('r_viewLib').classList.toggle('on', viewMode === 'lib');
+        $('r_viewNotes').classList.toggle('on', viewMode === 'notes');
+        $('r_viewBoth').classList.toggle('on', viewMode === 'both');
+        $('r_viewLib').textContent = `Research Library (${papers.length})`;
+        $('r_viewNotes').textContent = `Private Notebook (${notes.length})`;
+        $('r_densDetail').classList.toggle('on', density === 'detail');
+        $('r_densCompact').classList.toggle('on', density === 'compact');
+      }
+
       function getFilteredPapers() {
         const q = $('r_search').value.trim().toLowerCase();
         const cutoff = $('r_cutoff').value || '2023-12-01';
         const fType = $('r_fType').value;
         const fTag = $('r_fTag').value;
+        const fStatus = $('r_fStatus').value;
         const onlyRec = $('r_onlyRecent').checked;
         const onlyPri = $('r_onlyPrimary').checked;
         const onlyNlm = $('r_onlyNlm').checked;
@@ -4735,16 +5204,19 @@
         const sort = $('r_sort').value;
 
         const out = papers.filter(p => {
+          if (activeCat !== 'all' && catById(p.category).id !== activeCat) return false;
           if (fType !== 'all' && p.sourceType !== fType) return false;
           if (fTag !== 'all' && !(p.tags || []).includes(fTag)) return false;
+          if (fStatus !== 'all' && (p.readingStatus || 'to_read') !== fStatus) return false;
           if (onlyRec && isOnOrAfterCutoff(p.date, cutoff) !== true) return false;
           if (onlyPri && p.sourceType !== 'primary') return false;
           if (onlyNlm && !p.inNotebookLM) return false;
           if (onlyStar && !p.starred) return false;
           if (q) {
+            const catName = catById(p.category).name;
             const hay = [
               p.title, (p.authors || []).join(' '), p.journal, p.doi, p.date,
-              (p.tags || []).join(' '), p.abstract, p.notes
+              catName, (p.tags || []).join(' '), p.abstract, p.notes
             ].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
@@ -4767,19 +5239,131 @@
         return out;
       }
 
+      function buildGroups(list, groupBy) {
+        if (groupBy === 'none') return [{ key: '__all', title: '', desc: '', color: 'var(--acc)', items: list }];
+        const buckets = new Map();
+        const add = (key, title, color, desc, p) => {
+          if (!buckets.has(key)) buckets.set(key, { key, title, color, desc, items: [] });
+          buckets.get(key).items.push(p);
+        };
+        if (groupBy === 'category') {
+          for (const c of allCategories()) {
+            const matching = list.filter(p => catById(p.category).id === c.id);
+            if (matching.length) buckets.set('cat:' + c.id, { key: 'cat:' + c.id, title: c.name, color: c.color, desc: c.desc || '', items: matching });
+          }
+          return [...buckets.values()];
+        }
+        if (groupBy === 'status') {
+          for (const sk of ['reading', 'to_read', 'cited']) {
+            const meta = STATUS_META[sk];
+            const matching = list.filter(p => (p.readingStatus || 'to_read') === sk);
+            if (matching.length) buckets.set('st:' + sk, { key: 'st:' + sk, title: meta.label, color: meta.color, desc: '', items: matching });
+          }
+          return [...buckets.values()];
+        }
+        if (groupBy === 'type') {
+          for (const tk of ['primary', 'review', 'thesis', 'preprint', 'needs_pdf']) {
+            const meta = TYPE_META[tk];
+            const matching = list.filter(p => (p.sourceType || 'primary') === tk);
+            if (matching.length) buckets.set('ty:' + tk, { key: 'ty:' + tk, title: meta.label, color: meta.color, desc: '', items: matching });
+          }
+          return [...buckets.values()];
+        }
+        // Group by publication year (newest first)
+        for (const p of list) {
+          const yr = yearOf(p.date);
+          add('yr:' + yr, yr === 'n.d.' ? 'Year unknown' : yr, '#2563eb', '', p);
+        }
+        return [...buckets.values()].sort((a, b) => b.title.localeCompare(a.title));
+      }
+
+      let lastRenderedGroups = [];
+
+      function renderPaperCardHtml(p, idx, cutoff, cutShort, style, cats) {
+        const rec = isOnOrAfterCutoff(p.date, cutoff);
+        const citable = p.sourceType === 'primary' && rec === true;
+        const dateBadge = rec === true
+          ? `<span class="pill-ok">${esc(p.date || 'Recent')}</span>`
+          : (rec === false
+            ? `<span class="pill-warn">Pre-${esc(cutShort)} (${esc(p.date)})</span>`
+            : '<span class="pill-warn">Date missing</span>');
+        const authArr = p.authors || [];
+        const authDisp = authArr.length > 4 ? authArr.slice(0, 4).join(', ') + ` + ${authArr.length - 4}` : (authArr.join(', ') || 'Unknown author');
+        const titleHtml = p.url
+          ? `<a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
+          : `<span class="paper-title">${esc(p.title)}</span>`;
+        const isOpen = openDrawers.has(p.id);
+        const hasNotes = Boolean((p.notes || '').trim());
+        const doiHtml = p.doi ? ` · <span class="num">${esc(p.doi)}</span>` : '';
+        const tagsHtml = (p.tags || []).length
+          ? '<div class="paper-tags">' + p.tags.map(t => `<span class="ptag">${esc(t)}</span>`).join('') + '</div>'
+          : '';
+        const curCat = catById(p.category).id;
+        const curSt = p.readingStatus || 'to_read';
+        const catOpts = cats.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+
+        return `<article class="paper-card ${citable ? 'citable' : 'flagged'}${density === 'compact' ? ' compact' : ''}${isOpen ? ' drawer-open' : ''}" data-pid="${esc(p.id)}">` +
+          '<div class="paper-head">' +
+          '<div class="paper-title-wrap">' +
+          `<button type="button" class="star-btn${p.starred ? ' on' : ''}" data-act="star" title="Star paper" aria-label="Star paper">${p.starred ? '★' : '☆'}</button>` +
+          titleHtml +
+          '</div>' +
+          '<div class="paper-badges">' +
+          dateBadge +
+          `<select class="stat-sel s-${esc(curSt)}" data-act="status" aria-label="Reading status">` +
+          `<option value="to_read"${curSt === 'to_read' ? ' selected' : ''}>To read</option>` +
+          `<option value="reading"${curSt === 'reading' ? ' selected' : ''}>Reading</option>` +
+          `<option value="cited"${curSt === 'cited' ? ' selected' : ''}>Read &amp; cited</option>` +
+          '</select>' +
+          `<select class="type-sel t-${esc(p.sourceType)}" data-act="type" aria-label="Source type">` +
+          `<option value="primary"${p.sourceType === 'primary' ? ' selected' : ''}>Primary</option>` +
+          `<option value="review"${p.sourceType === 'review' ? ' selected' : ''}>Review</option>` +
+          `<option value="thesis"${p.sourceType === 'thesis' ? ' selected' : ''}>Thesis</option>` +
+          `<option value="preprint"${p.sourceType === 'preprint' ? ' selected' : ''}>Preprint</option>` +
+          `<option value="needs_pdf"${p.sourceType === 'needs_pdf' ? ' selected' : ''}>Needs PDF</option>` +
+          '</select>' +
+          `<button type="button" class="nlm-btn${p.inNotebookLM ? ' on' : ''}" data-act="nlm">${p.inNotebookLM ? '✓ NotebookLM' : '+ NotebookLM'}</button>` +
+          '<span class="compact-btns">' +
+          `<button type="button" class="act ghost sm" data-act="copyRef" data-idx="${idx}" title="Copy ${esc(style.toUpperCase())} reference">Cite</button>` +
+          `<button type="button" class="act ghost sm" data-act="toggle" title="Expand details & notes">${isOpen ? '▴' : (hasNotes ? '▾ ●' : '▾')}</button>` +
+          '</span>' +
+          '</div>' +
+          '</div>' +
+          `<div class="paper-meta" title="${esc(authArr.join(', '))}">${esc(authDisp)}${p.journal ? ' · <em>' + esc(p.journal) + '</em>' : ''}${doiHtml}</div>` +
+          tagsHtml +
+          '<div class="paper-actions">' +
+          `<select class="cat-sel" data-act="cat" aria-label="Move to category">${catOpts}</select>` +
+          `<button type="button" class="act ghost sm" data-act="copyIn" data-idx="${idx}">Copy in-text</button>` +
+          `<button type="button" class="act ghost sm" data-act="copyRef" data-idx="${idx}">Copy ${esc(style.toUpperCase())} ref</button>` +
+          `<button type="button" class="act ghost sm" data-act="toggle">${isOpen ? 'Hide' : 'Abstract & Notes'}${hasNotes ? ' ●' : ''}</button>` +
+          '<button type="button" class="act ghost sm" data-act="del">Delete</button>' +
+          '</div>' +
+          `<div class="paper-drawer"${isOpen ? '' : ' hidden'}>` +
+          (p.abstract ? `<p class="paper-abs"><strong>Abstract:</strong> ${esc(p.abstract)}</p>` : '<p class="paper-abs"><em>No abstract stored.</em></p>') +
+          `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Tags (comma-separated)<input type="text" data-act="tags" value="${esc((p.tags || []).join(', '))}" placeholder="ch2-intro, ga-kinetics, osteosarcoma"></label>` +
+          `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Private reading notes (included in .ris N1 export &amp; JSON backup)<textarea rows="3" data-act="notes" placeholder="Key methods, cell line, Ga concentration, thesis relevance...">${esc(p.notes || '')}</textarea></label>` +
+          '</div>' +
+          '</article>';
+      }
+
       function renderResearch() {
         refreshTagFilter();
+        refreshCategorySelectors();
+        renderCategoryBar();
+        applySubView();
         const cutoff = $('r_cutoff').value || '2023-12-01';
         const style = $('r_citeStyle').value || 'harvard';
+        const groupBy = $('r_groupBy').value || 'category';
         const shown = getFilteredPapers();
 
-        let citableCount = 0, nlmCount = 0, flagCount = 0;
+        let citableCount = 0, nlmCount = 0, flagCount = 0, citedCount = 0;
         for (const p of papers) {
           const rec = isOnOrAfterCutoff(p.date, cutoff);
           const isCit = p.sourceType === 'primary' && rec === true;
           if (isCit) citableCount++;
           else flagCount++;
           if (p.inNotebookLM) nlmCount++;
+          if (p.readingStatus === 'cited') citedCount++;
         }
 
         $('r_statTot').textContent = String(papers.length);
@@ -4788,12 +5372,15 @@
         $('r_statCiteSub').textContent = `Primary & >= ${cutoff}`;
         $('r_statNlm').textContent = String(nlmCount);
         $('r_statNlmSub').textContent = papers.length ? `${Math.round((nlmCount / papers.length) * 100)}% of library` : 'Tracked PDFs';
-        $('r_statFlag').textContent = String(flagCount);
-        $('r_statFlagSub').textContent = 'Pre-cutoff, review, or PDF check';
+        $('r_statFlag').textContent = String(citedCount);
+        $('r_statFlagSub').textContent = flagCount ? `${flagCount} flagged to check` : '0 flagged to check';
         $('r_libBadge').textContent = `Showing ${shown.length} of ${papers.length}`;
 
         const listEl = $('r_paperList');
+        const toggleBtn = $('r_toggleGroups');
         if (papers.length === 0) {
+          lastRenderedGroups = [];
+          toggleBtn.hidden = true;
           const starter = Array.isArray(window.__STARTER_PAPERS) ? window.__STARTER_PAPERS : [];
           const starterBtnHtml = starter.length
             ? `<div style="margin:10px 0 12px"><button type="button" class="act" data-act="loadStarter">Load ${starter.length} Starter Papers (First-Time Setup)</button></div>`
@@ -4804,75 +5391,59 @@
             starterBtnHtml +
             '<ol>' +
             '<li>Click <strong>Load starter papers</strong> above to populate the baseline peer-reviewed primary literature (&ge; Dec 2023) in 1 click, <em>or</em> use <strong>Import .ris file…</strong> / DOI lookup on the left.</li>' +
-            '<li>Verify the <strong>Primary</strong> and <strong>&ge; cutoff</strong> badges, mark papers uploaded to <strong>NotebookLM</strong>, and add private chapter notes (stored in this browser only).</li>' +
-            '<li>Copy <strong>Harvard / Vancouver / APA</strong> references straight into your thesis, export <strong>.ris</strong> to Zotero, or save a 4-tab <strong>.json</strong> backup anytime.</li>' +
+            '<li>Organize papers by <strong>Category</strong>, <strong>Reading status</strong>, or custom thesis-chapter folders, and track PDFs uploaded to <strong>NotebookLM</strong>.</li>' +
+            '<li>Copy <strong>Harvard / Vancouver / APA</strong> references (per paper or per category), export <strong>.ris</strong> to Zotero, or save a 4-tab <strong>.json</strong> backup anytime.</li>' +
             '</ol>' +
             '</div>';
           return;
         }
         if (shown.length === 0) {
-          listEl.innerHTML = '<p class="empty">No papers match your current filters. Click <strong>Reset filters</strong> to show all ' + papers.length + ' papers.</p>';
+          lastRenderedGroups = [];
+          toggleBtn.hidden = true;
+          listEl.innerHTML = '<p class="empty">No papers match your current filters or category. Click <strong>Reset filters</strong> to show all ' + papers.length + ' papers.</p>';
           return;
         }
 
         const cutShort = cutoff.slice(0, 7);
-        listEl.innerHTML = shown.map((p, idx) => {
-          const rec = isOnOrAfterCutoff(p.date, cutoff);
-          const citable = p.sourceType === 'primary' && rec === true;
-          const dateBadge = rec === true
-            ? `<span class="pill-ok">${esc(p.date || 'Recent')}</span>`
-            : (rec === false
-              ? `<span class="pill-warn">Pre-${esc(cutShort)} (${esc(p.date)})</span>`
-              : '<span class="pill-warn">Date missing</span>');
-          const authArr = p.authors || [];
-          const authDisp = authArr.length > 5 ? authArr.slice(0, 5).join(', ') + ` + ${authArr.length - 5} more` : (authArr.join(', ') || 'Unknown author');
-          const titleHtml = p.url
-            ? `<a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
-            : `<span class="paper-title">${esc(p.title)}</span>`;
-          const isOpen = openDrawers.has(p.id);
-          const hasNotes = Boolean((p.notes || '').trim());
-          const doiHtml = p.doi ? ` · <span class="num">${esc(p.doi)}</span>` : '';
-          const tagsHtml = (p.tags || []).length
-            ? '<div class="paper-tags">' + p.tags.map(t => `<span class="ptag">${esc(t)}</span>`).join('') + '</div>'
-            : '';
+        const cats = allCategories();
+        const groups = buildGroups(shown, groupBy);
+        lastRenderedGroups = groups;
 
-          return `<article class="paper-card ${citable ? 'citable' : 'flagged'}" data-pid="${esc(p.id)}">` +
-            '<div class="paper-head">' +
-            '<div class="paper-title-wrap">' +
-            `<button type="button" class="star-btn${p.starred ? ' on' : ''}" data-act="star" title="Star paper" aria-label="Star paper">${p.starred ? '★' : '☆'}</button>` +
-            titleHtml +
+        if (groupBy === 'none') {
+          toggleBtn.hidden = true;
+          listEl.innerHTML = shown.map((p, idx) => renderPaperCardHtml(p, idx + 1, cutoff, cutShort, style, cats)).join('');
+          return;
+        }
+
+        toggleBtn.hidden = false;
+        const allCollapsed = groups.every(g => collapsedGroups.has(g.key));
+        toggleBtn.textContent = allCollapsed ? 'Expand all' : 'Collapse all';
+
+        let runningIdx = 0;
+        listEl.innerHTML = groups.map(g => {
+          const isCol = collapsedGroups.has(g.key);
+          const cardsHtml = g.items.map(p => renderPaperCardHtml(p, ++runningIdx, cutoff, cutShort, style, cats)).join('');
+          return `<section class="r-group${isCol ? ' collapsed' : ''}" data-gkey="${esc(g.key)}" style="border-left:3px solid ${esc(g.color)}">` +
+            '<div class="r-group-head" data-gtoggle="1">' +
+            '<div class="r-group-title">' +
+            `<span class="r-group-chev">${isCol ? '▸' : '▾'}</span>` +
+            `<span class="cat-dot" style="background:${esc(g.color)}"></span>` +
+            `<span class="r-group-name">${esc(g.title)}</span>` +
+            (g.desc ? `<span class="r-group-desc">— ${esc(g.desc)}</span>` : '') +
             '</div>' +
-            '<div class="paper-badges">' +
-            dateBadge +
-            `<select class="type-sel t-${esc(p.sourceType)}" data-act="type" aria-label="Source type">` +
-            `<option value="primary"${p.sourceType === 'primary' ? ' selected' : ''}>Primary</option>` +
-            `<option value="review"${p.sourceType === 'review' ? ' selected' : ''}>Review</option>` +
-            `<option value="thesis"${p.sourceType === 'thesis' ? ' selected' : ''}>Thesis</option>` +
-            `<option value="preprint"${p.sourceType === 'preprint' ? ' selected' : ''}>Preprint</option>` +
-            `<option value="needs_pdf"${p.sourceType === 'needs_pdf' ? ' selected' : ''}>Needs PDF</option>` +
-            '</select>' +
-            `<button type="button" class="nlm-btn${p.inNotebookLM ? ' on' : ''}" data-act="nlm">${p.inNotebookLM ? '✓ NotebookLM' : '+ NotebookLM'}</button>` +
+            '<div class="r-group-right">' +
+            `<span class="badge">${g.items.length} paper${g.items.length === 1 ? '' : 's'}</span>` +
+            `<button type="button" class="act ghost sm" data-gcopy="${esc(g.key)}">Copy group refs</button>` +
             '</div>' +
             '</div>' +
-            `<div class="paper-meta" title="${esc(authArr.join(', '))}">${esc(authDisp)}${p.journal ? ' · <em>' + esc(p.journal) + '</em>' : ''}${doiHtml}</div>` +
-            tagsHtml +
-            '<div class="paper-actions">' +
-            `<button type="button" class="act ghost sm" data-act="copyIn" data-idx="${idx + 1}">Copy in-text</button>` +
-            `<button type="button" class="act ghost sm" data-act="copyRef" data-idx="${idx + 1}">Copy ${esc(style.toUpperCase())} ref</button>` +
-            `<button type="button" class="act ghost sm" data-act="toggle">${isOpen ? 'Hide' : 'Abstract & Notes'}${hasNotes ? ' ●' : ''}</button>` +
-            '<button type="button" class="act ghost sm" data-act="del">Delete</button>' +
-            '</div>' +
-            `<div class="paper-drawer"${isOpen ? '' : ' hidden'}>` +
-            (p.abstract ? `<p class="paper-abs"><strong>Abstract:</strong> ${esc(p.abstract)}</p>` : '<p class="paper-abs"><em>No abstract stored.</em></p>') +
-            `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Tags (comma-separated)<input type="text" data-act="tags" value="${esc((p.tags || []).join(', '))}" placeholder="ch2-intro, ga-kinetics, osteosarcoma"></label>` +
-            `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Private reading notes (included in .ris N1 export &amp; JSON backup)<textarea rows="3" data-act="notes" placeholder="Key methods, cell line, Ga concentration, thesis relevance...">${esc(p.notes || '')}</textarea></label>` +
-            '</div>' +
-            '</article>';
+            `<div class="r-group-body">${cardsHtml}</div>` +
+            '</section>';
         }).join('');
       }
 
       function renderNotes() {
         $('r_noteBadge').textContent = `${notes.length} note${notes.length === 1 ? '' : 's'}`;
+        $('r_viewNotes').textContent = `Private Notebook (${notes.length})`;
         const el = $('r_noteList');
         if (!notes.length) {
           el.innerHTML = '<p class="empty">No notes yet. Click <strong>+ New note</strong> to start your private thesis scratchpad.</p>';
@@ -4891,8 +5462,88 @@
         ).join('');
       }
 
-      // Event delegation for paper cards
+      // Sub-view switcher, Category bar & Organization toolbar events
+      $('r_viewLib').addEventListener('click', () => { viewMode = 'lib'; savePrefs(); applySubView(); });
+      $('r_viewNotes').addEventListener('click', () => { viewMode = 'notes'; savePrefs(); applySubView(); });
+      $('r_viewBoth').addEventListener('click', () => { viewMode = 'both'; savePrefs(); applySubView(); });
+      $('r_densDetail').addEventListener('click', () => { density = 'detail'; savePrefs(); renderResearch(); });
+      $('r_densCompact').addEventListener('click', () => { density = 'compact'; savePrefs(); renderResearch(); });
+
+      $('r_toggleGroups').addEventListener('click', () => {
+        if (!lastRenderedGroups.length) return;
+        const allCollapsed = lastRenderedGroups.every(g => collapsedGroups.has(g.key));
+        if (allCollapsed) collapsedGroups.clear();
+        else for (const g of lastRenderedGroups) collapsedGroups.add(g.key);
+        renderResearch();
+      });
+
+      $('r_catBar').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-delcat]');
+        if (delBtn) {
+          e.stopPropagation();
+          const cid = delBtn.dataset.delcat;
+          const cat = customCats.find(c => c.id === cid);
+          if (!cat) return;
+          customCats = customCats.filter(c => c.id !== cid);
+          for (const p of papers) if (p.category === cid) p.category = 'uncat';
+          if (activeCat === cid) activeCat = 'all';
+          saveCats(); savePapers(); renderResearch();
+          $('r_libMsg').textContent = `Deleted category "${cat.name}" (papers moved to Uncategorized).`;
+          return;
+        }
+        const newBtn = e.target.closest('[data-catact="new"]');
+        if (newBtn) {
+          const bar = $('r_newCatBar');
+          bar.hidden = !bar.hidden;
+          if (!bar.hidden && $('r_newCatName').focus) $('r_newCatName').focus();
+          return;
+        }
+        const pill = e.target.closest('[data-cat]');
+        if (!pill) return;
+        activeCat = pill.dataset.cat;
+        renderResearch();
+      });
+
+      function createCustomCategory() {
+        const name = $('r_newCatName').value.trim();
+        if (!name) return;
+        const color = $('r_newCatColor').value || '#2563eb';
+        const id = 'cat_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5);
+        customCats.push({ id, name, color, desc: 'Custom category', builtin: false });
+        saveCats();
+        $('r_newCatName').value = '';
+        $('r_newCatBar').hidden = true;
+        activeCat = id;
+        renderResearch();
+        $('r_libMsg').textContent = `Created category "${name}".`;
+      }
+      $('r_addCatBtn').addEventListener('click', createCustomCategory);
+      $('r_cancelCatBtn').addEventListener('click', () => { $('r_newCatBar').hidden = true; $('r_newCatName').value = ''; });
+      $('r_newCatName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); createCustomCategory(); } });
+
+      // Event delegation for paper cards & group headers
       $('r_paperList').addEventListener('click', e => {
+        const gCopy = e.target.closest('[data-gcopy]');
+        if (gCopy) {
+          e.stopPropagation();
+          const grp = lastRenderedGroups.find(g => g.key === gCopy.dataset.gcopy);
+          if (!grp || !grp.items.length) return;
+          const style = $('r_citeStyle').value || 'harvard';
+          const lines = grp.items.map((p, i) => formatCitation(p, style, i + 1).ref);
+          copyText(lines.join('\n'), $('r_libMsg'), `Copied ${grp.items.length} ${style.toUpperCase()} references from "${grp.title}".`);
+          return;
+        }
+        const gHead = e.target.closest('[data-gtoggle]');
+        if (gHead) {
+          const sec = gHead.closest('[data-gkey]');
+          if (sec) {
+            const gk = sec.dataset.gkey;
+            if (collapsedGroups.has(gk)) collapsedGroups.delete(gk);
+            else collapsedGroups.add(gk);
+            renderResearch();
+          }
+          return;
+        }
         const btn = e.target.closest('[data-act]');
         if (!btn) return;
         if (btn.dataset.act === 'loadStarter') { loadStarterPack(); return; }
@@ -4935,6 +5586,13 @@
         if (el.dataset.act === 'type') {
           p.sourceType = el.value;
           savePapers(); renderResearch();
+        } else if (el.dataset.act === 'status') {
+          p.readingStatus = el.value;
+          savePapers(); renderResearch();
+        } else if (el.dataset.act === 'cat') {
+          p.category = el.value;
+          savePapers(); renderResearch();
+          $('r_libMsg').textContent = `Moved paper to "${catById(p.category).name}".`;
         } else if (el.dataset.act === 'tags') {
           p.tags = [...new Set(el.value.split(',').map(s => s.trim()).filter(Boolean))];
           savePapers(); renderResearch();
@@ -5007,25 +5665,30 @@
           return;
         }
         const today = new Date().toISOString().slice(0, 10);
-        const incoming = raw.map(item => ({
-          id: uid('p'),
-          title: String(item.title || 'Untitled').trim(),
-          authors: Array.isArray(item.authors) ? item.authors.slice() : [],
-          date: normalizeDate(item.date),
-          journal: String(item.journal || '').trim(),
-          volume: String(item.volume || ''),
-          issue: String(item.issue || ''),
-          pages: String(item.pages || ''),
-          doi: cleanDoi(item.doi),
-          url: item.url || (item.doi ? 'https://doi.org/' + cleanDoi(item.doi) : ''),
-          abstract: String(item.abstract || '').trim(),
-          tags: Array.isArray(item.tags) ? item.tags.slice() : [],
-          notes: '',
-          sourceType: item.sourceType || inferSourceType(item.title, item.journal, item.doi, item.url, 'JOUR'),
-          inNotebookLM: false,
-          starred: false,
-          addedAt: today
-        }));
+        const incoming = raw.map(item => {
+          const obj = {
+            id: uid('p'),
+            title: String(item.title || 'Untitled').trim(),
+            authors: Array.isArray(item.authors) ? item.authors.slice() : [],
+            date: normalizeDate(item.date),
+            journal: String(item.journal || '').trim(),
+            volume: String(item.volume || ''),
+            issue: String(item.issue || ''),
+            pages: String(item.pages || ''),
+            doi: cleanDoi(item.doi),
+            url: item.url || (item.doi ? 'https://doi.org/' + cleanDoi(item.doi) : ''),
+            abstract: String(item.abstract || '').trim(),
+            tags: Array.isArray(item.tags) ? item.tags.slice() : [],
+            notes: '',
+            sourceType: item.sourceType || inferSourceType(item.title, item.journal, item.doi, item.url, 'JOUR'),
+            readingStatus: 'to_read',
+            inNotebookLM: false,
+            starred: false,
+            addedAt: today
+          };
+          obj.category = item.category || inferCategory(obj);
+          return obj;
+        });
         const { added, skipped } = mergePapers(incoming);
         const msg = added
           ? `Loaded ${added} starter paper${added === 1 ? '' : 's'} into your private browser library` + (skipped ? ` (${skipped} already present).` : '.')
@@ -5100,10 +5763,12 @@
             tags: ['crossref'],
             notes: '',
             sourceType: inferSourceType(title, journal, doi, 'https://doi.org/' + doi, m.type === 'dissertation' ? 'THES' : 'JOUR'),
+            readingStatus: 'to_read',
             inNotebookLM: false,
             starred: false,
             addedAt: new Date().toISOString().slice(0, 10)
           };
+          paper.category = inferCategory(paper);
           const { added } = mergePapers([paper]);
           $('r_doiIn').value = '';
           $('r_doiMsg').textContent = added ? `Added: ${paper.title.slice(0, 70)}…` : 'That DOI is already in your library.';
@@ -5137,6 +5802,8 @@
           tags,
           notes: $('r_mNotes').value.trim(),
           sourceType: $('r_mType').value || 'primary',
+          category: ($('r_mCat') && $('r_mCat').value) || 'uncat',
+          readingStatus: 'to_read',
           inNotebookLM: false,
           starred: false,
           addedAt: new Date().toISOString().slice(0, 10)
@@ -5152,14 +5819,16 @@
       });
 
       // Filters & controls
-      for (const id of ['r_search', 'r_cutoff', 'r_fType', 'r_fTag', 'r_sort', 'r_onlyRecent', 'r_onlyPrimary', 'r_onlyNlm', 'r_onlyStar', 'r_citeStyle']) {
+      for (const id of ['r_search', 'r_cutoff', 'r_fType', 'r_fTag', 'r_fStatus', 'r_groupBy', 'r_sort', 'r_onlyRecent', 'r_onlyPrimary', 'r_onlyNlm', 'r_onlyStar', 'r_citeStyle']) {
         const ev = ($(id).tagName === 'SELECT' || $(id).type === 'checkbox' || $(id).type === 'date') ? 'change' : 'input';
         $(id).addEventListener(ev, () => { savePrefs(); renderResearch(); });
       }
       $('r_resetFilters').addEventListener('click', () => {
+        activeCat = 'all';
         $('r_search').value = '';
         $('r_fType').value = 'all';
         $('r_fTag').value = 'all';
+        $('r_fStatus').value = 'all';
         $('r_onlyRecent').checked = false;
         $('r_onlyPrimary').checked = false;
         $('r_onlyNlm').checked = false;
@@ -5188,9 +5857,10 @@
         const list = getFilteredPapers();
         if (!list.length) { $('r_libMsg').textContent = 'No visible papers to export.'; return; }
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const header = ['Title', 'Authors', 'Date', 'Journal', 'DOI', 'Type', 'In_NotebookLM', 'Starred', 'Tags', 'Notes'];
+        const header = ['Title', 'Authors', 'Date', 'Journal', 'DOI', 'Category', 'Reading_Status', 'Type', 'In_NotebookLM', 'Starred', 'Tags', 'Notes'];
         const rows = [header.join(','), ...list.map(p => [
           q(p.title), q((p.authors || []).join('; ')), q(p.date), q(p.journal), q(p.doi),
+          q(catById(p.category).name), q((STATUS_META[p.readingStatus] || STATUS_META.to_read).label),
           q(p.sourceType), q(p.inNotebookLM ? 'Yes' : 'No'), q(p.starred ? 'Yes' : 'No'),
           q((p.tags || []).join('; ')), q(p.notes || '')
         ].join(','))];
@@ -5266,9 +5936,28 @@
 
       function loadAllResearchState() {
         try {
+          const c = JSON.parse(localStorage.getItem(CATS_KEY) || '[]');
+          customCats = Array.isArray(c) ? c.filter(x => x && x.id && x.name) : [];
+        } catch (e) { customCats = []; }
+        try {
           const p = JSON.parse(localStorage.getItem(PAPERS_KEY) || '[]');
           papers = Array.isArray(p) ? p : [];
         } catch (e) { papers = []; }
+        // Auto-migrate existing saved papers that predate categories / reading status
+        let migrated = false;
+        const validCatIds = new Set(allCategories().map(c => c.id));
+        for (const p of papers) {
+          if (!p.category || !validCatIds.has(p.category)) {
+            p.category = inferCategory(p);
+            migrated = true;
+          }
+          if (!p.readingStatus || !STATUS_META[p.readingStatus]) {
+            p.readingStatus = 'to_read';
+            migrated = true;
+          }
+        }
+        if (migrated) savePapers();
+
         try {
           const rawN = localStorage.getItem(NOTES_KEY);
           if (rawN === null) {
@@ -5284,12 +5973,15 @@
             if (pr.cutoff) $('r_cutoff').value = pr.cutoff;
             if (pr.citeStyle) $('r_citeStyle').value = pr.citeStyle;
             if (pr.sort) $('r_sort').value = pr.sort;
+            if (pr.groupBy) $('r_groupBy').value = pr.groupBy;
+            if (pr.density === 'compact' || pr.density === 'detail') density = pr.density;
+            if (pr.viewMode === 'lib' || pr.viewMode === 'notes' || pr.viewMode === 'both') viewMode = pr.viewMode;
           }
         } catch (e) { }
       }
 
       window.__refreshResearch = () => { renderResearch(); renderNotes(); };
-      window.__researchHelpers = { parseRis, exportRis, formatCitation, isOnOrAfterCutoff, parseAuthor, inferSourceType };
+      window.__researchHelpers = { parseRis, exportRis, formatCitation, isOnOrAfterCutoff, parseAuthor, inferSourceType, inferCategory, buildGroups, allCategories };
 
       loadAllResearchState();
       renderResearch();
