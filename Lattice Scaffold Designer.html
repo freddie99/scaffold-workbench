@@ -1767,6 +1767,148 @@
       display: inline-flex
     }
 
+    .sel-chk {
+      width: auto;
+      margin: 3px 2px 0 0;
+      cursor: pointer;
+      accent-color: var(--acc)
+    }
+
+    .bulk-bar {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 8px 11px;
+      margin: 0 0 11px;
+      border-radius: 9px;
+      background: color-mix(in srgb, var(--acc) 10%, var(--panel));
+      border: 1px solid color-mix(in srgb, var(--acc) 38%, var(--line))
+    }
+
+    .bulk-bar[hidden] {
+      display: none
+    }
+
+    .bulk-bar select {
+      width: auto;
+      padding: 4px 7px;
+      font-size: 12px
+    }
+
+    .pdf-link {
+      display: inline-flex;
+      align-items: center;
+      font: 500 11.5px "IBM Plex Sans", sans-serif;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      color: var(--ink);
+      text-decoration: none
+    }
+
+    .pdf-link:hover {
+      border-color: var(--acc);
+      color: var(--acc)
+    }
+
+    .ext-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px solid var(--line)
+    }
+
+    @media (max-width: 680px) {
+      .ext-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .ext-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+      color: var(--mute);
+      font-weight: 500
+    }
+
+    .ext-grid input {
+      padding: 5px 7px;
+      font-size: 12.5px
+    }
+
+    .mat-wrap {
+      overflow-x: auto
+    }
+
+    .mat-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 760px
+    }
+
+    .mat-tbl th {
+      font-size: 11px;
+      white-space: nowrap;
+      background: var(--soft);
+      position: sticky;
+      top: 0
+    }
+
+    .mat-tbl td {
+      padding: 6px 6px;
+      vertical-align: top
+    }
+
+    .mat-tbl td input {
+      width: 100%;
+      min-width: 120px;
+      box-sizing: border-box;
+      padding: 4px 6px;
+      font-size: 12px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink)
+    }
+
+    .mat-tbl td input:hover,
+    .mat-tbl td input:focus {
+      border-color: var(--line);
+      background: var(--bg);
+      outline: none
+    }
+
+    .mat-study {
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      display: block
+    }
+
+    .mat-study:hover {
+      color: var(--acc);
+      text-decoration: underline
+    }
+
+    .mat-sub {
+      font-size: 11px;
+      color: var(--mute);
+      display: block;
+      margin-top: 2px;
+      max-width: 190px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
     @media print {
       body {
         background: #fff;
@@ -1782,6 +1924,8 @@
       .cat-bar,
       .new-cat-bar,
       .r-orgbar,
+      .bulk-bar,
+      .sel-chk,
       .actions,
       .paper-actions,
       .compact-btns,
@@ -2504,6 +2648,7 @@
           <div id="r_backupMsg" style="margin-top:4px;font-size:12px;color:var(--mute)"></div>
         </div>
         <div class="pbtns">
+          <span id="r_backupPill" class="badge">Not backed up yet</span>
           <button type="button" class="act sm" id="r_backupAll">Backup all 4 tabs (.json)</button>
           <button type="button" class="act ghost sm" id="r_restoreAll">Restore backup (.json)</button>
           <input type="file" id="r_restoreFile" accept=".json" hidden>
@@ -2522,8 +2667,9 @@
 
       <div class="r-subtabs" role="tablist" aria-label="Research view">
         <button type="button" class="r-subtab on" id="r_viewLib">Research Library</button>
+        <button type="button" class="r-subtab" id="r_viewMatrix">Compare Matrix</button>
         <button type="button" class="r-subtab" id="r_viewNotes">Private Notebook</button>
-        <button type="button" class="r-subtab" id="r_viewBoth">Show Both</button>
+        <button type="button" class="r-subtab" id="r_viewBoth">Show All</button>
       </div>
 
       <div class="card" id="r_libCard">
@@ -2551,6 +2697,7 @@
         </div>
         <div class="r-orgbar">
           <div class="org-left">
+            <button type="button" class="act ghost sm" id="r_selAllBtn">Select all</button>
             <label>Group by <select id="r_groupBy">
                 <option value="category" selected>Category</option>
                 <option value="status">Reading status</option>
@@ -2573,7 +2720,38 @@
             <button type="button" class="act ghost sm" id="r_toggleGroups">Collapse all</button>
           </div>
         </div>
+        <div id="r_bulkBar" class="bulk-bar" hidden>
+          <strong id="r_bulkCount" style="font-size:12.5px">0 selected</strong>
+          <select id="r_bulkCat" aria-label="Bulk move category"></select>
+          <button type="button" class="act sm" id="r_bulkMove">Move</button>
+          <select id="r_bulkStatus" aria-label="Bulk reading status">
+            <option value="to_read">To read</option>
+            <option value="reading">Reading</option>
+            <option value="cited">Read &amp; cited</option>
+          </select>
+          <button type="button" class="act ghost sm" id="r_bulkSetStatus">Set status</button>
+          <button type="button" class="act ghost sm" id="r_bulkNlmOn">✓ NotebookLM</button>
+          <button type="button" class="act ghost sm" id="r_bulkNlmOff">− NotebookLM</button>
+          <button type="button" class="act ghost sm" id="r_bulkRis">Export .ris</button>
+          <button type="button" class="act ghost sm" id="r_bulkDel">Delete</button>
+          <button type="button" class="act ghost sm" id="r_bulkClear">Clear</button>
+        </div>
         <div id="r_paperList" class="paper-list"></div>
+      </div>
+
+      <div class="card" id="r_matrixCard" hidden>
+        <div class="sec-h">
+          <h2>Chapter 2 Literature Comparison Matrix</h2>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <span class="badge" id="r_matBadge">0 studies</span>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);cursor:pointer"><input type="checkbox" id="r_matFilledOnly" style="width:auto;margin:0"> Only rows with extracted data</label>
+            <button type="button" class="act sm" id="r_copyMatMd">Copy Markdown table</button>
+            <button type="button" class="act ghost sm" id="r_exportMatCsv">Export Matrix CSV</button>
+          </div>
+        </div>
+        <p class="hint" style="margin:0 0 10px">Click any cell below (or inside a paper's <strong>Abstract &amp; Notes</strong> drawer) to record Material/System, Cell Line, Dose/Mechanics, and Key Findings — syncs live and exports cleanly to Word, Notion, or Excel.</p>
+        <div id="r_matMsg" class="msg" style="margin-bottom:8px"></div>
+        <div id="r_matWrap" class="mat-wrap"></div>
       </div>
 
       <div class="card" id="r_noteCard" hidden>
@@ -4698,6 +4876,7 @@
       const NOTES_KEY = 'boneResearchNotes_v1';
       const PREFS_KEY = 'boneResearchPrefs_v1';
       const CATS_KEY = 'boneResearchCats_v1';
+      const BACKUP_KEY = 'boneResearchBackupMeta_v1';
       const WORKSPACE_KEYS = [
         'latticeSettings',
         'latticeTheme',
@@ -4708,17 +4887,18 @@
         PAPERS_KEY,
         NOTES_KEY,
         PREFS_KEY,
-        CATS_KEY
+        CATS_KEY,
+        BACKUP_KEY
       ];
 
       const DEFAULT_CATEGORIES = [
         { id: 'ga_bg', name: 'Gallium & Bioactive Glass', color: '#b93822', desc: 'Ga³⁺ release, bioactivity & antibacterial glass', builtin: true },
         { id: 'gellan_comp', name: 'Gellan Gum, HA & BG', color: '#2a7b6f', desc: 'Hydrogel matrices, crosslinking & ceramic composites', builtin: true },
         { id: 'osteosarcoma', name: 'Osteosarcoma Models', color: '#8b46a6', desc: 'Bone tumor lines & anti-cancer scaffolds', builtin: true },
-        { id: 'tpms_3d', name: '3D TPMS & Lattices', color: '#2563eb', desc: 'Gyroid / Diamond / Schwarz P printing & mechanics', builtin: true },
         { id: 'methods', name: 'Methods & Standards', color: '#b4761a', desc: 'ASTM / ISO protocols, ICP-OES, rheology & assays', builtin: true },
         { id: 'uncat', name: 'Uncategorized', color: '#64748b', desc: 'Inbox — assign a category', builtin: true }
       ];
+      const LEGACY_TPMS_CAT = { id: 'tpms_3d', name: '3D TPMS & Lattices (Legacy)', color: '#2563eb', desc: 'Older 3D-printing papers — click Select all -> Delete to remove if unneeded', builtin: true };
 
       const STATUS_META = {
         to_read: { label: 'To read', color: '#64748b' },
@@ -4767,14 +4947,35 @@
       let papers = [];
       let notes = [];
       let customCats = [];
+      let backupMeta = { lastBackupAt: '', dirtyCount: 0 };
       let activeCat = 'all';
       let density = 'detail';
       let viewMode = 'lib';
       const openDrawers = new Set();
       const collapsedGroups = new Set();
+      const selectedIds = new Set();
+
+      function emptyExtract() {
+        return { system: '', cells: '', doseMech: '', finding: '' };
+      }
+
+      function ensureExtract(p) {
+        if (!p.extract || typeof p.extract !== 'object') p.extract = emptyExtract();
+        for (const k of ['system', 'cells', 'doseMech', 'finding']) {
+          if (typeof p.extract[k] !== 'string') p.extract[k] = '';
+        }
+        return p.extract;
+      }
+
+      function hasExtractData(p) {
+        const ex = p.extract;
+        return Boolean(ex && (ex.system || ex.cells || ex.doseMech || ex.finding));
+      }
 
       function allCategories() {
-        return [...DEFAULT_CATEGORIES.slice(0, -1), ...customCats, DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1]];
+        const hasLegacyTpms = papers.some(p => p.category === 'tpms_3d');
+        const mid = hasLegacyTpms ? [LEGACY_TPMS_CAT, ...customCats] : [...customCats];
+        return [...DEFAULT_CATEGORIES.slice(0, -1), ...mid, DEFAULT_CATEGORIES[DEFAULT_CATEGORIES.length - 1]];
       }
 
       function catById(id) {
@@ -4791,13 +4992,60 @@
         if (/\b(osteosarcoma|mg-?63|saos-?2|u-?2\s*os)\b/.test(hay)) return 'osteosarcoma';
         if (/\bgallium\b|\bga-?bg\b|\bga2o3\b/.test(hay)) return 'ga_bg';
         if (/\bgellan\b/.test(hay)) return 'gellan_comp';
-        if (/\b(gyroid|tpms|triply periodic|schwarz|lattice scaffold|fused filament)\b/.test(hay)) return 'tpms_3d';
         if (/\b(astm|iso 10993|icp-oes|protocol|standard)\b/.test(hay)) return 'methods';
         return 'uncat';
       }
 
-      function saveCats() {
+      function saveBackupMeta() {
+        try { localStorage.setItem(BACKUP_KEY, JSON.stringify(backupMeta)); } catch (e) { }
+      }
+
+      function renderBackupStatus() {
+        const pill = $('r_backupPill');
+        if (!pill) return;
+        if (!backupMeta.lastBackupAt) {
+          if (papers.length === 0 && backupMeta.dirtyCount === 0) {
+            pill.className = 'badge';
+            pill.textContent = 'No local data yet';
+          } else {
+            pill.className = 'pill-warn';
+            pill.textContent = backupMeta.dirtyCount > 0 ? `Not backed up (${backupMeta.dirtyCount} edits)` : 'Not backed up yet';
+          }
+          return;
+        }
+        const ms = Date.now() - Date.parse(backupMeta.lastBackupAt);
+        const days = isFinite(ms) && ms >= 0 ? Math.floor(ms / 86400000) : 0;
+        const when = days === 0 ? 'today' : `${days}d ago`;
+        if (days >= 7) {
+          pill.className = 'pill-warn';
+          pill.textContent = `Backup overdue (${when})`;
+        } else if (backupMeta.dirtyCount >= 5) {
+          pill.className = 'pill-warn';
+          pill.textContent = `Backed up ${when} · ${backupMeta.dirtyCount} edits`;
+        } else if (backupMeta.dirtyCount > 0) {
+          pill.className = 'badge';
+          pill.textContent = `Backed up ${when} · ${backupMeta.dirtyCount} edit${backupMeta.dirtyCount === 1 ? '' : 's'}`;
+        } else {
+          pill.className = 'pill-ok';
+          pill.textContent = `Backed up ${when}`;
+        }
+      }
+
+      function markDirty() {
+        backupMeta.dirtyCount = (backupMeta.dirtyCount || 0) + 1;
+        saveBackupMeta();
+        renderBackupStatus();
+      }
+
+      function markBackedUp() {
+        backupMeta = { lastBackupAt: new Date().toISOString(), dirtyCount: 0 };
+        saveBackupMeta();
+        renderBackupStatus();
+      }
+
+      function saveCats(quiet = false) {
         try { localStorage.setItem(CATS_KEY, JSON.stringify(customCats)); } catch (e) { }
+        if (!quiet) markDirty();
       }
 
       function uid(prefix) {
@@ -4980,6 +5228,7 @@
             notes: rec.notes.join('\n').trim(),
             sourceType: inferSourceType(rec.title, rec.journal, doi, url, rec.ty),
             readingStatus: 'to_read',
+            extract: emptyExtract(),
             inNotebookLM: false,
             starred: false,
             addedAt: new Date().toISOString().slice(0, 10)
@@ -5090,12 +5339,14 @@
         return { added, skipped };
       }
 
-      function savePapers() {
+      function savePapers(quiet = false) {
         try { localStorage.setItem(PAPERS_KEY, JSON.stringify(papers)); } catch (e) { }
+        if (!quiet) markDirty();
       }
 
-      function saveNotes() {
+      function saveNotes(quiet = false) {
         try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) { }
+        if (!quiet) markDirty();
       }
 
       function savePrefs() {
@@ -5145,12 +5396,14 @@
       }
 
       function refreshCategorySelectors() {
-        const mCat = $('r_mCat');
-        if (mCat) {
-          const cur = mCat.value;
-          const cats = allCategories();
-          mCat.innerHTML = cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
-          mCat.value = cats.some(c => c.id === cur) ? cur : 'uncat';
+        const cats = allCategories();
+        const opts = cats.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+        for (const id of ['r_mCat', 'r_bulkCat']) {
+          const sel = $(id);
+          if (!sel) continue;
+          const cur = sel.value;
+          sel.innerHTML = opts;
+          sel.value = cats.some(c => c.id === cur) ? cur : (id === 'r_mCat' ? 'uncat' : cats[0].id);
         }
       }
 
@@ -5179,13 +5432,18 @@
 
       function applySubView() {
         const libCard = $('r_libCard');
+        const matCard = $('r_matrixCard');
         const noteCard = $('r_noteCard');
-        if (libCard) libCard.hidden = viewMode === 'notes';
-        if (noteCard) noteCard.hidden = viewMode === 'lib';
+        if (libCard) libCard.hidden = !(viewMode === 'lib' || viewMode === 'both');
+        if (matCard) matCard.hidden = !(viewMode === 'matrix' || viewMode === 'both');
+        if (noteCard) noteCard.hidden = !(viewMode === 'notes' || viewMode === 'both');
         $('r_viewLib').classList.toggle('on', viewMode === 'lib');
+        $('r_viewMatrix').classList.toggle('on', viewMode === 'matrix');
         $('r_viewNotes').classList.toggle('on', viewMode === 'notes');
         $('r_viewBoth').classList.toggle('on', viewMode === 'both');
+        const filled = papers.filter(hasExtractData).length;
         $('r_viewLib').textContent = `Research Library (${papers.length})`;
+        $('r_viewMatrix').textContent = filled ? `Compare Matrix (${filled})` : 'Compare Matrix';
         $('r_viewNotes').textContent = `Private Notebook (${notes.length})`;
         $('r_densDetail').classList.toggle('on', density === 'detail');
         $('r_densCompact').classList.toggle('on', density === 'compact');
@@ -5214,9 +5472,11 @@
           if (onlyStar && !p.starred) return false;
           if (q) {
             const catName = catById(p.category).name;
+            const ex = p.extract || {};
             const hay = [
               p.title, (p.authors || []).join(' '), p.journal, p.doi, p.date,
-              catName, (p.tags || []).join(' '), p.abstract, p.notes
+              catName, (p.tags || []).join(' '), p.abstract, p.notes,
+              ex.system || '', ex.cells || '', ex.doseMech || '', ex.finding || ''
             ].join(' ').toLowerCase();
             if (!hay.includes(q)) return false;
           }
@@ -5279,6 +5539,26 @@
 
       let lastRenderedGroups = [];
 
+      function pdfLinksFor(p) {
+        const qScholar = encodeURIComponent(p.doi || p.title || '');
+        const qEpmc = encodeURIComponent(p.doi ? `DOI:"${p.doi}"` : (p.title || ''));
+        return {
+          scholar: `https://scholar.google.com/scholar?q=${qScholar}`,
+          epmc: `https://europepmc.org/search?query=${qEpmc}`
+        };
+      }
+
+      function renderBulkBar(shown) {
+        const idSet = new Set(papers.map(p => p.id));
+        for (const id of [...selectedIds]) if (!idSet.has(id)) selectedIds.delete(id);
+        const bar = $('r_bulkBar');
+        const n = selectedIds.size;
+        bar.hidden = n === 0;
+        if (n > 0) $('r_bulkCount').textContent = `${n} selected`;
+        const allShownSelected = shown.length > 0 && shown.every(p => selectedIds.has(p.id));
+        $('r_selAllBtn').textContent = allShownSelected ? 'Deselect all' : `Select all (${shown.length})`;
+      }
+
       function renderPaperCardHtml(p, idx, cutoff, cutShort, style, cats) {
         const rec = isOnOrAfterCutoff(p.date, cutoff);
         const citable = p.sourceType === 'primary' && rec === true;
@@ -5293,7 +5573,9 @@
           ? `<a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
           : `<span class="paper-title">${esc(p.title)}</span>`;
         const isOpen = openDrawers.has(p.id);
-        const hasNotes = Boolean((p.notes || '').trim());
+        const isSel = selectedIds.has(p.id);
+        const ex = ensureExtract(p);
+        const hasDetails = Boolean((p.notes || '').trim() || hasExtractData(p));
         const doiHtml = p.doi ? ` · <span class="num">${esc(p.doi)}</span>` : '';
         const tagsHtml = (p.tags || []).length
           ? '<div class="paper-tags">' + p.tags.map(t => `<span class="ptag">${esc(t)}</span>`).join('') + '</div>'
@@ -5301,10 +5583,12 @@
         const curCat = catById(p.category).id;
         const curSt = p.readingStatus || 'to_read';
         const catOpts = cats.map(c => `<option value="${esc(c.id)}"${c.id === curCat ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+        const pdf = pdfLinksFor(p);
 
         return `<article class="paper-card ${citable ? 'citable' : 'flagged'}${density === 'compact' ? ' compact' : ''}${isOpen ? ' drawer-open' : ''}" data-pid="${esc(p.id)}">` +
           '<div class="paper-head">' +
           '<div class="paper-title-wrap">' +
+          `<input type="checkbox" class="sel-chk" data-act="sel"${isSel ? ' checked' : ''} aria-label="Select paper">` +
           `<button type="button" class="star-btn${p.starred ? ' on' : ''}" data-act="star" title="Star paper" aria-label="Star paper">${p.starred ? '★' : '☆'}</button>` +
           titleHtml +
           '</div>' +
@@ -5324,8 +5608,9 @@
           '</select>' +
           `<button type="button" class="nlm-btn${p.inNotebookLM ? ' on' : ''}" data-act="nlm">${p.inNotebookLM ? '✓ NotebookLM' : '+ NotebookLM'}</button>` +
           '<span class="compact-btns">' +
+          `<a class="pdf-link" href="${esc(pdf.scholar)}" target="_blank" rel="noopener noreferrer" title="Search Google Scholar for PDF">PDF</a>` +
           `<button type="button" class="act ghost sm" data-act="copyRef" data-idx="${idx}" title="Copy ${esc(style.toUpperCase())} reference">Cite</button>` +
-          `<button type="button" class="act ghost sm" data-act="toggle" title="Expand details & notes">${isOpen ? '▴' : (hasNotes ? '▾ ●' : '▾')}</button>` +
+          `<button type="button" class="act ghost sm" data-act="toggle" title="Expand details & notes">${isOpen ? '▴' : (hasDetails ? '▾ ●' : '▾')}</button>` +
           '</span>' +
           '</div>' +
           '</div>' +
@@ -5333,28 +5618,103 @@
           tagsHtml +
           '<div class="paper-actions">' +
           `<select class="cat-sel" data-act="cat" aria-label="Move to category">${catOpts}</select>` +
+          `<a class="pdf-link" href="${esc(pdf.scholar)}" target="_blank" rel="noopener noreferrer" title="Find PDF on Google Scholar">Find PDF</a>` +
+          `<a class="pdf-link" href="${esc(pdf.epmc)}" target="_blank" rel="noopener noreferrer" title="Check Open Access full text on Europe PMC">Europe PMC</a>` +
           `<button type="button" class="act ghost sm" data-act="copyIn" data-idx="${idx}">Copy in-text</button>` +
           `<button type="button" class="act ghost sm" data-act="copyRef" data-idx="${idx}">Copy ${esc(style.toUpperCase())} ref</button>` +
-          `<button type="button" class="act ghost sm" data-act="toggle">${isOpen ? 'Hide' : 'Abstract & Notes'}${hasNotes ? ' ●' : ''}</button>` +
+          `<button type="button" class="act ghost sm" data-act="toggle">${isOpen ? 'Hide' : 'Abstract & Notes'}${hasDetails ? ' ●' : ''}</button>` +
           '<button type="button" class="act ghost sm" data-act="del">Delete</button>' +
           '</div>' +
           `<div class="paper-drawer"${isOpen ? '' : ' hidden'}>` +
           (p.abstract ? `<p class="paper-abs"><strong>Abstract:</strong> ${esc(p.abstract)}</p>` : '<p class="paper-abs"><em>No abstract stored.</em></p>') +
+          '<div class="ext-grid">' +
+          `<label>Material / System<input type="text" data-ext="system" value="${esc(ex.system)}" placeholder="e.g. LA-GG + HA + 5 mol% Ga-BG"></label>` +
+          `<label>Cell Line / Model<input type="text" data-ext="cells" value="${esc(ex.cells)}" placeholder="e.g. Saos-2, MG-63, MC3T3-E1"></label>` +
+          `<label>Dose / Porosity / Modulus<input type="text" data-ext="doseMech" value="${esc(ex.doseMech)}" placeholder="e.g. 80 µM Ga³⁺ · 65% por · 110 MPa"></label>` +
+          `<label>Key Finding / Takeaway<input type="text" data-ext="finding" value="${esc(ex.finding)}" placeholder="e.g. Selective tumor kill, ALP ↑"></label>` +
+          '</div>' +
           `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Tags (comma-separated)<input type="text" data-act="tags" value="${esc((p.tags || []).join(', '))}" placeholder="ch2-intro, ga-kinetics, osteosarcoma"></label>` +
           `<label style="font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:4px">Private reading notes (included in .ris N1 export &amp; JSON backup)<textarea rows="3" data-act="notes" placeholder="Key methods, cell line, Ga concentration, thesis relevance...">${esc(p.notes || '')}</textarea></label>` +
           '</div>' +
           '</article>';
       }
 
+      function getMatrixRows() {
+        const base = selectedIds.size > 0
+          ? papers.filter(p => selectedIds.has(p.id))
+          : getFilteredPapers();
+        return $('r_matFilledOnly').checked ? base.filter(hasExtractData) : base;
+      }
+
+      function shortStudyLabel(p) {
+        const fams = (p.authors || []).map(a => parseAuthor(a).family);
+        const yr = yearOf(p.date);
+        if (!fams.length) return `Unknown (${yr})`;
+        if (fams.length === 1) return `${fams[0]} (${yr})`;
+        if (fams.length === 2) return `${fams[0]} & ${fams[1]} (${yr})`;
+        return `${fams[0]} et al. (${yr})`;
+      }
+
+      function renderMatrix() {
+        const rows = getMatrixRows();
+        const scope = selectedIds.size > 0 ? 'selected' : 'shown';
+        $('r_matBadge').textContent = `${rows.length} ${scope} stud${rows.length === 1 ? 'y' : 'ies'}`;
+        const wrap = $('r_matWrap');
+        if (!rows.length) {
+          wrap.innerHTML = papers.length === 0
+            ? '<p class="empty">Load starter papers or import a .ris file in the Research Library to populate your Chapter 2 comparison matrix.</p>'
+            : '<p class="empty">No studies match the current filters' + ($('r_matFilledOnly').checked ? ' (uncheck "Only rows with extracted data" to edit any paper inline).' : '.') + '</p>';
+          return;
+        }
+        const trs = rows.map(p => {
+          const ex = ensureExtract(p);
+          const cat = catById(p.category);
+          const st = (STATUS_META[p.readingStatus] || STATUS_META.to_read).label;
+          const studyHtml = p.url
+            ? `<a class="mat-study" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(shortStudyLabel(p))}</a>`
+            : `<span class="mat-study">${esc(shortStudyLabel(p))}</span>`;
+          return `<tr data-pid="${esc(p.id)}">` +
+            `<td>${studyHtml}<span class="mat-sub" title="${esc(p.title)}">${esc(p.title)}</span></td>` +
+            `<td><span style="display:inline-flex;align-items:center;gap:5px;white-space:nowrap"><span class="cat-dot" style="background:${esc(cat.color)}"></span>${esc(cat.name)}</span></td>` +
+            `<td><input type="text" data-mext="system" value="${esc(ex.system)}" placeholder="Material / system..."></td>` +
+            `<td><input type="text" data-mext="cells" value="${esc(ex.cells)}" placeholder="Cell line / assay..."></td>` +
+            `<td><input type="text" data-mext="doseMech" value="${esc(ex.doseMech)}" placeholder="Dose / mechanics..."></td>` +
+            `<td><input type="text" data-mext="finding" value="${esc(ex.finding)}" placeholder="Key finding..."></td>` +
+            `<td style="white-space:nowrap">${esc(st)}${p.inNotebookLM ? ' · ✓ NLM' : ''}</td>` +
+            '</tr>';
+        }).join('');
+        wrap.innerHTML =
+          '<table class="mat-tbl">' +
+          '<thead><tr><th>Study</th><th>Category</th><th>Material / System</th><th>Cell Line / Model</th><th>Dose / Porosity / Modulus</th><th>Key Finding</th><th>Status</th></tr></thead>' +
+          `<tbody>${trs}</tbody>` +
+          '</table>';
+      }
+
+      function buildMatrixMarkdown(rows) {
+        const cleanCell = s => String(s || '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim() || '—';
+        const lines = [
+          '| Study | Category | Material / System | Cell Line / Model | Dose / Porosity / Modulus | Key Finding | DOI |',
+          '| --- | --- | --- | --- | --- | --- | --- |'
+        ];
+        for (const p of rows) {
+          const ex = ensureExtract(p);
+          lines.push(`| ${cleanCell(shortStudyLabel(p))} | ${cleanCell(catById(p.category).name)} | ${cleanCell(ex.system)} | ${cleanCell(ex.cells)} | ${cleanCell(ex.doseMech)} | ${cleanCell(ex.finding)} | ${cleanCell(p.doi)} |`);
+        }
+        return lines.join('\n') + '\n';
+      }
+
       function renderResearch() {
         refreshTagFilter();
         refreshCategorySelectors();
         renderCategoryBar();
+        renderBackupStatus();
         applySubView();
         const cutoff = $('r_cutoff').value || '2023-12-01';
         const style = $('r_citeStyle').value || 'harvard';
         const groupBy = $('r_groupBy').value || 'category';
         const shown = getFilteredPapers();
+        renderBulkBar(shown);
+        renderMatrix();
 
         let citableCount = 0, nlmCount = 0, flagCount = 0, citedCount = 0;
         for (const p of papers) {
@@ -5462,12 +5822,120 @@
         ).join('');
       }
 
-      // Sub-view switcher, Category bar & Organization toolbar events
+      // Sub-view switcher, Category bar, Bulk bar, Matrix & Organization toolbar events
       $('r_viewLib').addEventListener('click', () => { viewMode = 'lib'; savePrefs(); applySubView(); });
+      $('r_viewMatrix').addEventListener('click', () => { viewMode = 'matrix'; savePrefs(); applySubView(); renderMatrix(); });
       $('r_viewNotes').addEventListener('click', () => { viewMode = 'notes'; savePrefs(); applySubView(); });
-      $('r_viewBoth').addEventListener('click', () => { viewMode = 'both'; savePrefs(); applySubView(); });
+      $('r_viewBoth').addEventListener('click', () => { viewMode = 'both'; savePrefs(); applySubView(); renderMatrix(); });
       $('r_densDetail').addEventListener('click', () => { density = 'detail'; savePrefs(); renderResearch(); });
       $('r_densCompact').addEventListener('click', () => { density = 'compact'; savePrefs(); renderResearch(); });
+
+      $('r_selAllBtn').addEventListener('click', () => {
+        const shown = getFilteredPapers();
+        if (!shown.length) return;
+        const allSel = shown.every(p => selectedIds.has(p.id));
+        if (allSel) {
+          for (const p of shown) selectedIds.delete(p.id);
+        } else {
+          for (const p of shown) selectedIds.add(p.id);
+        }
+        renderResearch();
+      });
+
+      $('r_bulkMove').addEventListener('click', () => {
+        const cid = $('r_bulkCat').value;
+        if (!cid || !selectedIds.size) return;
+        let moved = 0;
+        for (const p of papers) if (selectedIds.has(p.id)) { p.category = cid; moved++; }
+        savePapers(); renderResearch();
+        $('r_libMsg').textContent = `Moved ${moved} paper${moved === 1 ? '' : 's'} to "${catById(cid).name}".`;
+      });
+
+      $('r_bulkSetStatus').addEventListener('click', () => {
+        const st = $('r_bulkStatus').value;
+        if (!st || !selectedIds.size) return;
+        let n = 0;
+        for (const p of papers) if (selectedIds.has(p.id)) { p.readingStatus = st; n++; }
+        savePapers(); renderResearch();
+        $('r_libMsg').textContent = `Updated status to "${(STATUS_META[st] || STATUS_META.to_read).label}" for ${n} paper${n === 1 ? '' : 's'}.`;
+      });
+
+      $('r_bulkNlmOn').addEventListener('click', () => {
+        if (!selectedIds.size) return;
+        let n = 0;
+        for (const p of papers) if (selectedIds.has(p.id)) { p.inNotebookLM = true; n++; }
+        savePapers(); renderResearch();
+        $('r_libMsg').textContent = `Marked ${n} paper${n === 1 ? '' : 's'} as In NotebookLM.`;
+      });
+
+      $('r_bulkNlmOff').addEventListener('click', () => {
+        if (!selectedIds.size) return;
+        let n = 0;
+        for (const p of papers) if (selectedIds.has(p.id)) { p.inNotebookLM = false; n++; }
+        savePapers(); renderResearch();
+        $('r_libMsg').textContent = `Cleared NotebookLM flag for ${n} paper${n === 1 ? '' : 's'}.`;
+      });
+
+      $('r_bulkRis').addEventListener('click', () => {
+        const list = papers.filter(p => selectedIds.has(p.id));
+        if (!list.length) return;
+        const blob = new Blob([exportRis(list)], { type: 'application/x-research-info-systems;charset=utf-8' });
+        const fname = 'research_selected_' + new Date().toISOString().slice(0, 10) + '.ris';
+        if (window.__saveBlob) window.__saveBlob(fname, blob, `Exported ${list.length} selected papers to ${fname}.`, 'r_libMsg');
+      });
+
+      $('r_bulkDel').addEventListener('click', () => {
+        const n = selectedIds.size;
+        if (!n) return;
+        if (!confirm(`Delete ${n} selected paper${n === 1 ? '' : 's'} from your local browser library?`)) return;
+        papers = papers.filter(p => !selectedIds.has(p.id));
+        for (const id of selectedIds) openDrawers.delete(id);
+        selectedIds.clear();
+        savePapers(); renderResearch();
+        $('r_libMsg').textContent = `Deleted ${n} selected paper${n === 1 ? '' : 's'}.`;
+      });
+
+      $('r_bulkClear').addEventListener('click', () => { selectedIds.clear(); renderResearch(); });
+
+      // Matrix controls & inline editing
+      $('r_matFilledOnly').addEventListener('change', () => renderMatrix());
+      $('r_matWrap').addEventListener('input', e => {
+        const inp = e.target.closest('[data-mext]');
+        if (!inp) return;
+        const tr = inp.closest('[data-pid]');
+        if (!tr) return;
+        const p = papers.find(x => x.id === tr.dataset.pid);
+        if (!p) return;
+        ensureExtract(p)[inp.dataset.mext] = inp.value;
+        savePapers();
+        const filled = papers.filter(hasExtractData).length;
+        $('r_viewMatrix').textContent = filled ? `Compare Matrix (${filled})` : 'Compare Matrix';
+      });
+
+      $('r_copyMatMd').addEventListener('click', () => {
+        const rows = getMatrixRows();
+        if (!rows.length) { $('r_matMsg').textContent = 'No rows to copy.'; return; }
+        copyText(buildMatrixMarkdown(rows), $('r_matMsg'), `Copied ${rows.length}-row Markdown comparison table to clipboard.`);
+      });
+
+      $('r_exportMatCsv').addEventListener('click', () => {
+        const rows = getMatrixRows();
+        if (!rows.length) { $('r_matMsg').textContent = 'No rows to export.'; return; }
+        const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+        const header = ['Study', 'Title', 'Category', 'Material_System', 'Cell_Line_Model', 'Dose_Porosity_Modulus', 'Key_Finding', 'Reading_Status', 'In_NotebookLM', 'DOI', 'Notes'];
+        const csvRows = [header.join(','), ...rows.map(p => {
+          const ex = ensureExtract(p);
+          return [
+            q(shortStudyLabel(p)), q(p.title), q(catById(p.category).name),
+            q(ex.system), q(ex.cells), q(ex.doseMech), q(ex.finding),
+            q((STATUS_META[p.readingStatus] || STATUS_META.to_read).label),
+            q(p.inNotebookLM ? 'Yes' : 'No'), q(p.doi), q(p.notes || '')
+          ].join(',');
+        })];
+        const blob = new Blob([csvRows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+        const fname = 'chapter2_comparison_matrix_' + new Date().toISOString().slice(0, 10) + '.csv';
+        if (window.__saveBlob) window.__saveBlob(fname, blob, `Exported ${rows.length}-row comparison matrix to ${fname}.`, 'r_matMsg');
+      });
 
       $('r_toggleGroups').addEventListener('click', () => {
         if (!lastRenderedGroups.length) return;
@@ -5583,7 +6051,12 @@
         if (!card) return;
         const p = papers.find(x => x.id === card.dataset.pid);
         if (!p) return;
-        if (el.dataset.act === 'type') {
+        if (el.dataset.act === 'sel') {
+          if (el.checked) selectedIds.add(p.id);
+          else selectedIds.delete(p.id);
+          renderBulkBar(getFilteredPapers());
+          renderMatrix();
+        } else if (el.dataset.act === 'type') {
           p.sourceType = el.value;
           savePapers(); renderResearch();
         } else if (el.dataset.act === 'status') {
@@ -5600,6 +6073,18 @@
       });
 
       $('r_paperList').addEventListener('input', e => {
+        const extEl = e.target.closest('[data-ext]');
+        if (extEl) {
+          const card = extEl.closest('[data-pid]');
+          if (!card) return;
+          const p = papers.find(x => x.id === card.dataset.pid);
+          if (!p) return;
+          ensureExtract(p)[extEl.dataset.ext] = extEl.value;
+          savePapers();
+          const filled = papers.filter(hasExtractData).length;
+          $('r_viewMatrix').textContent = filled ? `Compare Matrix (${filled})` : 'Compare Matrix';
+          return;
+        }
         const el = e.target.closest('[data-act="notes"]');
         if (!el) return;
         const card = el.closest('[data-pid]');
@@ -5682,6 +6167,7 @@
             notes: '',
             sourceType: item.sourceType || inferSourceType(item.title, item.journal, item.doi, item.url, 'JOUR'),
             readingStatus: 'to_read',
+            extract: emptyExtract(),
             inNotebookLM: false,
             starred: false,
             addedAt: today
@@ -5764,6 +6250,7 @@
             notes: '',
             sourceType: inferSourceType(title, journal, doi, 'https://doi.org/' + doi, m.type === 'dissertation' ? 'THES' : 'JOUR'),
             readingStatus: 'to_read',
+            extract: emptyExtract(),
             inNotebookLM: false,
             starred: false,
             addedAt: new Date().toISOString().slice(0, 10)
@@ -5804,6 +6291,7 @@
           sourceType: $('r_mType').value || 'primary',
           category: ($('r_mCat') && $('r_mCat').value) || 'uncat',
           readingStatus: 'to_read',
+          extract: emptyExtract(),
           inNotebookLM: false,
           starred: false,
           addedAt: new Date().toISOString().slice(0, 10)
@@ -5857,13 +6345,16 @@
         const list = getFilteredPapers();
         if (!list.length) { $('r_libMsg').textContent = 'No visible papers to export.'; return; }
         const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-        const header = ['Title', 'Authors', 'Date', 'Journal', 'DOI', 'Category', 'Reading_Status', 'Type', 'In_NotebookLM', 'Starred', 'Tags', 'Notes'];
-        const rows = [header.join(','), ...list.map(p => [
-          q(p.title), q((p.authors || []).join('; ')), q(p.date), q(p.journal), q(p.doi),
-          q(catById(p.category).name), q((STATUS_META[p.readingStatus] || STATUS_META.to_read).label),
-          q(p.sourceType), q(p.inNotebookLM ? 'Yes' : 'No'), q(p.starred ? 'Yes' : 'No'),
-          q((p.tags || []).join('; ')), q(p.notes || '')
-        ].join(','))];
+        const header = ['Title', 'Authors', 'Date', 'Journal', 'DOI', 'Category', 'Reading_Status', 'Type', 'In_NotebookLM', 'Starred', 'Tags', 'Material_System', 'Cell_Line_Model', 'Dose_Porosity_Modulus', 'Key_Finding', 'Notes'];
+        const rows = [header.join(','), ...list.map(p => {
+          const ex = ensureExtract(p);
+          return [
+            q(p.title), q((p.authors || []).join('; ')), q(p.date), q(p.journal), q(p.doi),
+            q(catById(p.category).name), q((STATUS_META[p.readingStatus] || STATUS_META.to_read).label),
+            q(p.sourceType), q(p.inNotebookLM ? 'Yes' : 'No'), q(p.starred ? 'Yes' : 'No'),
+            q((p.tags || []).join('; ')), q(ex.system), q(ex.cells), q(ex.doseMech), q(ex.finding), q(p.notes || '')
+          ].join(',');
+        })];
         const blob = new Blob([rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
         const fname = 'research_library_' + new Date().toISOString().slice(0, 10) + '.csv';
         if (window.__saveBlob) window.__saveBlob(fname, blob, `Exported ${list.length} papers to ${fname}.`, 'r_libMsg');
@@ -5880,6 +6371,7 @@
 
       // Full 4-Tab Workspace Backup & Restore (.json)
       $('r_backupAll').addEventListener('click', () => {
+        markBackedUp();
         const data = {};
         for (const k of WORKSPACE_KEYS) {
           try {
@@ -5919,6 +6411,7 @@
               }
             }
             loadAllResearchState();
+            markBackedUp();
             renderResearch();
             renderNotes();
             $('r_backupMsg').textContent = `Restored ${restoredKeys} workspace sections from ${f.name}. Reloading tabs…`;
@@ -5936,6 +6429,10 @@
 
       function loadAllResearchState() {
         try {
+          const bm = JSON.parse(localStorage.getItem(BACKUP_KEY) || 'null');
+          backupMeta = bm && typeof bm === 'object' ? { lastBackupAt: bm.lastBackupAt || '', dirtyCount: Number(bm.dirtyCount) || 0 } : { lastBackupAt: '', dirtyCount: 0 };
+        } catch (e) { backupMeta = { lastBackupAt: '', dirtyCount: 0 }; }
+        try {
           const c = JSON.parse(localStorage.getItem(CATS_KEY) || '[]');
           customCats = Array.isArray(c) ? c.filter(x => x && x.id && x.name) : [];
         } catch (e) { customCats = []; }
@@ -5943,7 +6440,7 @@
           const p = JSON.parse(localStorage.getItem(PAPERS_KEY) || '[]');
           papers = Array.isArray(p) ? p : [];
         } catch (e) { papers = []; }
-        // Auto-migrate existing saved papers that predate categories / reading status
+        // Auto-migrate existing saved papers that predate categories / reading status / extraction fields
         let migrated = false;
         const validCatIds = new Set(allCategories().map(c => c.id));
         for (const p of papers) {
@@ -5955,8 +6452,12 @@
             p.readingStatus = 'to_read';
             migrated = true;
           }
+          if (!p.extract || typeof p.extract !== 'object') {
+            p.extract = emptyExtract();
+            migrated = true;
+          }
         }
-        if (migrated) savePapers();
+        if (migrated) savePapers(true);
 
         try {
           const rawN = localStorage.getItem(NOTES_KEY);
@@ -5975,13 +6476,13 @@
             if (pr.sort) $('r_sort').value = pr.sort;
             if (pr.groupBy) $('r_groupBy').value = pr.groupBy;
             if (pr.density === 'compact' || pr.density === 'detail') density = pr.density;
-            if (pr.viewMode === 'lib' || pr.viewMode === 'notes' || pr.viewMode === 'both') viewMode = pr.viewMode;
+            if (pr.viewMode === 'lib' || pr.viewMode === 'matrix' || pr.viewMode === 'notes' || pr.viewMode === 'both') viewMode = pr.viewMode;
           }
         } catch (e) { }
       }
 
       window.__refreshResearch = () => { renderResearch(); renderNotes(); };
-      window.__researchHelpers = { parseRis, exportRis, formatCitation, isOnOrAfterCutoff, parseAuthor, inferSourceType, inferCategory, buildGroups, allCategories };
+      window.__researchHelpers = { parseRis, exportRis, formatCitation, isOnOrAfterCutoff, parseAuthor, inferSourceType, inferCategory, buildGroups, allCategories, buildMatrixMarkdown, pdfLinksFor };
 
       loadAllResearchState();
       renderResearch();
