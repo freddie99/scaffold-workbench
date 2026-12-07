@@ -1,0 +1,19 @@
+# Local private notes & research files
+*Handoff*.md
+lit_alert_bot.py
+lit_seen.json
+Literature_Audit*
+Lit_Digest_*
+*.ris
+scaffold_workbench_backup_*.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Generated exports / scratch files
+*.stl
+*.zip
+.DS_Store
+Thumbs.db
