@@ -6026,6 +6026,39 @@
       $('r_cancelCatBtn').addEventListener('click', () => { $('r_newCatBar').hidden = true; $('r_newCatName').value = ''; });
       $('r_newCatName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); createCustomCategory(); } });
 
+      function toggleCardSelection(pid, shiftKey, targetChecked) {
+        if (shiftKey && lastSelectedId && lastSelectedId !== pid) {
+          const ordered = lastRenderedGroups.length
+            ? lastRenderedGroups.flatMap(g => g.items)
+            : getFilteredPapers();
+          const i1 = ordered.findIndex(x => x.id === lastSelectedId);
+          const i2 = ordered.findIndex(x => x.id === pid);
+          if (i1 !== -1 && i2 !== -1) {
+            const [lo, hi] = i1 < i2 ? [i1, i2] : [i2, i1];
+            for (let i = lo; i <= hi; i++) {
+              if (targetChecked) selectedIds.add(ordered[i].id);
+              else selectedIds.delete(ordered[i].id);
+            }
+          } else {
+            if (targetChecked) selectedIds.add(pid);
+            else selectedIds.delete(pid);
+          }
+        } else {
+          if (targetChecked) selectedIds.add(pid);
+          else selectedIds.delete(pid);
+        }
+        lastSelectedId = pid;
+        try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (_) { }
+        renderResearch();
+      }
+
+      // Prevent browser text-highlight when Shift-clicking cards or checkboxes
+      $('r_paperList').addEventListener('mousedown', e => {
+        if (e.shiftKey && !e.target.closest('input[type="text"],textarea,select')) {
+          e.preventDefault();
+        }
+      });
+
       // Event delegation for paper cards & group headers
       $('r_paperList').addEventListener('click', e => {
         const gSel = e.target.closest('[data-gsel]');
@@ -6042,27 +6075,17 @@
         if (selBox) {
           const card = selBox.closest('[data-pid]');
           if (!card) return;
-          const pid = card.dataset.pid;
-          if (e.shiftKey && lastSelectedId && lastSelectedId !== pid) {
-            const ordered = lastRenderedGroups.length
-              ? lastRenderedGroups.flatMap(g => g.items)
-              : getFilteredPapers();
-            const i1 = ordered.findIndex(x => x.id === lastSelectedId);
-            const i2 = ordered.findIndex(x => x.id === pid);
-            if (i1 !== -1 && i2 !== -1) {
-              const [lo, hi] = i1 < i2 ? [i1, i2] : [i2, i1];
-              for (let i = lo; i <= hi; i++) {
-                if (selBox.checked) selectedIds.add(ordered[i].id);
-                else selectedIds.delete(ordered[i].id);
-              }
-            }
-          } else {
-            if (selBox.checked) selectedIds.add(pid);
-            else selectedIds.delete(pid);
-          }
-          lastSelectedId = pid;
-          renderResearch();
+          toggleCardSelection(card.dataset.pid, !!e.shiftKey, !!selBox.checked);
           return;
+        }
+        if (e.shiftKey && !e.target.closest('a,button,select,input,textarea')) {
+          const card = e.target.closest('[data-pid]');
+          if (card) {
+            e.preventDefault();
+            const pid = card.dataset.pid;
+            toggleCardSelection(pid, true, !selectedIds.has(pid));
+            return;
+          }
         }
         const gCopy = e.target.closest('[data-gcopy]');
         if (gCopy) {
