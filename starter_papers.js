@@ -1,2 +1,455 @@
-// Public peer-reviewed primary literature starter pack (PubMed / Europe PMC / OpenAlex / Crossref, >= Dec 2023)
-window.__STARTER_PAPERS = [{"title":"Mesoporous bioactive glass-ceramic co-loaded with gallium and eugenol: an antibiotic-free, dual-functional strategy for enhanced infection control and bone regeneration","authors":["Li YJ","Wei CY","Liao YC","Ko YC","Chien CS","Shih CJ"],"date":"2026-12-03","journal":"Journal of materials chemistry. B","doi":"10.1039/d6tb00764c","url":"https://doi.org/10.1039/d6tb00764c","abstract":"Bacterial infections, particularly osteomyelitis induced by methicillin-resistant Staphylococcus aureus (MRSA), pose significant challenges in orthopedics. To address the need for non-antibiotic material-based strategies for infection control and bone repair, a gallium-doped mesoporous bioactive glass-ceramic loaded with eugenol (Eugenol/MBGC-Ga) was developed. MBGC-Ga powders were synthesized via a sol-gel process, followed by vacuum-assisted eugenol loading. Physicochemical characterization confirmed the preservation of the mesoporous structure and successful eugenol incorporation through interactions with the silicate network. Antibacterial assays demonstrated that Eugenol/MBGC-Ga exhibited antibacterial activity against MRSA and inhibited MRSA biofilm formation. These effects were primarily attributed to eugenol, which can compromise bacterial membrane integrity, increase membrane permeability, disrupt essential cellular functions, and interfere with biofilm development. In vitro biological evaluations showed that the material was cytocompatible and supported osteogenic differentiation of human dental pulp stem cells (hDPSCs), as indicated by alkaline phosphatase (ALP) activity and calcium nodule formation. The material extract also supported HUVEC migration in a wound healing assay, indicating that it did not markedly impair endothelial cell motility under the tested conditions. Taken together, Eugenol/MBGC-Ga may serve as a promising non-antibiotic biomaterial candidate for further investigation in treating infected bone defects.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Injectable Curcumin-Loaded Gellan Gum/Pea Protein Isolate Hydrogels Reinforced with Different Calcium Phosphate Phases: Physicochemical Properties, Drug Release, and Antibacterial Activity","authors":["Phongsawat T","Rungsiwiwut R","Chuysinuan P","Pengsuk C","Thanyacharoen T","Teerawongsuwan S","Techasakul S","Nooeaid P"],"date":"2026-11-16","journal":"ACS omega","doi":"10.1021/acsomega.6c06695","url":"https://doi.org/10.1021/acsomega.6c06695","abstract":"Chronic bone infection remains challenging to treat because limited drug penetration and impaired tissue regeneration can compromise therapeutic outcomes, highlighting the need for effective localized treatment strategies. In this study, injectable gellan gum/pea protein isolate (GG/PPI) composite hydrogels containing hydroxyapatite (HA), β-tricalcium phosphate (β-TCP), and biphasic calcium phosphate (BCP) were developed and evaluated for their physicochemical properties, injectability, rheological behavior, aqueous stability, and in vitro cytotoxicity. All formulations showed interconnected porous structures with pore sizes of approximately 50-600 μm, substantial water absorption, and successful injection through a 20G needle. Incorporation of calcium phosphate improved the viscoelastic properties of the GG/PPI matrix, with β-TCP/GG/PPI hydrogel showing the highest storage modulus. Cytotoxicity was evaluated using human ovarian follicular fluid-derived mesenchymal stem cells, and all hydrogel extracts maintained cell viability above 70% across the tested concentration range, indicating no pronounced in vitro cytotoxicity. Curcumin was then incorporated to investigate drug release and antibacterial activity. The curcumin-loaded hydrogels showed a biphasic release profile. Cur-β-TCP/GG/PPI hydrogel released curcumin more rapidly and to a greater extent, whereas Cur-HA/GG/PPI and Cur-BCP/GG/PPI hydrogels showed more sustained release. Cur-β-TCP/GG/PPI hydrogel also produced significantly greater antibacterial activity against Escherichia coli than the HA- and BCP-containing formulations, while no significant differences among the three formulations were observed against Staphylococcus aureus. Overall, the results show that CaP phase composition influenced the physicochemical behavior, curcumin release, and strain-dependent antibacterial response of the injectable GG/PPI hydrogels, supporting their potential as localized drug delivery systems for bone-related applications.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"Insights into Schiff-base crosslinking in chitosan porous scaffolds: the role of dialdehyde polysaccharide ionic nature and bioactive functionalization","authors":["Salagierski S","Gura W","Zagrajczuk B","Wojteczko A","Serafim A","Stancu IC","Jamróz E","Cholewa-Kowalska K","Dziadek M"],"date":"2026-09-02","journal":"Journal of materials chemistry. B","doi":"10.1039/d6tb00787b","url":"https://doi.org/10.1039/d6tb00787b","abstract":"This study introduces a systematic framework for fabricating chitosan porous scaffolds using five green dialdehyde polysaccharides (DAPs: chitosan, dextran, gellan, xanthan, and furcellaran) as sustainable click-chemistry-inspired crosslinkers. For the first time we demonstrated that scaffold properties are governed by the DAP's ionic character and acid strength. The covalent Schiff base formation dominates in porous scaffolds crosslinked with non-ionic oxidized dextran, ensuring the highest porosity and lowest degradation rate. Conversely, the use of anionic DAPs introduces competitive polyelectrolyte complexation (PEC) effects. We demonstrated that the acid strength of the anionic group is critical: the highly acidic sulfate groups of furcellaran cause the rapid destabilization of the PEC via competitive ion-exchange in PBS, resulting in the high rate of degradation despite creating the most compact structure - lowest swelling and porosity. Meanwhile, the highly rigid and high-molecular-weight oxidized xanthan gum proves to be an effective anionic DAP in achieving superior mechanical properties. Integration of bioactive modifiers (gelatin, Sr-doped sol-gel-derived bioactive glass, rosmarinic acid) further tunes the microarchitecture, mineralization, and mechanical behaviour. While these additives had minimal effect on the materials swelling and stability in vitro, gelatin notably reduced scaffold porosity and pore size, while bioactive glass promoted mineralization in PBS and significantly enhanced scaffold mechanical performance. In vitro studies confirmed that all formulations exhibit composition-dependent modulation of human fibroblast proliferation, while maintaining superior cytocompatibility. These findings establish critical guidelines for the rational design of multifunctional, ionically-tailored scaffolds, positioning DAPs as versatile tools for precisely engineered biomimetic matrices in advanced regenerative medicine.","tags":["gellan-bioglass"],"sourceType":"primary"},{"title":"Injectable gellan gum hydrogel systems with Doxorubicin and melanin nanoparticles for chemo-photothermal osteosarcoma treatment","authors":["Caldas M","da Silva LP","Kwon IK","Correlo VM","Reis RL"],"date":"2026-08-24","journal":"Biomaterials advances","doi":"10.1016/j.bioadv.2026.215125","url":"https://doi.org/10.1016/j.bioadv.2026.215125","abstract":"Osteosarcoma remains one of the most aggressive bone malignancies, with limited advances in effective therapies. Herein, we developed injectable, in situ gel-forming hydrogels based on gellan gum (GG, 0.75% and 1.25% w/v), naturally extracted melanin nanoparticles (MNPs, 0-500 μg/mL), and Doxorubicin (Dox, 20 μg/mL) for localized chemo-photothermal therapy. Therapeutic efficacy was assessed using a physiologically relevant 3D osteosarcoma model mimicking post-surgical bone defects, generated by encapsulating Saos-2 cells within collagen hydrogels. Cells fully colonized the constructs within 7 days, remaining viable, proliferative, and expressing osteoblastic markers (Runx-2 and ALP). GG concentration modulated hydrogel rheology, injectability, water uptake, and degradation. Upon near-infrared (NIR) irradiation, MNP-loaded hydrogels reached temperatures above 60 °C within 5 min, reducing tumor cell viability to 43% after 24 h. Dox release profiles depended on MNP incorporation: GG(Dox) exhibited a burst release (~30% within 1 h), whereas GG(Dox-MNPs) enabled sustained release (~20% over 48 h). After 7 days of treatment, GG(Dox) reduced tumor viability to 11%, while GG(Dox-MNPs) achieved 27%. Overall, these hydrogels demonstrate strong chemo- and photothermal antitumor efficacy in a 3D osteosarcoma model, offering a versatile platform adaptable through controlled NIR irradiation and drug delivery.","tags":["gellan-osteosarcoma"],"sourceType":"primary"},{"title":"Engineered gallium-doped lithium-containing mesoporous bioactive glass nanorods with controlled dissolution and enhanced cytocompatibility for bone-related applications","authors":["Lakshmi A","Kumari K","Rao P","Madaboosi N","Reben M","Prasad P"],"date":"2026-08","journal":"Journal of Non-Crystalline Solids","doi":"10.1016/j.jnoncrysol.2026.124155","url":"https://doi.org/10.1016/j.jnoncrysol.2026.124155","abstract":"","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Injectable Hydrogels Composed of Thiolated Chitosan, Silk Fibroin, and Gallium-Doped Bioactive Glass Nanoparticles for Bone Regeneration and Osteosarcoma Suppression","authors":["Liu J","Tan R","Wang C","Li G","Zheng H","Wan Y"],"date":"2026-01-30","journal":"International journal of nanomedicine","doi":"10.2147/ijn.s574545","url":"https://doi.org/10.2147/ijn.s574545","abstract":"Purpose: The repair and reconstruction of bone defects resulting from tumor-related bone resection surgery face significant challenges. Developing biomaterials with dual functions of tumor therapy and bone regeneration is a promising strategy for osteosarcoma treatment. Methods and Results: In this study, gallium-doped bioactive glass nanoparticles (GaBG NPs) with Ga contents of 5-15 mol% were synthesize and integrated into thiolated chitosan (CS-NAC) and silk fibroin (SF) composites to fabricate hydrogels systems for post-surgical bone repair applications. The optimized hydrogel system exhibited good injectability with a gelation time of approximately 4 min, moderate mechanical strength (> 3 kPa), high porosity, and sustained release of Si, Ca, and Ga ions within physiologically safe levels. In vitro, studies demonstrated that the GaBG-embedded hydrogels remarkably advanced the proliferation and osteogenic differentiation of MC3T3-E1 cells, while significantly inhibiting the growth of UMR-106 osteosarcoma cells, with the 15GaBG/CNS hydrogel reducing cell viability to <5% at 72 h. In a rat model of critical-sized calvarial defects, new bone formation reached 55 ± 8% of defect area after 8 weeks without additional cells or growth factors. Moreover, an osteosarcoma model in nude mice confirmed that the 15GaBG/CNS hydrogel significantly suppressed tumor growth without inducing detectable adverse effects in major organs. Conclusion: These findings indicate that the developed GaBG/CNS composite hydrogels possess considerable potential for simultaneous bone regeneration and osteosarcoma inhibition.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Multifunctional polyoxomolybdate cluster loaded into hydrogel for augmented bone regeneration through synergistic immunomodulation and osteogenesis","authors":["Zhang M","Xu F","Cao J","Liu S","Li K","Zhang Y","Chen Y","Jia S","Shi Y","Kang K","Du X","Zhang T"],"date":"2026-01-08","journal":"Bioactive materials","doi":"10.1016/j.bioactmat.2025.12.056","url":"https://doi.org/10.1016/j.bioactmat.2025.12.056","abstract":"Fracture nonunion or delayed union presents a significant challenge in orthopedic practice. Bone healing is a complex physiological process that initiates with the modulation of inflammatory immunity and progresses through critical stages, including angiogenesis, osteogenic differentiation, and biomineralization. The intrinsic link among immune homeostasis, bacterial clearance, and osteogenic microenvironments underscores the need for an integrated therapeutic strategy. To address these challenges, we developed a multifunctional molybdenum-based polyoxometalate cluster (Mo-POM) modified with gallic acid (GA). Theoretical and experimental evidence confirms that electron transfer from GA to the Mo-POM cluster narrows the HOMO-LUMO energy gap, enhancing its multi-enzyme mimetic activity for effective reactive oxygen species (ROS) scavenging, thereby remodeling the immune microenvironment. The Mo-POM also exhibits broad-spectrum antibacterial function through synergistic disruption of bacterial membranes and biofilms. To ensure practical applicability and sustained release, the Mo-POM was encapsulated within a gellan gum/nano-hydroxyapatite (GG/nHA) hydrogel scaffold. The resulting Mo-POM@GG/nHA system effectively coordinates early immunomodulation and antibacterial activity with enhanced biomineralization in the bone regeneration process. Although polyoxometalates have demonstrated versatile biochemical properties, their application in bone regeneration remains largely unexplored. This work demonstrates that a single Mo-POM cluster acts as a core modulator, achieving the \"three birds with one stone\" effect by eliminating inflammation, modulating the immune microenvironment, and boosting osteogenesis, thereby providing a new avenue for designing a new class of integrated biomaterials for orthopedic applications.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"Multi-modal therapeutic action of gallium-containing bioactive glass against osteosarcoma and bacterial pathogens","authors":["Lucas Pereira Lopes de Souza","João Henrique Lopes","Luis Felipe Moreira Oliveira","Farah N. S. Raja","Archana Singh","Shirin B. Hanaei","Darrell Green","Adrian Gardner","Jonathan Daniel Stevenson","Richard Alan Martin"],"date":"2026-01-01","journal":"Engineered Regeneration","doi":"10.1016/j.engreg.2026.05.001","url":"https://doi.org/10.1016/j.engreg.2026.05.001","abstract":"Despite multimodal therapy, bone tumours can lead to high morbidity and poor survival, with recurrent limited success from trials investigating targeted or immunotherapies. Surgery remains essential and is often the only option available for refractory disease, skeletal metastases, and some benign bone lesions. However, primary bone tumours, such as osteosarcoma, often recur locally when complete resection is hindered by limited safety margins or proximity to vital structures. A multifunctional biomaterial capable of eradicating residual tumour cells while promoting bone regeneration could significantly improve outcomes of surgical procedures in these clinical settings. Here, we report the anticancer and antibacterial properties of gallium-containing bioactive glasses (Ga-BGs). We show that osteosarcoma cell lines are especially sensitive to gallium and that Ga-BGs can release therapeutic levels of gallium ions that selectively kill osteosarcoma cells. Our mechanistic investigation reveals that gallium promotes a multi-pronged molecular attack on key hallmarks of cancer cells, primarily through disrupting iron metabolism leading to increased oxidative stress, induction of cell death pathways, and suppression of oncogenic and metastatic signalling. Moreover, gallium nitrate and Ga-BGs are shown to present inhibitory effects upon gram-negative bacteria P. aeruginosa . Taken together, our results indicate that Ga-BGs constitute a model biomaterial for the development of multi-functional scaffolds for the treatment of osteosarcoma.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"3D Bioprinted Constructs Enriched with Zinc-Doped Bioactive Glass Promote Antibacterial Activity and Osteochondral Tissue Regeneration","authors":["Loukelis K","Kontogianni GI","Arango-Ospina M","Triantopoulou N","Alpantaki K","Batsali A","Pontikoglou C","Vidaki M","Boccaccini AR","Chatzinikolaidou M"],"date":"2025-12-07","journal":"Advanced healthcare materials","doi":"10.1002/adhm.202503186","url":"https://doi.org/10.1002/adhm.202503186","abstract":"Hydrogel-based bioprinting with living cells has opened new opportunities for regenerating bone and cartilage tissues. Nevertheless, the development of patient-specific, customized osteochondral implants with antimicrobial functionality employing biomimetic materials remains an unmet challenge. This study presents the development of extrusion-based 3D bioprinted osteochondral constructs utilizing functional biomaterial inks, exploiting the effect of ionic dissolution products from zinc-doped bioactive glass (Zn-BG) based on the ICIE16 BG composition, when combined with a flexible, biocompatible polymeric network comprising gellan gum and poly(vinyl alcohol). Adipose-derived stromal cells are incorporated within the bioinks, due to their enriched osteochondral differentiation capacity. The presence of Zn-BG improved printing accuracy up to 73 ± 2%, compared to that of the control at 62 ± 1%. Bioinks showed comparable rheological properties with viscosity recovery rates over 90%. Moreover, Zn-BG led to a significant reduction of biodegradation rate and statistically significant antibacterial activity against Staphylococcus aureus and Escherichia coli. The 3D bioprinted microcomposite structures displayed significantly increased osteogenic and chondrogenic differentiation capacity compared to their counterparts without Zn-BGs, as evidenced by the expression levels of characteristic osteogenic and chondrogenic genes, and by histochemical staining of extracellular markers. The in vivo subcutaneous implantation of the constructs in mice corroborated the absence of any adverse immunological reactions.","tags":["gellan-bioglass"],"sourceType":"primary"},{"title":"Rheological kinetics of crosslinking gellan gum— bioactive glass composites","authors":["Astanina A","Massera J","Kellomäki M","Koivisto J"],"date":"2025-12","journal":"Materials Today Communications","doi":"10.1016/j.mtcomm.2025.114133","url":"https://doi.org/10.1016/j.mtcomm.2025.114133","abstract":"","tags":["gellan-bioglass"],"sourceType":"primary"},{"title":"In Vitro Osteogenic Stimulation of Human Adipose-Derived MSCs on Biofunctional 3D-Printed Scaffolds","authors":["Munaò S","D'Amora U","Bauso LV","Ronca A","Manini P","Pezzella A","Raucci MG","Ambrosio L","Calabrese G"],"date":"2025-11-11","journal":"Biomedicines","doi":"10.3390/biomedicines13112755","url":"https://doi.org/10.3390/biomedicines13112755","abstract":"Background: Human adipose-derived mesenchymal stem cells (hADMSCs) are widely used in regenerative medicine due to their ability to proliferate and differentiate. Bone tissue engineering represents an innovative alternative to traditional grafts by combining biomimetic materials, stem cells, and bioactive factors to promote bone regeneration. Gellan gum (GG) is a promising scaffold material owing to its excellent biocompatibility and favorable physicochemical characteristics; however, chemical modifications such as methacrylation are necessary to enhance its mechanical strength and long-term stability. In this in vitro study, osteoprogenitor cells are cultured for 21 days on three 3D-printed GGMA-based scaffolds to evaluate their biological response: (i) neat GGMA, (ii) GGMA functionalized with hydroxyapatite (HAp), and (iii) GGMA functionalized with eumelanin derived from black soldier fly (BSF-Eumelanin). Methods: Cell adhesion, viability, proliferation and osteogenic differentiation are evaluated using MTT assays, histological staining (H&E and Alizarin Red S), alkaline phosphatase (ALP) activity, and gene expression analysis of key osteogenic markers. Results: Our results show that all GGMA-based scaffolds support cell adhesion, growth, and proliferation, while BSF-Eumelanin and HAp notably enhance osteogenic differentiation compared to neat GGMA. Conclusions: These findings highlight the potential of embedding bioactive factors into GGMA scaffolds to improve osteoconductive and osteoinductive performance, offering a promising strategy for bone repair.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"Gallium-Containing Bioactive Glasses: Their Influence on Ion Release and the Bioactivity of Resulting Glass Polyalkenoate Cements","authors":["Placek L","Perry D","Towler M","Wren A"],"date":"2025-07-10","journal":"Applied Sciences","doi":"10.3390/app15147756","url":"https://doi.org/10.3390/app15147756","abstract":"A series of glasses (0.48SiO2 − [0.40-x]ZnO − 0.12CaO-xGa2O3, x = 0, 0.8, 0.16) was developed to formulate a series of Ga-containing glass polyalkenoate cements (GPCs). The solubility of GPCs was tested using DI water, and it was found that the sample containing the highest mol% of Ga, LGa-2, had the most Ga ion release. The GPCs were incubated in SBF, and SEM/EDS analysis revealed that the at% of P increased, while the at% of Si decreased, highlighting the CaP precipitation on the GPC surface. The at% of Ga also decreased, reinforcing the Ga release from the GPC. Cellular testing against fibroblasts and osteoblasts showed that a concentration of 25 mg/mL of the liquid extracts from the LGa-2 GPC had increased cell viability compared to other concentrations and GPCs tested. Antibacterial studies against E. coli and S. epidermidis demonstrated inhibition zones around the GPCs, highlighting their effectiveness in the elimination of bacteria on contact.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Bioinspired 3D Bone Model: Mimicking the Cortical-Spongy Bone Architecture and Biology for Enhanced Physiological Representation of Bone","authors":["Bastos AR","da Silva LP","Reis RL","Correlo VM"],"date":"2025-07-09","journal":"ACS biomaterials science & engineering","doi":"10.1021/acsbiomaterials.5c00326","url":"https://doi.org/10.1021/acsbiomaterials.5c00326","abstract":"3D bone models are essential for studying bone physiology, developing therapies, and reducing animal use. Inspired by the hierarchical anatomy of the bone, we shaped previously developed gellan gum-hydroxyapatite spongy-like hydrogels into an outer ring and an inner disc to anatomically represent the cortical and spongy bone, respectively. Biomaterial properties remained stable postmolding, with the polymeric networks absorbing up to 500% of water and exhibiting 4 kPa stiffness. The outer ring was populated with human bone marrow mesenchymal stem cells (HBM-MSCs) and showed the expression of osteogenic genes (ALP/Runx-2/OPN/BSP) by day 14, with ALP and Runx-2 upregulated from day 7 (p < 0.5). Models also released angiogenic factors crucial for vasculogenesis, up to an average of 855 pg/mL VEGF, 38 pg/mL bFGF, and 2732 pg/mL Angiopoietin-1. The inner disc, loaded with HBM-MSCs and human dermal microvascular endothelial cells (HDMECs), formed tubular-like structures between days 7 and 14, along with the expression of endothelial cell-specific proteins (CD31/VE-cadherin/vWf) and extracellular matrix components (fibronectin/type I collagen). These effects may have been driven by the release of up to an average of 322 pg/mL VEGF, 243 pg/mL bFGF, and 184 pg/mL Angiopoietin-1. Constructs were then combined and cultured for an additional 7 days, showing a higher release of angiogenic factors in comparison to the independently cultured models, vasculature migration to the cortical-like part, and ALP expression in the spongy-like part. Overall, the 3D vascularized cortical-sponge-like model resembles the intricate cortical and spongy microarchitecture, offering a valuable platform for investigating bone (patho)physiology and potential therapies.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"Extrusion-Based 3D Bioprinted Gellan Gum/Poly(vinyl alcohol)/Nano-Hydroxyapatite Composite Bioinks Promote Bone Regeneration","authors":["Loukelis K","Kontogianni GI","Vlassopoulos D","Chatzinikolaidou M"],"date":"2025-06-02","journal":"Advanced healthcare materials","doi":"10.1002/adhm.202500365","url":"https://doi.org/10.1002/adhm.202500365","abstract":"Abstract 3D bioprinting is a versatile technology using bioinks comprising living cells mixed with biomaterials and biomolecules to biofabricate structures with precise spatial hierarchy. Based on this principle, novel 3D bioprinted constructs are designed, comprising the natural anionic polysaccharide gellan gum (GG), the synthetic polymer poly(vinyl alcohol) (PVA), and pre‐osteoblastic cells. Moreover, nano‐hydroxyapatite (nHA) is included to the GG/PVA blend as an osteoinductive biomaterial. The integration of nHA led to significantly improved printing accuracy, while the rheological evaluation showed that all bioinks exhibited shear‐thinning properties and viscosity recovery capability close to 90%. Biodegradation studies revealed reduced mass loss rates of up to 16% in the presence of nHA, compared to those of the GG/PVA control at 27%, after 3 weeks. Biocompatibility data correlate to the material stiffness, with lower GG concentration bioinks retaining cell viability higher than 85% after 7 days, while higher GG concentration counterparts showed values close to 50%. The osteogenic capacity of lower GG concentration bioinks are monitored through alkaline phosphatase, calcium, and collagen production, and osteogenic gene expression analysis, showing a significant upregulation in nHA‐containing bioinks. The results demonstrate that the nHA bioinks display viscoelastic properties and biological response suitable for bone tissue engineering applications.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"Development of nano hydroxyapatite loaded gellan gum nanocomposite scaffold for the regeneration of bone tissue affected by osteosarcoma","authors":["Huaidong Wang","Tao Bai","Mahani Yusoff","Nur Ain Atisya C. M. Khairuddin","Alina Irwana Muhamad A’srai","Mohd Hasmizam Razali"],"date":"2025-03-20","journal":"Results in Chemistry","doi":"10.1016/j.rechem.2025.102208","url":"https://doi.org/10.1016/j.rechem.2025.102208","abstract":"Advanced biomaterials play a critical role in promoting bone tissue engineering and regenerative medicine applications . This study aimed to fabricate a biomimetic scaffold incorporating nano-hydroxyapatite (nHA) and gellan gum (GG) for bone tissue repair. Nanocomposite scaffold loaded with nHA nanoparticles within a gellan gum matrix (nHA@GG) was successfully produced using a freeze-drying technique. Characterization by Fourier Transform Infrared Spectroscopy (FTIR), X-ray Diffraction (XRD), and Scanning Electron Microscopy (SEM) corroborated the successful fabrication of the nHA@GG nanocomposite scaffold. XRD and FTIR analyses verified the phase composition and chemical bonding characteristics of hydroxyapatite , aligning with its successful formation within the scaffold. These findings highlight the potential of the nHA@GG nanocomposite scaffold to facilitate and accelerate apatite growth in in-vitro models. This might be attributed to the presence of nHA, which can act as a nucleation site for secondary apatite layer formation. The nHA@GG scaffold demonstrated efficient encapsulation and drug loading, with 35.48 ± 0.84 % encapsulation and 25.75 ± 0.75 % drug loading of sodium alendronate . The cumulative drug release of 38 % was achieved within 4 days. Furthermore, biocompatibility studies utilizing MC3T3 cells demonstrated significant cell proliferation (>100 %) and high cell viability (>90 %) on the nHA@GG scaffold. These findings, coupled with the favorable physicochemical properties and non-toxic nature of the nHA@GG scaffold, highlight its promising potential as a biomaterial for bone tissue regeneration .","tags":["gellan-osteosarcoma","gellan-ha"],"sourceType":"primary"},{"title":"3D-printed gallium-infused scaffolds for osteolysis intervention and bone regeneration","authors":["Xi H","Jiang X","Xiong S","Zhang Y","Zhou J","Liu M","Zhou Z","Zhang C","Liu S","Long Z","Zhou J","Qian G"],"date":"2025-01-27","journal":"Materials today. Bio","doi":"10.1016/j.mtbio.2025.101524","url":"https://doi.org/10.1016/j.mtbio.2025.101524","abstract":"Exacerbation of osteolysis in osteoporotic bone defects presents a significant challenge for implant-based treatments. This underscores the urgent need to develop implants that actively mitigate osteolysis while simultaneously promoting bone regeneration. In this study, the osteogenic potential of mesoporous bioactive glass (MBG) and β-tricalcium phosphate (β-TCP) was combined with the anti-bone resorption property of Ga doping. Ga-MBG was synthesized using a self-transformation method and subsequently incorporated into β-TCP at concentrations of 5 wt%, 10 wt% and 15 wt%. Scaffolds were prepared using extrusion-based 3D printing. The cytocompatibility of the composite scaffolds and their regulatory effects on the differentiation of osteoblasts and osteoclasts were systematically examined. In addition, the molecular mechanisms underlying bone regeneration and osteolysis regulation in osteoblasts were explored. Subsequently, cranial defects were repaired in a rat model of osteoporosis to assess the therapeutic efficacy and biological safety of the optimal concentration of the Ga-MBG/TCP composite scaffold. These findings indicated that the 10 wt% Ga-MBG/TCP composite scaffold exhibited excellent biocompatibility, enhanced new bone formation, and effectively mitigated osteolysis. These results provide a foundation for further investigation into the optimal concentration of Ga-MBG implants and highlight their potential application in future therapies for osteoporotic bone defects.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Gellan gum-based multifunctional hydrogel with enduring sterilization and ROS scavenging for infected wound healing","authors":["Wang F","Li S","Wang X","Yang Q","Duan J","Yang Y","Mu H"],"date":"2024-10-26","journal":"International journal of biological macromolecules","doi":"10.1016/j.ijbiomac.2024.136888","url":"https://doi.org/10.1016/j.ijbiomac.2024.136888","abstract":"The progression of severe skin injury healing can be easily impeded by bacterial infections and the resultant overproduction of reactive oxygen species (ROS) within the wound microenvironment. In this study, we developed a multifunctional antibacterial hydrogel by integrating gallium ion-tannic acid and polydopamine particles into gellan gum via a facile heat-cooling process. By harnessing the synergistic effects of polydopamine for short-term photothermal therapy and gallium ion for long-term chemotherapy, the hydrogel obtained shows outstanding antibacterial activities. Sustained release of gallium ion and tannic acid ensures a prolonged sterilization along with ROS-scavenging benefits. Moreover, this hydrogel demonstrates superior cytocompatibility, hemostatic properties, as well as capabilities including promoting cell migration, and adsorption to bacterial cells and toxin. The therapeutic efficacy of the hydrogel was validated using a mouse model of MRSA-induced cutaneous infections. Overall, this work introduces a straightforward yet highly efficient multifunctional hydrogel platform that combines synergetic antibacterial actions, ROS scavenging, and hemostasis to enhance the healing of bacteria-associated wounds.","tags":["gellan-gallium"],"sourceType":"primary"},{"title":"Multifunctional gallium doped bioactive glasses: a targeted delivery for antineoplastic agents and tissue repair against osteosarcoma","authors":["Hanaei SB","Murugesan RC","Souza LP","Cadiz-Miranda JI","Jeys L","Wall IB","Martin RA"],"date":"2024-09-17","journal":"Biomedical materials (Bristol, England)","doi":"10.1088/1748-605x/ad76f1","url":"https://doi.org/10.1088/1748-605x/ad76f1","abstract":"Abstract Osteosarcoma (OS) is the mostly commonly occurring primary bone cancer. Despite comprehensive treatment programs including neoadjuvant chemotherapy and tumour resection, survival rates have not improved significantly since the 1970s. Survival rates are dramatically reduced for patients who suffer a local recurrence. Furthermore, primary bone cancer patients are at increased risk of bone fractures. Consequently, there is an urgent need for alternative treatment options. In this paper we report the development of novel gallium doped bioactive glass that selectively kill bone cancer cells whilst simultaneously stimulating new bone growth. Here we show, using a combination of 3-(4.5-dimethylthiazol-2-yl)-2.5-diphenyltetrazolium bromide, LIVE/DEAD assays and image analysis, that bioactive glasses containing gallium oxide are highly toxic and reduce both the proliferation and migration of bone cancer cells (Saos-2) in a dose dependant manner. Glasses containing 5 mol% gallium oxide reduced the viability of OS cells by 99% without being cytotoxic to the non-cancerous normal human osteoblasts (NHOst) control cells. Furthermore, Fourier transform infrared and energy-dispersive x-ray spectroscopy results confirmed the formation of an amorphous calcium phosphate/hydroxyapatite like layer on the surface of the bioactive glass particulates, after 7 d incubating in simulated body fluid, indicating the early stages of bone formation. These materials show significant potential for use in bone cancer applications as part of a multimodal treatment.","tags":["ga-bioglass"],"sourceType":"primary"},{"title":"Development of novel osteochondral scaffolds and relatedin vitroenvironment with the aid of chemical engineering principles","authors":["Zvicer J","Milosevic M","Medic A","Novak S","Obradovic B"],"date":"2024-08-29","journal":"Biomedical materials (Bristol, England)","doi":"10.1088/1748-605x/ad6ac1","url":"https://doi.org/10.1088/1748-605x/ad6ac1","abstract":"In tissue engineering, collaboration among experts from different fields is needed to design appropriate cell scaffolds and the required three-dimensional environment. Osteochondral tissue engineering is particularly challenging due to the need to provide scaffolds that imitate structural and compositional differences between two neighboring tissues, articular cartilage and bone, and the required complex biophysical environments for cultivating such scaffolds. This work focuses on two key objectives: first, to develop bilayered osteochondral scaffolds based on gellan gum and bioactive glass and, second, to create a biomimetic environment for scaffold characterization by designing and utilizing novel dual-medium cultivation bioreactor chambers. Basic chemical engineering principles were utilized to help achieve both aims. First, a simple heat transport model based on one-dimensional conduction was applied as a guideline for bilayer scaffold preparation, leading to the formation of a gelatinous upper part and a macroporous lower part with a thin, well-integrated interfacial zone. Second, a novel cultivation chamber was developed to be used in a dynamic compression bioreactor to provide possibilities for flow of two different media, such as chondrogenic and osteogenic. These chambers were utilized for characterization of the novel scaffolds with regard to bioactivity and stability under dynamic compression and fluid perfusion over 14 d, while flow distribution under different conditions was analyzed by a tracer method and residence time distribution analysis.","tags":["gellan-bioglass"],"sourceType":"primary"},{"title":"Hydroxyapatite/alginate/gellan gum inks with osteoconduction and osteogenic potential for bioprinting bone tissue analogues","authors":["Bastos AR","da Silva LP","Maia FR","Franco A","Noro J","Silva C","Oliveira JM","Reis RL","Correlo VM"],"date":"2024-05-24","journal":"International journal of biological macromolecules","doi":"10.1016/j.ijbiomac.2024.132611","url":"https://doi.org/10.1016/j.ijbiomac.2024.132611","abstract":"There is a growing demand for engineered bone tissues custom-designed to match the patient-specific defect size and in vitro models for studying bone diseases and/or drug screening. Herein, we propose a bioprinted bone tissue construct using SaOs-2 cells within alginate/gellan gum/hydroxyapatite inks. Different ink formulations were developed with varying hydroxyapatite content and then evaluated for viscoelasticity, printability, biomineralization properties, post-printing viability, proliferation, metabolic activity, and osteogenic phenotype of SaOs-2-encapsulated cells. Results indicate that ink formulations exhibit non-Newtonian shear-thinning behaviour, maintaining shape integrity and structural stability post-printing. Ink mineralization rates increase with the hydroxyapatite content, rendering them suitable for bone defect strategies. Post-printed cells in the developed constructs remain live, spreading, and metabolically active but do not proliferate. Osteogenic gene and protein expression, both early and late, show upregulation at day 7 relative to day 1, followed by downregulation at day 14. Lower hydroxyapatite content inks demonstrate up to fourfold upregulation in genes and proteins at most time points. Additionally, these constructs release calcium and phosphate at levels conducive to mineralization. Overall, the tissue-engineered miniaturized constructs not only meet the criteria for early-stage bone defect/fracture regeneration but also serve as a promising platform for drug screening and evaluating potential therapeutic treatments.","tags":["gellan-ha"],"sourceType":"primary"},{"title":"A Gellan Gum, Polyethylene Glycol, Hydroxyapatite Composite Scaffold with the Addition of Ginseng Derived Compound K with Possible Applications in Bone Regeneration","authors":["Thangavelu M","Kim PY","Cho H","Song JE","Park S","Bucciarelli A","Khang G"],"date":"2024-04-10","journal":"Gels (Basel, Switzerland)","doi":"10.3390/gels10040257","url":"https://doi.org/10.3390/gels10040257","abstract":"Engineered bone scaffolds should mimic the natural material to promote cell adhesion and regeneration. For this reason, natural biopolymers are becoming a gold standard in scaffold production. In this study, we proposed a hybrid scaffold produced using gellan gum, hydroxyapatite, and Poly (ethylene glycol) within the addition of the ginseng compound K (CK) as a candidate for bone regeneration. The fabricated scaffold was physiochemically characterized. The morphology studied by scanning electron microscopy (SEM) and image analysis revealed a pore distribution suitable for cells growth. The addition of CK further improved the biological activity of the hybrid scaffold as demonstrated by the MTT assay. The addition of CK influenced the scaffold morphology, decreasing the mean pore diameter. These findings can potentially help the development of a new generation of hybrid scaffolds to best mimic the natural tissue.","tags":["gellan-ha"],"sourceType":"primary"}];
+// Public peer-reviewed primary literature starter pack (metadata & DOIs only; abstracts fetched on demand via OpenAlex/Crossref to respect publisher copyright)
+window.__STARTER_PAPERS = [
+  {
+    "title": "Mesoporous bioactive glass-ceramic co-loaded with gallium and eugenol: an antibiotic-free, dual-functional strategy for enhanced infection control and bone regeneration",
+    "authors": [
+      "Li YJ",
+      "Wei CY",
+      "Liao YC",
+      "Ko YC",
+      "Chien CS",
+      "Shih CJ"
+    ],
+    "date": "2026-12-03",
+    "journal": "Journal of materials chemistry. B",
+    "doi": "10.1039/d6tb00764c",
+    "url": "https://doi.org/10.1039/d6tb00764c",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Injectable Curcumin-Loaded Gellan Gum/Pea Protein Isolate Hydrogels Reinforced with Different Calcium Phosphate Phases: Physicochemical Properties, Drug Release, and Antibacterial Activity",
+    "authors": [
+      "Phongsawat T",
+      "Rungsiwiwut R",
+      "Chuysinuan P",
+      "Pengsuk C",
+      "Thanyacharoen T",
+      "Teerawongsuwan S",
+      "Techasakul S",
+      "Nooeaid P"
+    ],
+    "date": "2026-11-16",
+    "journal": "ACS omega",
+    "doi": "10.1021/acsomega.6c06695",
+    "url": "https://doi.org/10.1021/acsomega.6c06695",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Insights into Schiff-base crosslinking in chitosan porous scaffolds: the role of dialdehyde polysaccharide ionic nature and bioactive functionalization",
+    "authors": [
+      "Salagierski S",
+      "Gura W",
+      "Zagrajczuk B",
+      "Wojteczko A",
+      "Serafim A",
+      "Stancu IC",
+      "Jamróz E",
+      "Cholewa-Kowalska K",
+      "Dziadek M"
+    ],
+    "date": "2026-09-02",
+    "journal": "Journal of materials chemistry. B",
+    "doi": "10.1039/d6tb00787b",
+    "url": "https://doi.org/10.1039/d6tb00787b",
+    "abstract": "",
+    "tags": [
+      "gellan-bioglass"
+    ],
+    "sourceType": "primary",
+    "volume": "14",
+    "issue": "34",
+    "pages": "10724-10739"
+  },
+  {
+    "title": "Injectable gellan gum hydrogel systems with Doxorubicin and melanin nanoparticles for chemo-photothermal osteosarcoma treatment",
+    "authors": [
+      "Caldas M",
+      "da Silva LP",
+      "Kwon IK",
+      "Correlo VM",
+      "Reis RL"
+    ],
+    "date": "2026-08-24",
+    "journal": "Biomaterials advances",
+    "doi": "10.1016/j.bioadv.2026.215125",
+    "url": "https://doi.org/10.1016/j.bioadv.2026.215125",
+    "abstract": "",
+    "tags": [
+      "gellan-osteosarcoma"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Engineered gallium-doped lithium-containing mesoporous bioactive glass nanorods with controlled dissolution and enhanced cytocompatibility for bone-related applications",
+    "authors": [
+      "Lakshmi AM",
+      "Kumari K",
+      "Rao PV",
+      "Madaboosi N",
+      "Reben M",
+      "Prasad PS"
+    ],
+    "date": "2026-08",
+    "journal": "Journal of Non-Crystalline Solids",
+    "doi": "10.1016/j.jnoncrysol.2026.124155",
+    "url": "https://doi.org/10.1016/j.jnoncrysol.2026.124155",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary",
+    "volume": "687",
+    "pages": "124155"
+  },
+  {
+    "title": "Injectable Hydrogels Composed of Thiolated Chitosan, Silk Fibroin, and Gallium-Doped Bioactive Glass Nanoparticles for Bone Regeneration and Osteosarcoma Suppression",
+    "authors": [
+      "Liu J",
+      "Tan R",
+      "Wang C",
+      "Li G",
+      "Zheng H",
+      "Wan Y"
+    ],
+    "date": "2026-01-30",
+    "journal": "International journal of nanomedicine",
+    "doi": "10.2147/ijn.s574545",
+    "url": "https://doi.org/10.2147/ijn.s574545",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Multifunctional polyoxomolybdate cluster loaded into hydrogel for augmented bone regeneration through synergistic immunomodulation and osteogenesis",
+    "authors": [
+      "Zhang M",
+      "Xu F",
+      "Cao J",
+      "Liu S",
+      "Li K",
+      "Zhang Y",
+      "Chen Y",
+      "Jia S",
+      "Shi Y",
+      "Kang K",
+      "Du X",
+      "Zhang T"
+    ],
+    "date": "2026-01-08",
+    "journal": "Bioactive materials",
+    "doi": "10.1016/j.bioactmat.2025.12.056",
+    "url": "https://doi.org/10.1016/j.bioactmat.2025.12.056",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Multi-modal therapeutic action of gallium-containing bioactive glass against osteosarcoma and bacterial pathogens",
+    "authors": [
+      "Lucas Pereira Lopes de Souza",
+      "João Henrique Lopes",
+      "Luis Felipe Moreira Oliveira",
+      "Farah N. S. Raja",
+      "Archana Singh",
+      "Shirin B. Hanaei",
+      "Darrell Green",
+      "Adrian Gardner",
+      "Jonathan Daniel Stevenson",
+      "Richard Alan Martin"
+    ],
+    "date": "2026-01-01",
+    "journal": "Engineered Regeneration",
+    "doi": "10.1016/j.engreg.2026.05.001",
+    "url": "https://doi.org/10.1016/j.engreg.2026.05.001",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "3D Bioprinted Constructs Enriched with Zinc-Doped Bioactive Glass Promote Antibacterial Activity and Osteochondral Tissue Regeneration",
+    "authors": [
+      "Loukelis K",
+      "Kontogianni GI",
+      "Arango-Ospina M",
+      "Triantopoulou N",
+      "Alpantaki K",
+      "Batsali A",
+      "Pontikoglou C",
+      "Vidaki M",
+      "Boccaccini AR",
+      "Chatzinikolaidou M"
+    ],
+    "date": "2025-12-07",
+    "journal": "Advanced healthcare materials",
+    "doi": "10.1002/adhm.202503186",
+    "url": "https://doi.org/10.1002/adhm.202503186",
+    "abstract": "",
+    "tags": [
+      "gellan-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Rheological kinetics of crosslinking gellan gum— bioactive glass composites",
+    "authors": [
+      "Astanina A",
+      "Massera J",
+      "Kellomäki M",
+      "Koivisto J"
+    ],
+    "date": "2025-12",
+    "journal": "Materials Today Communications",
+    "doi": "10.1016/j.mtcomm.2025.114133",
+    "url": "https://doi.org/10.1016/j.mtcomm.2025.114133",
+    "abstract": "",
+    "tags": [
+      "gellan-bioglass"
+    ],
+    "sourceType": "primary",
+    "volume": "49",
+    "pages": "114133"
+  },
+  {
+    "title": "In Vitro Osteogenic Stimulation of Human Adipose-Derived MSCs on Biofunctional 3D-Printed Scaffolds",
+    "authors": [
+      "Munaò S",
+      "D'Amora U",
+      "Bauso LV",
+      "Ronca A",
+      "Manini P",
+      "Pezzella A",
+      "Raucci MG",
+      "Ambrosio L",
+      "Calabrese G"
+    ],
+    "date": "2025-11-11",
+    "journal": "Biomedicines",
+    "doi": "10.3390/biomedicines13112755",
+    "url": "https://doi.org/10.3390/biomedicines13112755",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Gallium-Containing Bioactive Glasses: Their Influence on Ion Release and the Bioactivity of Resulting Glass Polyalkenoate Cements",
+    "authors": [
+      "Placek L",
+      "Perry D",
+      "Towler M",
+      "Wren A"
+    ],
+    "date": "2025-07-10",
+    "journal": "Applied Sciences",
+    "doi": "10.3390/app15147756",
+    "url": "https://doi.org/10.3390/app15147756",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Bioinspired 3D Bone Model: Mimicking the Cortical-Spongy Bone Architecture and Biology for Enhanced Physiological Representation of Bone",
+    "authors": [
+      "Bastos AR",
+      "da Silva LP",
+      "Reis RL",
+      "Correlo VM"
+    ],
+    "date": "2025-07-09",
+    "journal": "ACS biomaterials science & engineering",
+    "doi": "10.1021/acsbiomaterials.5c00326",
+    "url": "https://doi.org/10.1021/acsbiomaterials.5c00326",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Extrusion-Based 3D Bioprinted Gellan Gum/Poly(vinyl alcohol)/Nano-Hydroxyapatite Composite Bioinks Promote Bone Regeneration",
+    "authors": [
+      "Loukelis K",
+      "Kontogianni GI",
+      "Vlassopoulos D",
+      "Chatzinikolaidou M"
+    ],
+    "date": "2025-06-02",
+    "journal": "Advanced healthcare materials",
+    "doi": "10.1002/adhm.202500365",
+    "url": "https://doi.org/10.1002/adhm.202500365",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Development of nano hydroxyapatite loaded gellan gum nanocomposite scaffold for the regeneration of bone tissue affected by osteosarcoma",
+    "authors": [
+      "Huaidong Wang",
+      "Tao Bai",
+      "Mahani Yusoff",
+      "Nur Ain Atisya C. M. Khairuddin",
+      "Alina Irwana Muhamad A’srai",
+      "Mohd Hasmizam Razali"
+    ],
+    "date": "2025-03-20",
+    "journal": "Results in Chemistry",
+    "doi": "10.1016/j.rechem.2025.102208",
+    "url": "https://doi.org/10.1016/j.rechem.2025.102208",
+    "abstract": "",
+    "tags": [
+      "gellan-osteosarcoma",
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "3D-printed gallium-infused scaffolds for osteolysis intervention and bone regeneration",
+    "authors": [
+      "Xi H",
+      "Jiang X",
+      "Xiong S",
+      "Zhang Y",
+      "Zhou J",
+      "Liu M",
+      "Zhou Z",
+      "Zhang C",
+      "Liu S",
+      "Long Z",
+      "Zhou J",
+      "Qian G"
+    ],
+    "date": "2025-01-27",
+    "journal": "Materials today. Bio",
+    "doi": "10.1016/j.mtbio.2025.101524",
+    "url": "https://doi.org/10.1016/j.mtbio.2025.101524",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Gellan gum-based multifunctional hydrogel with enduring sterilization and ROS scavenging for infected wound healing",
+    "authors": [
+      "Wang F",
+      "Li S",
+      "Wang X",
+      "Yang Q",
+      "Duan J",
+      "Yang Y",
+      "Mu H"
+    ],
+    "date": "2024-10-26",
+    "journal": "International journal of biological macromolecules",
+    "doi": "10.1016/j.ijbiomac.2024.136888",
+    "url": "https://doi.org/10.1016/j.ijbiomac.2024.136888",
+    "abstract": "",
+    "tags": [
+      "gellan-gallium"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Multifunctional gallium doped bioactive glasses: a targeted delivery for antineoplastic agents and tissue repair against osteosarcoma",
+    "authors": [
+      "Hanaei SB",
+      "Murugesan RC",
+      "Souza LP",
+      "Cadiz-Miranda JI",
+      "Jeys L",
+      "Wall IB",
+      "Martin RA"
+    ],
+    "date": "2024-09-17",
+    "journal": "Biomedical materials (Bristol, England)",
+    "doi": "10.1088/1748-605x/ad76f1",
+    "url": "https://doi.org/10.1088/1748-605x/ad76f1",
+    "abstract": "",
+    "tags": [
+      "ga-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Development of novel osteochondral scaffolds and relatedin vitroenvironment with the aid of chemical engineering principles",
+    "authors": [
+      "Zvicer J",
+      "Milosevic M",
+      "Medic A",
+      "Novak S",
+      "Obradovic B"
+    ],
+    "date": "2024-08-29",
+    "journal": "Biomedical materials (Bristol, England)",
+    "doi": "10.1088/1748-605x/ad6ac1",
+    "url": "https://doi.org/10.1088/1748-605x/ad6ac1",
+    "abstract": "",
+    "tags": [
+      "gellan-bioglass"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "Hydroxyapatite/alginate/gellan gum inks with osteoconduction and osteogenic potential for bioprinting bone tissue analogues",
+    "authors": [
+      "Bastos AR",
+      "da Silva LP",
+      "Maia FR",
+      "Franco A",
+      "Noro J",
+      "Silva C",
+      "Oliveira JM",
+      "Reis RL",
+      "Correlo VM"
+    ],
+    "date": "2024-05-24",
+    "journal": "International journal of biological macromolecules",
+    "doi": "10.1016/j.ijbiomac.2024.132611",
+    "url": "https://doi.org/10.1016/j.ijbiomac.2024.132611",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  },
+  {
+    "title": "A Gellan Gum, Polyethylene Glycol, Hydroxyapatite Composite Scaffold with the Addition of Ginseng Derived Compound K with Possible Applications in Bone Regeneration",
+    "authors": [
+      "Thangavelu M",
+      "Kim PY",
+      "Cho H",
+      "Song JE",
+      "Park S",
+      "Bucciarelli A",
+      "Khang G"
+    ],
+    "date": "2024-04-10",
+    "journal": "Gels (Basel, Switzerland)",
+    "doi": "10.3390/gels10040257",
+    "url": "https://doi.org/10.3390/gels10040257",
+    "abstract": "",
+    "tags": [
+      "gellan-ha"
+    ],
+    "sourceType": "primary"
+  }
+];

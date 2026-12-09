@@ -8,7 +8,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
-    rel="stylesheet">
+    rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap"
+    rel="stylesheet"></noscript>
   <style>
     /* VOICE: clinical, quiet, precise — a lab bench instrument.
    IDEA: a printer's job sheet beside the part on the build plate.
@@ -1940,6 +1943,59 @@
       text-overflow: ellipsis
     }
 
+
+    /* v5: Graded TPMS, Pareto Target Optimizer & Cited Constants Table */
+    .grade-sub {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--soft);
+      border: 1px dashed var(--line);
+    }
+    .pareto-recs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .pareto-card {
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      font-size: 12.5px;
+      line-height: 1.4;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .pareto-card.best {
+      border-color: var(--acc);
+      background: color-mix(in srgb, var(--acc) 6%, var(--bg));
+    }
+    .pareto-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--mute);
+      align-items: center;
+    }
+    .pareto-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: -1px;
+    }
+    .const-tbl td, .const-tbl th {
+      font-size: 12px;
+      padding: 6px 7px;
+    }
+
     @media print {
       body {
         background: #fff;
@@ -2021,7 +2077,9 @@
         <div class="presets-bar" id="scafPresets">
           <button type="button" class="act ghost sm" data-pr="std">24w 0.4 mm</button>
           <button type="button" class="act ghost sm" data-pr="bone02">24w 0.2 mm bone</button>
-          <button type="button" class="act ghost sm" data-pr="astm">ASTM coupon (ring 0)</button>
+          <button type="button" class="act ghost sm" data-pr="cortical" title="Radial gradient: 72% porous core to 38% dense outer shell (0.2 mm nozzle)">Cortical-Core</button>
+          <button type="button" class="act ghost sm" data-pr="osteochon" title="Axial Z-gradient blending Gyroid (55%) into Diamond (72%) with >=0.42 mm walls">Osteochondral</button>
+          <button type="button" class="act ghost sm" data-pr="astm">ASTM coupon</button>
           <button type="button" class="act ghost sm" data-pr="refa">Ref pic (a)</button>
           <button type="button" class="act ghost sm" data-pr="refb">Ref pic (b)</button>
         </div>
@@ -2057,24 +2115,38 @@
             <option value="gsheet">Gyroid sheet</option>
             <option value="diamond">Diamond</option>
             <option value="schwarzp">Schwarz P</option>
-            <option value="logpile">Crisscross (sharp corners)</option>
+            <option value="logpile">Crisscross (rods / struts)</option>
           </select></label>
         <p class="hint" id="kindHint"></p>
       </fieldset>
 
       <fieldset id="tpmsBox">
-        <legend>Smooth lattice (TPMS)</legend>
+        <legend>Smooth lattice (TPMS &amp; Grading)</legend>
         <label>Unit cell size <span><input id="cell" type="number" step="0.1" min="0.5" max="8" value="1.5"> <span
               class="u">mm</span></span></label>
-        <label>Target porosity <span><input id="poro" type="number" step="1" min="30" max="90" value="60"> <span
+        <label><span id="lPoroStart">Target porosity</span> <span><input id="poro" type="number" step="1" min="20" max="90" value="60"> <span
               class="u">%</span></span></label>
+        <label class="sel">Functional grading <select id="gradeMode">
+            <option value="off" selected>Uniform porosity (standard)</option>
+            <option value="radial">Radial: Core → Outer Rim (Cortical-Trabecular)</option>
+            <option value="axial">Axial Z: Bottom → Top (Osteochondral)</option>
+          </select></label>
+        <div id="gradeEndBox" class="grade-sub" hidden>
+          <label style="margin-top:0"><span id="lPoroEnd">Outer rim porosity</span> <span><input id="poroEnd" type="number" step="1" min="20" max="90" value="40"> <span class="u">%</span></span></label>
+          <label class="sel" style="margin-bottom:0">Topology blend <select id="morphKind">
+              <option value="none" selected>None (single topology)</option>
+              <option value="gyroid">Blend → Gyroid</option>
+              <option value="diamond">Blend → Diamond</option>
+              <option value="schwarzp">Blend → Schwarz P</option>
+              <option value="gsheet">Blend → Gyroid sheet</option>
+            </select></label>
+        </div>
         <label class="sel">Mesh detail <select id="q">
             <option value="9">Draft (fast, smaller file)</option>
             <option value="12" selected>Normal</option>
             <option value="16">Fine (smoother, larger file)</option>
           </select></label>
-        <p class="hint">Larger unit cells enlarge both pores and walls. Higher porosity opens pores while thinning
-          walls.</p>
+        <p class="hint">Larger unit cells enlarge both pores and walls. Graded and blended transitions are checked across intermediate blend steps for wall thickness and pore connectivity.</p>
       </fieldset>
 
       <fieldset id="lpBox" hidden>
@@ -2186,18 +2258,47 @@
         <span id="msg" role="status"></span>
       </div>
 
+      <details class="qc" id="paretoBox">
+        <summary>Inverse Target Optimizer — Stiffness vs. Pore Throat Pareto Frontier</summary>
+        <p class="hint" style="margin-top:6px">Sweeps ~1,800 lattice candidates across all 5 topologies using the exact distance-transform unit-cell table and your active Gibson–Ashby constants (including any lab compression calibration from Tab 3). Click any dot or card to apply.</p>
+        <div class="qc-grid">
+          <label>Target Modulus E* (MPa) <input id="opt_targetE" type="number" step="5" min="1" max="2000" value="120"></label>
+          <label>Min Pore Throat (µm) <input id="opt_minPore" type="number" step="25" min="80" max="2500" value="400"></label>
+        </div>
+        <div style="margin-top:10px">
+          <svg id="opt_svg" class="sim-svg" viewBox="0 0 680 225" role="img" aria-label="Pareto frontier of scaffold stiffness versus pore throat" style="cursor:crosshair"></svg>
+          <div class="sim-hover num" id="opt_hover"><span>Hover or click any candidate dot on the frontier to inspect &amp; apply.</span><span></span></div>
+          <div class="pareto-legend">
+            <span><i class="pareto-dot" style="background:#d4553a"></i>Gyroid</span>
+            <span><i class="pareto-dot" style="background:#2563eb"></i>Diamond</span>
+            <span><i class="pareto-dot" style="background:#0f766e"></i>Gyroid sheet</span>
+            <span><i class="pareto-dot" style="background:#8b46a6"></i>Schwarz P</span>
+            <span><i class="pareto-dot" style="background:#b4761a"></i>Crisscross</span>
+            <span><i class="pareto-dot" style="background:#9ca3af;opacity:.45"></i>Rejected (nozzle / pore gate)</span>
+          </div>
+        </div>
+        <div class="pareto-recs" id="opt_recs"></div>
+      </details>
+
       <details class="qc" id="qcBox">
-        <summary>Did it print right? Post-print porosity checker</summary>
-        <p class="hint" style="margin-top:6px">Weigh a dry printed scaffold on an analytical balance and measure its
-          outer dimensions with callipers to compare real gravimetric porosity against the design.</p>
+        <summary>Did it print right? Post-print gravimetric &amp; micro-CT / pore checker</summary>
+        <p class="hint" style="margin-top:6px">Weigh a dry printed scaffold on an analytical balance, measure outer dimensions with callipers, and optionally enter a pore size from micro-CT or optical microscopy — and say which measure it is — to calibrate slicer flow and X-Y hole compensation.</p>
         <div class="qc-grid">
           <label>Measured mass (mg) <input id="qcMass" type="number" step="0.1" min="0" placeholder="e.g. 206"></label>
           <label>Measured Ø / side (mm) <input id="qcDia" type="number" step="0.05" min="0"
               placeholder="leave blank = design"></label>
           <label>Measured height (mm) <input id="qcH" type="number" step="0.05" min="0"
               placeholder="leave blank = design"></label>
+          <label>Measured pore size (µm) <input id="qcPore" type="number" step="5" min="0"
+              placeholder="optional (micro-CT / scope)"></label>
+          <label>Pore metric measured <select id="qcPoreMode">
+              <option value="mean" selected>Mean pore size (e.g. micro-CT mean local thickness)</option>
+              <option value="max">Largest opening (max inscribed sphere / local thickness max)</option>
+              <option value="throat">Narrowest pore throat (neck / percolation)</option>
+              <option value="both">Compare against both throat &amp; largest opening</option>
+            </select></label>
         </div>
-        <div class="qc-out" id="qcOut">Enter a measured dry mass above to check actual porosity and print calibration.
+        <div class="qc-out" id="qcOut">Enter a measured dry mass or measured pore size above to check actual porosity and print calibration.
         </div>
       </details>
 
@@ -2211,9 +2312,7 @@
           continuously all the way through the pore network (key for cell migration and vascularisation). "Min wall
           thickness" is the thinnest load-bearing / printable neck in the solid — more accurate for printability than
           thickest-node measures.</p>
-        <p><strong>Surface area &amp; ISO 10993-5.</strong> Surface area is exact for smooth TPMS meshes (approximate
-          for crisscross). The suggested extraction volume uses ISO 10993-12 surface-area ratios (3 cm²/mL for walls ≥
-          0.5 mm, 6 cm²/mL for thinner walls).</p>
+        <p><strong>Surface area &amp; ISO 10993-12:2021.</strong> Surface area and volume are exact for both TPMS and crisscross watertight meshes. Tab 1 sizes extracts for the defined-geometry <em>solid polymer frame</em> using ISO 10993-12 Table 1 surface-area ratios (3 cm²/mL for walls ≥ 0.5 mm, 6 cm²/mL for &lt; 0.5 mm), whereas Tab 2 sizes extracts for <em>irregular porous/absorbent hydrogel sponges</em> on the ISO 10993-12:2021 Table 1 mass basis (0.1 g/mL or 0.2 g/mL, plus additional vehicle to compensate for hydrogel absorption).</p>
         <p><strong>Well sizes &amp; medium depth.</strong> Corning Costar 12-well (22.1 mm) and 24-well (15.6 mm)
           presets use Corning's listed diameters with 0.5 mm clearance. At Corning's recommended working volumes
           (12-well 0.76–1.14 mL, 24-well 0.38–0.57 mL), medium is ~2–3 mm deep. "Min medium" estimates the volume needed
@@ -2333,8 +2432,13 @@
           </select></label>
         <label>Medium volume / well <span><input id="f_medMl" type="number" step="0.05" min="0.05" max="20"
               value="0.50"> <span class="u">mL</span></span></label>
-        <p class="hint">Used to estimate bioglass mass-to-medium ratio (alkaline pH risk) and Ga³⁺ concentration ceiling
-          per well.</p>
+        <label class="sel">ISO 10993-12 mass extract ratio <select id="f_isoRatio">
+            <option value="0.1" selected>0.1 g / mL (low-density porous / absorbent sponge)</option>
+            <option value="0.2">0.2 g / mL (irregular solid / powder, Table 1)</option>
+          </select></label>
+        <label>Measured absorption <span><input id="f_isoAbs" type="number" step="0.5" min="0" max="500"
+              placeholder="not measured"> <span class="u">mL/g</span></span></label>
+        <p class="hint">Used to estimate bioglass mass-to-medium ratio (alkaline pH risk), Ga³⁺ concentration ceiling, and the ISO 10993-12 Table 1 extract volume. Absorbent gels soak up extraction vehicle, so ISO 10993-12 adds that volume on top: soak a dry sample in medium, then enter (wet mass − dry mass) ÷ dry mass (g/g ≈ mL/g). Left blank, the extract volume covers the dry-mass ratio only.</p>
       </fieldset>
       <p class="err" id="f_valErr" role="alert"></p>
     </section>
@@ -2547,7 +2651,7 @@
             <span id="p_icpOut" style="font-size:12.5px;color:var(--mute)"></span>
           </div>
         </details>
-        <p class="sim-note">Weibull–Korsmeyer–Peppas kinetics scaled by leachable glass fraction (silicate Ga-bioglasses typically release ~15–40% of total Ga inventory due to GaO₄ network incorporation and Ga(OH)₃/GaPO₄ precipitation at pH 7.4). Calibrate against ICP-OES.</p>
+        <p class="sim-note">Weibull–Korsmeyer–Peppas kinetics scaled by an assumed bioavailable leachable fraction (default <strong>30% planning assumption</strong> to account for partial Ga network retention and phosphate/hydroxide precipitation in physiological buffer — actual leachable fraction depends strongly on glass composition and particle size; calibrate against ICP-OES).</p>
       </div>
 
       <div class="card">
@@ -2577,7 +2681,26 @@
           <svg id="p_sweepSvg" class="sim-svg" viewBox="0 0 680 200" role="img" aria-label="Porosity vs effective stiffness sweep"></svg>
           <div class="sim-hover num" id="p_sweepHover"><span>Hover over the sweep curve to inspect modulus at any porosity.</span><span></span></div>
         </div>
+        <details class="icp" id="p_mechCalBox">
+          <summary>Overlay &amp; calibrate Gibson–Ashby constants from ASTM F2150 compression data (porosity %, MPa)</summary>
+          <p class="hint">Paste measured lattice compression coupons (printed with <strong>Ring = 0 mm</strong>) as <code>measured_porosity_%, modulus_MPa</code> pairs — <strong>enter the coupons' weighed (gravimetric) porosity</strong> from Tab 1's QC checker rather than nominal CAD porosity. Stored specifically for the active <strong>topology + filament + nozzle</strong> combination so a PLA fit never carries over to PCL.</p>
+          <textarea id="p_mechData" placeholder="55, 195&#10;65, 112&#10;75, 54"></textarea>
+          <div class="actions" style="margin-top:8px">
+            <button type="button" class="act sm" id="p_fitMech">Calibrate C_E &amp; m_E</button>
+            <button type="button" class="act ghost sm" id="p_resetMech">Reset default constants</button>
+            <span id="p_mechOut" style="font-size:12.5px;color:var(--mute)"></span>
+          </div>
+          <div id="p_mechLegacy" class="hint" style="margin-top:8px" hidden></div>
+        </details>
         <p class="sim-note">Gibson–Ashby cellular solid scaling + Kozeny–Carman permeability from Tab 1's exact mesh area &amp; porosity. Print mechanical test coupons with <strong>Ring wall = 0 mm</strong> (ASTM F2150 / ISO 13314) to measure true lattice modulus without outer-tube stiffening.</p>
+      </div>
+
+      <div class="card">
+        <details class="mat-det" id="p_constDrawer">
+          <summary style="font-size:14.5px">Model Constants, Literature Sources &amp; Planning Assumptions</summary>
+          <p class="hint" style="margin:6px 0 10px">Single source of truth shared across all 4 tabs. Parameters marked <strong>Assumption</strong> are editable or experimentally calibratable defaults for hypothesis planning — never cite uncalibrated defaults as measured properties.</p>
+          <div class="log-wrap" id="p_constTableWrap"></div>
+        </details>
       </div>
     </section>
   </main>
@@ -2675,7 +2798,7 @@
     <section class="stack" aria-label="Research library and private notebook">
       <div class="privbar">
         <div class="ptxt">
-          <strong>100% Local &amp; Private Workspace</strong> — Your papers, reading notes, formulations, and plate plans stay inside <em>this browser only</em> (<code>localStorage</code>) and are never uploaded to GitHub or any server. Save a private backup file before clearing browser cache or switching PCs.
+          <strong>Browser-Local Workspace Storage</strong> — Your papers, reading notes, formulations, and plate plans are stored strictly in this browser's <code>localStorage</code> (no backend database). Three.js loads locally from <code>vendor/</code> first (falling back to CDN only if <code>vendor/</code> is missing), Google Fonts loads non-blockingly, and API calls occur only when you explicitly fetch a DOI or abstract from Crossref / OpenAlex. Save a JSON backup before clearing browser cache.
           <div id="r_backupMsg" style="margin-top:4px;font-size:12px;color:var(--mute)"></div>
         </div>
         <div class="pbtns">
@@ -2800,24 +2923,147 @@
       </div>
     </section>
   </main>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Local-first 3D engine: loads bundled vendor/ immediately (zero offline hang); falls back to CDN only if HTML was copied without vendor/ -->
+  <script src="vendor/three.min.js"></script>
+  <script>window.THREE || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>')</script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script>(window.THREE && window.THREE.OrbitControls) || document.write('<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"><\/script>')</script>
   <script src="starter_papers.js"></script>
   <script>
+    // =========================================================================
+    // Single Unified Material, Topology & Cited Constants Registry (v5)
+    // =========================================================================
+    {
+      const MECH_CALIB_KEY = 'boneMechCalib_v1';
+      const POLYMERS = {
+        pla_nat: {
+          name: 'PLA, natural (undyed)', short: 'PLA (natural)', rho: 1.24, Es: 2800, sigS: 48,
+          source: 'Neat PLA baseline (e.g. NatureWorks Ingeo 4043D TDS: ρ = 1.24 g/cm³, E_s ≈ 2.8–3.5 GPa) — verify filament COA',
+          cited: false,
+          tag: 'Easy to print and rigid for prototypes or frame+gel hybrids. Confirm the datasheet lists no colourants or tougheners.',
+          ster: 'Softens around 55–60 °C (no autoclave or dry heat). Typical lab disinfection: 70% ethanol soak (30–60 min, tapping out trapped air bubbles), then 3× thorough sterile PBS rinses and full drying, followed by UV-C on both faces. Note: UV-C is line-of-sight only and does not reach deep internal pores.'
+        },
+        pla_med: {
+          name: 'PLA, medical grade', short: 'PLA (medical)', rho: 1.24, Es: 2800, sigS: 48,
+          source: 'Medical PLLA/PDLLA filament baseline (ρ = 1.24 g/cm³, E_s ≈ 2.8 GPa) — verify lot COA',
+          cited: false,
+          tag: 'Documented purity and batch traceability — strongly preferred for thesis data and cell assays.',
+          ster: 'Softens around 55–60 °C (no autoclave). Use 70% ethanol soak + 3× sterile PBS rinses + dry + UV-C on both faces (or ethylene oxide / gamma irradiation if your facility offers it). UV-C does not penetrate internal pores.'
+        },
+        pcl_med: {
+          name: 'PCL, medical grade', short: 'PCL (medical)', rho: 1.145, Es: 380, sigS: 15,
+          source: 'Eshraghi & Das, Acta Biomater. 2010 (DOI: 10.1016/j.actbio.2010.02.002: ρ = 1.145 g/cm³, E_s ≈ 340–400 MPa)',
+          cited: true,
+          tag: 'Gold-standard slow-degrading bone scaffold polymer. Melts at ~60 °C and is soft at room temp: feed directly from an external spool (never through an AMS) with cool extruder fan airflow to avoid heat-creep jams.',
+          ster: 'Melts near 60 °C (strictly no heat/autoclave). Disinfect with 70% ethanol soak + 3× sterile PBS rinses + dry + brief UV-C on both sides (avoid prolonged UV which embrittles thin PCL struts).'
+        },
+        petg_nat: {
+          name: 'PETG, natural (undyed)', short: 'PETG (natural)', rho: 1.27, Es: 1900, sigS: 42,
+          source: 'Neat PETG datasheet baseline (ρ = 1.27 g/cm³, E_s ≈ 1.9–2.1 GPa) — verify vendor TDS',
+          cited: false,
+          tag: 'Tougher than PLA, less common in bone-scaffold literature. Caution: bare smooth PEI plates can fuse permanently to PETG — print on clean textured PEI or bare glass.',
+          ster: 'Softens around 80 °C (no autoclave). Use 70% ethanol soak + 3× sterile PBS rinses + dry + UV-C on both faces (or ethylene oxide / H2O2 plasma if available).'
+        }
+      };
+
+      const DEFAULT_TOPOLOGIES = {
+        gyroid:   { name: 'Gyroid',       color: '#d4553a', cE: 0.45, mE: 1.95, cS: 0.50, mS: 1.65 },
+        gsheet:   { name: 'Gyroid sheet', color: '#0f766e', cE: 0.65, mE: 1.35, cS: 0.65, mS: 1.25 },
+        diamond:  { name: 'Diamond',      color: '#2563eb', cE: 0.50, mE: 1.85, cS: 0.55, mS: 1.55 },
+        schwarzp: { name: 'Schwarz P',    color: '#8b46a6', cE: 0.40, mE: 1.75, cS: 0.45, mS: 1.50 },
+        logpile:  { name: 'Crisscross',   color: '#b4761a', cE: 0.52, mE: 2.00, cS: 0.55, mS: 1.70 }
+      };
+
+      let userCalib = {};
+      function loadCalib() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(MECH_CALIB_KEY) || '{}');
+          userCalib = (raw && typeof raw === 'object') ? raw : {};
+        } catch (e) { userCalib = {}; }
+      }
+      loadCalib();
+
+      function calibKey(kind, matKey, nozzle) {
+        const m = matKey || 'pla_nat';
+        const nz = nozzle !== undefined && nozzle !== null ? Number(nozzle).toFixed(1) : '0.4';
+        return `${kind}|${m}|${nz}`;
+      }
+
+      function getTopologyParams(kind, matKey, nozzle) {
+        const base = DEFAULT_TOPOLOGIES[kind] || DEFAULT_TOPOLOGIES.gyroid;
+        const kFull = calibKey(kind, matKey, nozzle);
+        // Match exact (topology + filament + nozzle) only so PLA never leaks onto PCL or another nozzle
+        const ov = userCalib[kFull];
+        if (ov && typeof ov.cE === 'number' && typeof ov.mE === 'number') {
+          return { ...base, cE: ov.cE, mE: ov.mE, calibrated: true, nPts: ov.nPts || 1, r2: ov.r2, calibScope: kFull };
+        }
+        return { ...base, calibrated: false, calibScope: kFull };
+      }
+
+      function setTopologyCalib(kind, matKey, nozzle, cE, mE, nPts, r2) {
+        const kFull = calibKey(kind, matKey, nozzle);
+        userCalib[kFull] = { cE: +cE.toFixed(4), mE: +mE.toFixed(3), nPts, r2, matKey, nozzle: Number(nozzle).toFixed(1) };
+        try { localStorage.setItem(MECH_CALIB_KEY, JSON.stringify(userCalib)); } catch (e) { }
+      }
+
+      function resetTopologyCalib(kind, matKey, nozzle) {
+        if (kind) delete userCalib[calibKey(kind, matKey, nozzle)];
+        else userCalib = {};
+        try { localStorage.setItem(MECH_CALIB_KEY, JSON.stringify(userCalib)); } catch (e) { }
+      }
+
+      // v5 stored fits under the bare topology name ("gyroid"), without filament or nozzle.
+      // They are never applied automatically; the user decides which filament + nozzle they belong to.
+      function legacyCalibKinds() {
+        return Object.keys(userCalib).filter(k => !k.includes('|') && DEFAULT_TOPOLOGIES[k] &&
+          userCalib[k] && typeof userCalib[k].cE === 'number' && typeof userCalib[k].mE === 'number');
+      }
+      function adoptLegacyCalib(matKey, nozzle) {
+        const adopted = [], kept = [];
+        for (const k of legacyCalibKinds()) {
+          const target = calibKey(k, matKey, nozzle);
+          if (userCalib[target]) { kept.push(k); continue; } // never overwrite a newer, scoped fit
+          userCalib[target] = { ...userCalib[k], matKey: matKey || 'pla_nat', nozzle: Number(nozzle || 0.4).toFixed(1) };
+          delete userCalib[k];
+          adopted.push(k);
+        }
+        try { localStorage.setItem(MECH_CALIB_KEY, JSON.stringify(userCalib)); } catch (e) { }
+        return { adopted, kept };
+      }
+      function discardLegacyCalib() {
+        for (const k of legacyCalibKinds()) delete userCalib[k];
+        try { localStorage.setItem(MECH_CALIB_KEY, JSON.stringify(userCalib)); } catch (e) { }
+      }
+
+      window.__WORKBENCH_CONSTANTS = {
+        MECH_CALIB_KEY,
+        POLYMERS,
+        DEFAULT_TOPOLOGIES,
+        getTopologyParams,
+        setTopologyCalib,
+        resetTopologyCalib,
+        legacyCalibKinds,
+        adoptLegacyCalib,
+        discardLegacyCalib,
+        reloadCalib: loadCalib
+      };
+    }
     {
       const $ = id => document.getElementById(id);
       const WELL = { 6: 34.8, 12: 22.1, 24: 15.6, 48: 11.0, 96: 6.4 };
       const DEPTH = { 12: [2.0, 3.0], 24: [2.0, 3.0] };
       const CLEAR = 0.5;
       const MAX_VOXELS = 2500000;
-      const ids = ['plate', 'dia', 'height', 'nozzle', 'kind', 'cell', 'poro', 'q', 'shape', 'pore', 'strut', 'layer', 'pattern', 'stagger', 'ring', 'vents', 'notch', 'mat'];
+      const ids = ['plate', 'dia', 'height', 'nozzle', 'kind', 'cell', 'poro', 'gradeMode', 'poroEnd', 'morphKind', 'q', 'shape', 'pore', 'strut', 'layer', 'pattern', 'stagger', 'ring', 'vents', 'notch', 'mat'];
+      const auxIds = ['qcMass', 'qcDia', 'qcH', 'qcPore', 'qcPoreMode', 'opt_targetE', 'opt_minPore'];
+      const allSavedIds = [...ids, ...auxIds];
 
       const KHINT = {
         gyroid: 'One continuous smooth surface with fully interconnected pores in all directions. The standard choice for printed bone scaffolds.',
         gsheet: 'A thin smooth wall separating two interwoven channel networks. Walls thin quickly as porosity rises — watch the min wall warning.',
         diamond: 'Smooth continuous network with high surface area and slightly tighter necks than gyroid.',
         schwarzp: 'Rounder chambers linked by narrower necks. Pinches off into disconnected islands above ~78% porosity.',
-        logpile: 'Stacked straight struts. Simple, but creates sharp corners where struts cross.'
+        logpile: 'Stacked straight round rods or square struts. Watertight manifold mesh with 90°/60°/45° layer crossings.'
       };
       const CLEAN = [
         'Use undyed (natural) filament: pigments and fillers can leach into culture medium.',
@@ -2827,28 +3073,7 @@
         'Dry the filament before printing, and handle finished scaffolds with gloves and clean tweezers.',
         'Always run untreated control wells and/or an ISO 10993-5 extract cytotoxicity assay before biological conclusions.'
       ];
-      const MAT = {
-        pla_nat: {
-          name: 'PLA, natural (undyed)', rho: 1.24,
-          tag: 'Easy to print and rigid for prototypes or frame+gel hybrids. Confirm the datasheet lists no colourants or tougheners.',
-          ster: 'Softens around 55–60 °C (no autoclave or dry heat). Typical lab disinfection: 70% ethanol soak (30–60 min, tapping out trapped air bubbles), then 3× thorough sterile PBS rinses and full drying, followed by UV-C on both faces. Note: UV-C is line-of-sight only and does not reach deep internal pores.'
-        },
-        pla_med: {
-          name: 'PLA, medical grade', rho: 1.24,
-          tag: 'Documented purity and batch traceability — strongly preferred for thesis data and cell assays.',
-          ster: 'Softens around 55–60 °C (no autoclave). Use 70% ethanol soak + 3× sterile PBS rinses + dry + UV-C on both faces (or ethylene oxide / gamma irradiation if your facility offers it). UV-C does not penetrate internal pores.'
-        },
-        pcl_med: {
-          name: 'PCL, medical grade', rho: 1.145,
-          tag: 'Gold-standard slow-degrading bone scaffold polymer. Melts at ~60 °C and is soft at room temp: feed directly from an external spool (never through an AMS) with cool extruder fan airflow to avoid heat-creep jams.',
-          ster: 'Melts near 60 °C (strictly no heat/autoclave). Disinfect with 70% ethanol soak + 3× sterile PBS rinses + dry + brief UV-C on both sides (avoid prolonged UV which embrittles thin PCL struts).'
-        },
-        petg_nat: {
-          name: 'PETG, natural (undyed)', rho: 1.27,
-          tag: 'Tougher than PLA, less common in bone-scaffold literature. Caution: bare smooth PEI plates can fuse permanently to PETG — print on clean textured PEI or bare glass.',
-          ster: 'Softens around 80 °C (no autoclave). Use 70% ethanol soak + 3× sterile PBS rinses + dry + UV-C on both faces (or ethylene oxide / H2O2 plasma if available).'
-        }
-      };
+      const MAT = window.__WORKBENCH_CONSTANTS.POLYMERS;
 
       // Pure self-contained geometry kernel (runs inside a Web Worker or synchronously as fallback)
       function makeKernel() {
@@ -2859,15 +3084,27 @@
           schwarzp: (x, y, z) => Math.cos(x) + Math.cos(y) + Math.cos(z)
         };
         const unitCache = new Map();
+        const distCache = new Map();
+        const blendCache = new Map();
 
-        function solveT(kind, sheet, poro) {
+        function sortedDist(kind, sheet) {
+          const key = kind + '|' + (sheet ? 1 : 0);
+          if (distCache.has(key)) return distCache.get(key);
           const fn = TP[kind], N = 40, v = new Float32Array(N * N * N); let i = 0;
           for (let a = 0; a < N; a++)for (let b = 0; b < N; b++)for (let c = 0; c < N; c++) {
             const g = fn((a + .5) / N * TAU, (b + .5) / N * TAU, (c + .5) / N * TAU);
             v[i++] = sheet ? Math.abs(g) : g;
           }
           v.sort();
-          return v[Math.min(v.length - 1, Math.max(0, Math.floor((1 - poro) * v.length)))];
+          distCache.set(key, v);
+          return v;
+        }
+        function tAtPoro(v, poro) {
+          const cl = Math.max(0.05, Math.min(0.95, poro));
+          return v[Math.min(v.length - 1, Math.max(0, Math.floor((1 - cl) * v.length)))];
+        }
+        function solveT(kind, sheet, poro) {
+          return tAtPoro(sortedDist(kind, sheet), poro);
         }
         function edt1(f, n, d, v, z) {
           let k = 0; v[0] = 0; z[0] = -1e20; z[1] = 1e20;
@@ -2915,16 +3152,8 @@
           }
           return false;
         }
-        // Normalized to cell = 1 so changing unit cell size hits cache instantly
-        function unitStats(kind, sheet, poro) {
-          const key = kind + '|' + (sheet ? 1 : 0) + '|' + Math.round(poro * 10000);
-          if (unitCache.has(key)) return unitCache.get(key);
-          const t = solveT(kind, sheet, poro);
-          const fn = TP[kind], R = 32, N = 2 * R, sol = new Uint8Array(N * N * N), por = new Uint8Array(N * N * N);
-          for (let a = 0; a < N; a++)for (let b = 0; b < N; b++)for (let c = 0; c < N; c++) {
-            const g = fn((a + .5) / R * TAU, (b + .5) / R * TAU, (c + .5) / R * TAU), s = (sheet ? Math.abs(g) : g) < t, i = (a * N + b) * N + c;
-            sol[i] = s ? 1 : 0; por[i] = s ? 0 : 1;
-          }
+        function evalGridStats(sol, por, R) {
+          const N = 2 * R;
           const dPf = edt3(sol, N), dSf = edt3(por, N), dP = new Float64Array(R * R * R), dS = new Float64Array(R * R * R);
           let mp = 0, ms = 0; const off = R >> 1;
           for (let a = 0; a < R; a++)for (let b = 0; b < R; b++)for (let c = 0; c < R; c++) {
@@ -2940,69 +3169,68 @@
             return best;
           };
           const toD = d2 => d2 <= 0 ? 0 : Math.max(0, 2 * (Math.sqrt(d2) - 0.25) / R);
-          const res = { t, poreMax: toD(mp), poreThroat: toD(findPerc(dP, mp)), wallMax: toD(ms), wallMin: toD(findPerc(dS, ms)) };
+          return { poreMax: toD(mp), poreThroat: toD(findPerc(dP, mp)), wallMax: toD(ms), wallMin: toD(findPerc(dS, ms)) };
+        }
+        function unitStats(kind, sheet, poro) {
+          const key = kind + '|' + (sheet ? 1 : 0) + '|' + Math.round(poro * 10000);
+          if (unitCache.has(key)) return unitCache.get(key);
+          const t = solveT(kind, sheet, poro);
+          const fn = TP[kind], R = 32, N = 2 * R, sol = new Uint8Array(N * N * N), por = new Uint8Array(N * N * N);
+          for (let a = 0; a < N; a++)for (let b = 0; b < N; b++)for (let c = 0; c < N; c++) {
+            const g = fn((a + .5) / R * TAU, (b + .5) / R * TAU, (c + .5) / R * TAU), s = (sheet ? Math.abs(g) : g) < t, i = (a * N + b) * N + c;
+            sol[i] = s ? 1 : 0; por[i] = s ? 0 : 1;
+          }
+          const res = { t, ...evalGridStats(sol, por, R) };
           unitCache.set(key, res);
           return res;
         }
+        function blendStats(kind1, sheet1, pStart, kind2, sheet2, pEnd, doMorph) {
+          const key = [kind1, sheet1 ? 1 : 0, Math.round(pStart * 1000), kind2, sheet2 ? 1 : 0, Math.round(pEnd * 1000), doMorph ? 1 : 0].join('|');
+          if (blendCache.has(key)) return blendCache.get(key);
+          const u0 = unitStats(kind1, sheet1, pStart);
+          const u1 = unitStats(kind2, sheet2, pEnd);
+          let minThroat = Math.min(u0.poreThroat, u1.poreThroat);
+          let maxPore = Math.max(u0.poreMax, u1.poreMax);
+          let minWall = Math.min(u0.wallMin, u1.wallMin);
+          let maxWall = Math.max(u0.wallMax, u1.wallMax);
 
-        function tpmsMesh(p, maxVoxels) {
-          const sheet = p.kind === 'gsheet', kind = sheet ? 'gyroid' : p.kind;
-          const u = unitStats(kind, sheet, p.poro);
-          const fn = TP[kind], k = TAU / p.cell, sc = p.cell / TAU / 1.3;
-          const R = p.dia / 2, ring = Math.min(Math.max(0, p.ring), Math.max(0, R - 0.2)), Ri = Math.max(0.05, R - ring), H = p.H;
-          const bulkVol = (p.square ? (2 * R) ** 2 : Math.PI * R * R) * H;
-          let h = p.cell / p.q, capped = false;
-          const overBudget = step => {
-            const nx = Math.ceil((2 * R + 3.06 * step) / step) + 1, nz = Math.max(3, Math.ceil(H / step) + 1);
-            const estTris = 24 * bulkVol / (p.cell * step * step);
-            return nx * nx * nz > maxVoxels || estTris > 2200000;
-          };
-          if (overBudget(h)) {
-            capped = true;
-            let lo = h, hi = Math.max(R, H);
-            for (let it = 0; it < 24; it++) { const mid = (lo + hi) / 2; if (overBudget(mid)) lo = mid; else hi = mid }
-            h = hi;
-          }
-          const x0 = -R - 1.53 * h, nx = Math.ceil((2 * R + 3.06 * h) / h) + 1, nz = Math.max(3, Math.ceil(H / h) + 1), hz = H / (nz - 1), slice = nx * nx;
-          const V = new Float32Array(slice * nz);
-          let pore = 0, tot = 0;
-          const slotHalfW = Math.max(0.55, Math.min(R * 0.18, p.cell * 0.45));
-          const slotH = Math.min(0.85, H * 0.48);
-          const notchDepth = Math.min(0.45, H * 0.35);
-          const notchR = Math.min(0.55, Math.max(0.3, ring > 0 ? ring * 0.75 : 0.4));
-
-          for (let kz = 0; kz < nz; kz++) {
-            const z = kz * hz, zw = (kz === 0 || kz === nz - 1) ? 0.5 : 1;
-            for (let j = 0; j < nx; j++) {
-              const y = x0 + j * h;
-              for (let i = 0; i < nx; i++) {
-                const x = x0 + i * h;
-                const g = fn(k * x, k * y, k * z), s = ((sheet ? Math.abs(g) : g) - u.t) * sc;
-                const r = p.square ? Math.max(Math.abs(x), Math.abs(y)) : Math.hypot(x, y);
-                let F;
-                if (ring > 0) {
-                  // Pinch-free union of TPMS lattice and handling ring
-                  F = Math.max(r - R, Math.min(s, Ri - r));
-                  if (p.vents && z < slotH) {
-                    const ax = p.square ? Math.abs(x) : Math.abs(x * Math.SQRT1_2 - y * Math.SQRT1_2);
-                    const ay = p.square ? Math.abs(y) : Math.abs(x * Math.SQRT1_2 + y * Math.SQRT1_2);
-                    const ventCut = Math.max(Math.min(ax, ay) - slotHalfW, z - slotH, (Ri - 0.15) - r);
-                    F = Math.max(F, -ventCut);
-                  }
-                } else {
-                  F = Math.max(s, r - R);
-                }
-                if (p.notch) {
-                  const dx = x - R, dy = y, dz = z - H;
-                  const dNotch = Math.hypot(dx, dy, Math.max(0, -dz) * (notchR / notchDepth)) - notchR;
-                  F = Math.max(F, -dNotch);
-                }
-                V[(kz * nx + j) * nx + i] = Math.abs(F) < 1e-4 ? (F < 0 ? -1e-4 : 1e-4) : F;
-                if (r < Ri) { tot += zw; if (s >= 0) pore += zw }
+          const weights = doMorph ? [0.25, 0.5, 0.75] : [0.5];
+          const dist1 = sortedDist(kind1, sheet1), dist2 = doMorph ? sortedDist(kind2, sheet2) : null;
+          const fn1 = TP[kind1], fn2 = doMorph ? TP[kind2] : null;
+          const R = 24, N = 2 * R;
+          for (const w of weights) {
+            const locPoro = pStart + w * (pEnd - pStart);
+            if (!doMorph) {
+              const um = unitStats(kind1, sheet1, locPoro);
+              minThroat = Math.min(minThroat, um.poreThroat);
+              maxPore = Math.max(maxPore, um.poreMax);
+              minWall = Math.min(minWall, um.wallMin);
+              maxWall = Math.max(maxWall, um.wallMax);
+            } else {
+              const t1 = tAtPoro(dist1, locPoro), t2 = tAtPoro(dist2, locPoro);
+              const sol = new Uint8Array(N * N * N), por = new Uint8Array(N * N * N);
+              for (let a = 0; a < N; a++)for (let b = 0; b < N; b++)for (let c = 0; c < N; c++) {
+                const xx = (a + .5) / R * TAU, yy = (b + .5) / R * TAU, zz = (c + .5) / R * TAU;
+                const g1 = fn1(xx, yy, zz), s1 = (sheet1 ? Math.abs(g1) : g1) - t1;
+                const g2 = fn2(xx, yy, zz), s2 = (sheet2 ? Math.abs(g2) : g2) - t2;
+                const s = ((1 - w) * s1 + w * s2) < 0;
+                const i = (a * N + b) * N + c;
+                sol[i] = s ? 1 : 0; por[i] = s ? 0 : 1;
               }
+              const st = evalGridStats(sol, por, R);
+              minThroat = Math.min(minThroat, st.poreThroat);
+              maxPore = Math.max(maxPore, st.poreMax);
+              minWall = Math.min(minWall, st.wallMin);
+              maxWall = Math.max(maxWall, st.wallMax);
             }
           }
+          const out = { minThroat, maxPore, minWall, maxWall };
+          blendCache.set(key, out);
+          return out;
+        }
 
+        function marchScalarField(V, nx, nz, x0, h, hz) {
+          const slice = nx * nx;
           const C = [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]];
           const TET = [[0, 5, 1, 6], [0, 1, 2, 6], [0, 2, 3, 6], [0, 3, 7, 6], [0, 7, 4, 6], [0, 4, 5, 6]];
           const pos = [], idx = [], emap = new Map(), vmap = new Map();
@@ -3061,7 +3289,6 @@
               else { const a = ev(ins[0], outs[0]), b = ev(ins[0], outs[1]), c = ev(ins[1], outs[1]), d = ev(ins[1], outs[0]); tri(a, b, c, ins, outs); tri(a, c, d, ins, outs) }
             }
           }
-          // Exact flat caps at z = 0 (-Z normal) and z = H (+Z normal) matching Kuhn tet faces
           for (let j = 0; j < nx - 1; j++)for (let i = 0; i < nx - 1; i++) {
             const b0 = gid(i, j, 0), b1 = gid(i + 1, j, 0), b2 = gid(i + 1, j + 1, 0), b3 = gid(i, j + 1, 0);
             marchCap(b0, b1, b2, -1); marchCap(b0, b2, b3, -1);
@@ -3069,7 +3296,6 @@
             marchCap(t4, t5, t6, 1); marchCap(t4, t6, t7, 1);
           }
 
-          // Connected-component cleanup removes tiny disconnected edge shards
           const nv = pos.length / 3, par = new Int32Array(nv);
           for (let i = 0; i < nv; i++)par[i] = i;
           const find = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x] } return x };
@@ -3104,219 +3330,209 @@
             const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
             area += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
           }
-          const overallPor = bulkVol > 0 ? Math.max(0, 1 - vol / bulkVol) : 0;
-          const voidVol = Math.max(0, bulkVol - vol);
+          return { pa, ia, tris: ia.length / 3, vol: Math.max(0, vol), areaCm2: area / 100, droppedComps, keptComps };
+        }
+
+        function tpmsMesh(p, maxVoxels) {
+          const sheet = p.kind === 'gsheet', kind = sheet ? 'gyroid' : p.kind;
+          const graded = p.gradeMode === 'radial' || p.gradeMode === 'axial';
+          const pEnd = graded && typeof p.poroEnd === 'number' ? p.poroEnd : p.poro;
+          const doMorph = graded && p.morphKind && p.morphKind !== 'none' && p.morphKind !== p.kind;
+          const sheet2 = doMorph && p.morphKind === 'gsheet';
+          const kind2 = doMorph ? (sheet2 ? 'gyroid' : p.morphKind) : kind;
+
+          const u = unitStats(kind, sheet, p.poro);
+          let minThroat = u.poreThroat, maxPore = u.poreMax, minWall = u.wallMin, maxWall = u.wallMax;
+          if (graded) {
+            const bs = blendStats(kind, sheet, p.poro, kind2, sheet2, pEnd, doMorph);
+            minThroat = bs.minThroat; maxPore = bs.maxPore; minWall = bs.minWall; maxWall = bs.maxWall;
+          }
+
+          const dist1 = sortedDist(kind, sheet);
+          const dist2 = doMorph ? sortedDist(kind2, sheet2) : null;
+          const fn = TP[kind], fn2 = doMorph ? TP[kind2] : null;
+          const k = TAU / p.cell, sc = p.cell / TAU / 1.3;
+          const R = p.dia / 2, ring = Math.min(Math.max(0, p.ring), Math.max(0, R - 0.2)), Ri = Math.max(0.05, R - ring), H = p.H;
+          const bulkVol = (p.square ? (2 * R) ** 2 : Math.PI * R * R) * H;
+          let h = p.cell / p.q, capped = false;
+          const overBudget = step => {
+            const nx = Math.ceil((2 * R + 3.06 * step) / step) + 1, nz = Math.max(3, Math.ceil(H / step) + 1);
+            const estTris = 24 * bulkVol / (p.cell * step * step);
+            return nx * nx * nz > maxVoxels || estTris > 2200000;
+          };
+          if (overBudget(h)) {
+            capped = true;
+            let lo = h, hi = Math.max(R, H);
+            for (let it = 0; it < 24; it++) { const mid = (lo + hi) / 2; if (overBudget(mid)) lo = mid; else hi = mid }
+            h = hi;
+          }
+          const x0 = -R - 1.53 * h, nx = Math.ceil((2 * R + 3.06 * h) / h) + 1, nz = Math.max(3, Math.ceil(H / h) + 1), hz = H / (nz - 1), slice = nx * nx;
+          const V = new Float32Array(slice * nz);
+          let pore = 0, tot = 0;
+          const slotHalfW = Math.max(0.55, Math.min(R * 0.18, p.cell * 0.45));
+          const slotH = Math.min(0.85, H * 0.48);
+          const notchDepth = Math.min(0.45, H * 0.35);
+          const notchR = Math.min(0.55, Math.max(0.3, ring > 0 ? ring * 0.75 : 0.4));
+
+          for (let kz = 0; kz < nz; kz++) {
+            const z = kz * hz, zw = (kz === 0 || kz === nz - 1) ? 0.5 : 1;
+            const wz = H > 0 ? Math.max(0, Math.min(1, z / H)) : 0;
+            for (let j = 0; j < nx; j++) {
+              const y = x0 + j * h;
+              for (let i = 0; i < nx; i++) {
+                const x = x0 + i * h;
+                const r = p.square ? Math.max(Math.abs(x), Math.abs(y)) : Math.hypot(x, y);
+                let s;
+                if (!graded) {
+                  const g = fn(k * x, k * y, k * z);
+                  s = ((sheet ? Math.abs(g) : g) - u.t) * sc;
+                } else {
+                  const w = p.gradeMode === 'radial' ? Math.max(0, Math.min(1, r / Math.max(0.1, Ri))) : wz;
+                  const locPoro = p.poro + w * (pEnd - p.poro);
+                  const g1 = fn(k * x, k * y, k * z);
+                  const t1 = tAtPoro(dist1, locPoro);
+                  const s1 = ((sheet ? Math.abs(g1) : g1) - t1) * sc;
+                  if (doMorph) {
+                    const g2 = fn2(k * x, k * y, k * z);
+                    const t2 = tAtPoro(dist2, locPoro);
+                    const s2 = ((sheet2 ? Math.abs(g2) : g2) - t2) * sc;
+                    s = (1 - w) * s1 + w * s2;
+                  } else {
+                    s = s1;
+                  }
+                }
+                let F;
+                if (ring > 0) {
+                  F = Math.max(r - R, Math.min(s, Ri - r));
+                  if (p.vents && z < slotH) {
+                    const ax = p.square ? Math.abs(x) : Math.abs(x * Math.SQRT1_2 - y * Math.SQRT1_2);
+                    const ay = p.square ? Math.abs(y) : Math.abs(x * Math.SQRT1_2 + y * Math.SQRT1_2);
+                    const ventCut = Math.max(Math.min(ax, ay) - slotHalfW, z - slotH, (Ri - 0.15) - r);
+                    F = Math.max(F, -ventCut);
+                  }
+                } else {
+                  F = Math.max(s, r - R);
+                }
+                if (p.notch) {
+                  const dx = x - R, dy = y, dz = z - H;
+                  const dNotch = Math.hypot(dx, dy, Math.max(0, -dz) * (notchR / notchDepth)) - notchR;
+                  F = Math.max(F, -dNotch);
+                }
+                V[(kz * nx + j) * nx + i] = Math.abs(F) < 1e-4 ? (F < 0 ? -1e-4 : 1e-4) : F;
+                if (r < Ri) { tot += zw; if (s >= 0) pore += zw }
+              }
+            }
+          }
+
+          const mSol = marchScalarField(V, nx, nz, x0, h, hz);
+          const overallPor = bulkVol > 0 ? Math.max(0, 1 - mSol.vol / bulkVol) : 0;
+          const voidVol = Math.max(0, bulkVol - mSol.vol);
           return {
-            smooth: true, pos: pa, idx: ia, tris: ia.length / 3, vol: Math.max(0, vol), areaCm2: area / 100, bulkVol, voidVol,
-            por: tot ? pore / tot : 0, overallPor, Hn: H, ringUsed: ring,
-            poreThroat: u.poreThroat * p.cell, poreMax: u.poreMax * p.cell,
-            wallMin: u.wallMin * p.cell, wallMax: u.wallMax * p.cell,
-            cells: p.dia / p.cell, droppedComps, keptComps, capped, stepUsed: h
+            smooth: true, pos: mSol.pa, idx: mSol.ia, tris: mSol.tris, vol: mSol.vol, areaCm2: mSol.areaCm2, bulkVol, voidVol,
+            por: ring > 0 ? (tot ? pore / tot : 0) : overallPor, overallPor, Hn: H, ringUsed: ring,
+            poreThroat: minThroat * p.cell, poreMax: maxPore * p.cell,
+            wallMin: minWall * p.cell, wallMax: maxWall * p.cell,
+            cells: p.dia / p.cell, droppedComps: mSol.droppedComps, keptComps: mSol.keptComps, capped, stepUsed: h
           };
         }
 
-        function buildLogpile(p) {
-          const T = [];
+        function buildLogpile(p, maxVoxels) {
           const square = p.square, R = p.dia / 2, ring = Math.min(Math.max(0, p.ring), Math.max(0, R - 0.2)), Ri = Math.max(0.1, R - ring);
           const n = p.round ? Math.max(1, Math.round((p.H - p.w) / p.lh) + 1) : Math.max(1, Math.round(p.H / p.lh));
-          const Hn = p.round ? p.w + (n - 1) * p.lh : n * p.lh, rad = p.w / 2, layers = [];
-          const sp = p.w + p.pore;
-          let barVolIn = 0, bars = 0, rawArea = 0;
-          const addTriArea = (a, b, c) => {
-            const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-            rawArea += 0.5 * Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx);
-          };
-          const quad = (a, b, c, d, ctr) => {
-            const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-            const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-            const fx = (a[0] + c[0]) / 2 - ctr[0], fy = (a[1] + c[1]) / 2 - ctr[1], fz = (a[2] + c[2]) / 2 - ctr[2];
-            if (nx * fx + ny * fy + nz * fz < 0) { T.push(...a, ...c, ...b, ...a, ...d, ...c); addTriArea(a, c, b); addTriArea(a, d, c) }
-            else { T.push(...a, ...b, ...c, ...a, ...c, ...d); addTriArea(a, b, c); addTriArea(a, c, d) }
-          };
-          const tri3 = (a, b, c, ctr) => {
-            const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
-            const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
-            const fx = (a[0] + b[0] + c[0]) / 3 - ctr[0], fy = (a[1] + b[1] + c[1]) / 3 - ctr[1], fz = (a[2] + b[2] + c[2]) / 3 - ctr[2];
-            if (nx * fx + ny * fy + nz * fz < 0) T.push(...a, ...c, ...b); else T.push(...a, ...b, ...c);
-            addTriArea(a, b, c);
-          };
-          const prism = (P, ctr) => {
-            quad(P[0], P[1], P[2], P[3], ctr); quad(P[4], P[5], P[6], P[7], ctr);
-            for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(P[i], P[j], P[j + 4], P[i + 4], ctr) }
-          };
-          const clipSquare = (d, ux, uy, nx, ny, s, hw) => {
-            const sx = s - hw * Math.abs(nx), sy = s - hw * Math.abs(ny);
-            if (sx <= 0 || sy <= 0) return null;
-            let tmin = -1e9, tmax = 1e9;
-            for (const [o, u, lim] of [[d * nx, ux, sx], [d * ny, uy, sy]]) {
-              if (Math.abs(u) < 1e-9) { if (Math.abs(o) > lim) return null; continue }
-              const t1 = (-lim - o) / u, t2 = (lim - o) / u;
-              tmin = Math.max(tmin, Math.min(t1, t2)); tmax = Math.min(tmax, Math.max(t1, t2));
-            }
-            if (tmax <= tmin) return null;
-            return { tmin, tmax };
-          };
-          const slotH = Math.min(0.85, Hn * 0.48), notchH = Math.min(0.45, Hn * 0.35);
-          const reachBase = square ? R - (ring > 0 ? ring * 0.5 : 0) : Ri + Math.min(ring, p.w) * 0.5;
+          const Hn = p.round ? p.w + (n - 1) * p.lh : n * p.lh, rad = p.w / 2, sp = p.w + p.pore;
+          const bulkVol = (square ? (2 * R) ** 2 : Math.PI * R * R) * Hn;
+
+          const layers = [];
+          let bars = 0;
           for (let i = 0; i < n; i++) {
             const k = p.angles.length, a = p.angles[i % k] * Math.PI / 180, cycle = Math.floor(i / k);
             const phase = (p.stagger && cycle % 2 ? sp / 2 : 0);
-            const ux = Math.cos(a), uy = Math.sin(a), nx = -uy, ny = ux;
-            const z0 = i * p.lh + (ring > 0 && !p.round && i === 0 ? 0.004 : 0);
-            const z1 = i === n - 1 ? Hn - (ring > 0 && !p.round ? 0.004 : 0) : i * p.lh + p.lh + 0.02;
-            const zc = rad + i * p.lh;
-            const inVent = ring > 0 && p.vents && (p.round ? zc - rad < slotH : z0 < slotH);
-            const reach = inVent ? (square ? Ri + 0.02 : Ri + 0.02) : reachBase;
-            layers.push({ nx, ny, phase, zc });
-            const lim = (square ? Ri * Math.SQRT2 : Ri) - rad;
-            const m = Math.ceil(Math.max(0, lim) / sp) + 1;
+            const ux = Math.cos(a), uy = Math.sin(a), nxv = -uy, nyv = ux;
+            const zc = p.round ? (rad + i * p.lh) : ((i + 0.5) * p.lh);
+            const halfZ = p.round ? rad : (p.lh * 0.5 + 0.012);
+            layers.push({ nx: nxv, ny: nyv, phase, zc, halfZ });
+            const maxReach = square ? Ri * (Math.abs(nxv) + Math.abs(nyv)) : Ri;
+            const m = Math.ceil(maxReach / sp) + 1;
             for (let j = -m; j <= m; j++) {
               const d = j * sp + phase;
-              if (Math.abs(d) > lim) continue;
-              if (square) {
-                const seg = clipSquare(d, ux, uy, nx, ny, reach, rad);
-                if (!seg || seg.tmax - seg.tmin < p.w) continue;
-                const cx = d * nx + ux * (seg.tmin + seg.tmax) / 2, cy = d * ny + uy * (seg.tmin + seg.tmax) / 2, L = (seg.tmax - seg.tmin) / 2;
-                if (p.round) addCyl(cx, cy, ux, uy, nx, ny, L, zc); else addBar(cx, cy, ux, uy, nx, ny, L, p.w, z0, z1);
-                const segIn = clipSquare(d, ux, uy, nx, ny, Ri, rad);
-                const Lin = segIn ? Math.max(0, (segIn.tmax - segIn.tmin) / 2) : 0;
-                barVolIn += 2 * Lin * p.w * p.lh; bars++;
-              } else {
-                const e = Math.abs(d) + rad; if (e >= reach) continue;
-                const L = Math.sqrt(reach * reach - e * e); if (L < p.w) continue;
-                if (p.round) addCyl(d * nx, d * ny, ux, uy, nx, ny, L, zc); else addBar(d * nx, d * ny, ux, uy, nx, ny, L, p.w, z0, z1);
-                const Lin = e < Ri ? Math.sqrt(Ri * Ri - e * e) : 0;
-                barVolIn += 2 * Lin * p.w * p.lh; bars++;
-              }
+              if (Math.abs(d) - rad < maxReach - 1e-4) bars++;
             }
-          }
-          function addCyl(cx, cy, ux, uy, nx, ny, L, zc) {
-            const S = 16, ends = [[], []], ctr = [cx, cy, zc];
-            for (let e = 0; e < 2; e++) { const s = e ? L : -L; for (let k = 0; k < S; k++) { const t = k / S * TAU, c = Math.cos(t) * rad, z = Math.sin(t) * rad; ends[e].push([cx + ux * s + nx * c, cy + uy * s + ny * c, zc + z]) } }
-            for (let k = 0; k < S; k++) {
-              const k1 = (k + 1) % S; quad(ends[0][k], ends[0][k1], ends[1][k1], ends[1][k], ctr);
-              for (let e = 0; e < 2; e++) { const s = e ? L : -L; tri3([cx + ux * s, cy + uy * s, zc], ends[e][k], ends[e][k1], ctr) }
-            }
-          }
-          function addBar(cx, cy, ux, uy, nx, ny, L, w, z0, z1) {
-            const hw = w / 2, P = [];
-            for (const z of [z0, z1]) for (const [sx, sy] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) P.push([cx + ux * L * sx + nx * hw * sy, cy + uy * L * sx + ny * hw * sy, z]);
-            prism(P, [cx, cy, (z0 + z1) / 2]);
           }
 
-          let ringVol = 0;
-          if (ring > 0) {
-            if (square) {
-              // Single closed 4-corner mitered loop (no internal touching coplanar faces)
-              const s = R, si = Ri;
-              const out = [[-s, -s], [s, -s], [s, s], [-s, s]], inn = [[-si, -si], [si, -si], [si, si], [-si, si]];
-              const addSeg = (o0, o1, i0, i1, zA, zB, capStart, capEnd) => {
-                const ctr = [(o0[0] + o1[0] + i0[0] + i1[0]) / 4, (o0[1] + o1[1] + i0[1] + i1[1]) / 4, (zA + zB) / 2];
-                quad([...o0, zB], [...o1, zB], [...i1, zB], [...i0, zB], ctr);
-                quad([...o0, zA], [...o1, zA], [...i1, zA], [...i0, zA], ctr);
-                quad([...o0, zA], [...o1, zA], [...o1, zB], [...o0, zB], ctr);
-                quad([...i0, zA], [...i1, zA], [...i1, zB], [...i0, zB], ctr);
-                if (capStart) quad([...o0, zA], [...i0, zA], [...i0, zB], [...o0, zB], ctr);
-                if (capEnd) quad([...o1, zA], [...i1, zA], [...i1, zB], [...o1, zB], ctr);
-              };
-              const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-              const slotFrac = p.vents ? Math.min(0.32, Math.max(0.14, 1.2 / (2 * R))) : 0;
-              let ventRemoved = 0;
-              for (let e = 0; e < 4; e++) {
-                const e1 = (e + 1) % 4, o0 = out[e], o1 = out[e1], i0 = inn[e], i1 = inn[e1];
-                const hasNotch = p.notch && e === 1; // +X face
-                const zTop = hasNotch ? Hn - notchH : Hn;
-                if (slotFrac > 0) {
-                  const tA = 0.5 - slotFrac / 2, tB = 0.5 + slotFrac / 2;
-                  const oA = lerp2(o0, o1, tA), oB = lerp2(o0, o1, tB), iA = lerp2(i0, i1, tA), iB = lerp2(i0, i1, tB);
-                  addSeg(o0, oA, i0, iA, 0, Hn, false, true);
-                  addSeg(oA, oB, iA, iB, slotH, zTop, true, true);
-                  addSeg(oB, o1, iB, i1, 0, Hn, true, false);
-                  ventRemoved += slotFrac * (2 * R - ring) * ring * slotH;
-                } else if (hasNotch) {
-                  const oA = lerp2(o0, o1, 0.42), oB = lerp2(o0, o1, 0.58), iA = lerp2(i0, i1, 0.42), iB = lerp2(i0, i1, 0.58);
-                  addSeg(o0, oA, i0, iA, 0, Hn, false, true);
-                  addSeg(oA, oB, iA, iB, 0, zTop, true, true);
-                  addSeg(oB, o1, iB, i1, 0, Hn, true, false);
+          const qScale = (p.q || 12) / 12;
+          let h = Math.min(p.w / (5.5 * qScale), p.lh / (3.8 * qScale)), capped = false;
+          const voxBudget = Math.min(maxVoxels || 2000000, 1600000);
+          const overBudget = step => {
+            const nx = Math.ceil((2 * R + 3.06 * step) / step) + 1, nz = Math.max(4, Math.ceil(Hn / step) + 1);
+            return nx * nx * nz > voxBudget;
+          };
+          if (overBudget(h)) {
+            capped = true;
+            let lo = h, hi = Math.max(R, Hn);
+            for (let it = 0; it < 24; it++) { const mid = (lo + hi) / 2; if (overBudget(mid)) lo = mid; else hi = mid }
+            h = hi;
+          }
+
+          const x0 = -R - 1.53 * h, nx = Math.ceil((2 * R + 3.06 * h) / h) + 1, nz = Math.max(4, Math.ceil(Hn / h) + 1), hz = Hn / (nz - 1), slice = nx * nx;
+          const V = new Float32Array(slice * nz);
+          const slotHalfW = Math.max(0.55, Math.min(R * 0.18, sp * 0.45));
+          const slotH = Math.min(0.85, Hn * 0.48);
+          const notchDepth = Math.min(0.45, Hn * 0.35);
+          const notchR = Math.min(0.55, Math.max(0.3, ring > 0 ? ring * 0.75 : 0.4));
+
+          let pore = 0, tot = 0;
+          for (let kz = 0; kz < nz; kz++) {
+            const z = kz * hz, zw = (kz === 0 || kz === nz - 1) ? 0.5 : 1;
+            const i0 = Math.max(0, Math.floor((z - p.w) / p.lh)), i1 = Math.min(n - 1, Math.ceil((z + p.w) / p.lh));
+            for (let j = 0; j < nx; j++) {
+              const y = x0 + j * h;
+              for (let i = 0; i < nx; i++) {
+                const x = x0 + i * h;
+                const r = square ? Math.max(Math.abs(x), Math.abs(y)) : Math.hypot(x, y);
+                let s = 1e6;
+                for (let li = i0; li <= i1; li++) {
+                  const Ly = layers[li], dz = Math.abs(z - Ly.zc);
+                  const tProj = x * Ly.nx + y * Ly.ny - Ly.phase;
+                  const dd = Math.abs(tProj - Math.round(tProj / sp) * sp);
+                  const dBar = p.round ? (Math.hypot(dd, dz) - rad) : Math.max(dd - rad, dz - Ly.halfZ);
+                  if (dBar < s) s = dBar;
+                }
+                let F;
+                if (ring > 0) {
+                  F = Math.max(r - R, Math.min(s, Ri - r));
+                  if (p.vents && z < slotH) {
+                    const ax = square ? Math.abs(x) : Math.abs(x * Math.SQRT1_2 - y * Math.SQRT1_2);
+                    const ay = square ? Math.abs(y) : Math.abs(x * Math.SQRT1_2 + y * Math.SQRT1_2);
+                    const ventCut = Math.max(Math.min(ax, ay) - slotHalfW, z - slotH, (Ri - 0.15) - r);
+                    F = Math.max(F, -ventCut);
+                  }
                 } else {
-                  addSeg(o0, o1, i0, i1, 0, Hn, false, false);
+                  F = Math.max(s, r - R);
                 }
-              }
-              ringVol = Math.max(0, (4 * s * s - 4 * si * si) * Hn - ventRemoved - (p.notch ? 0.16 * (2 * R) * ring * notchH : 0));
-            } else {
-              const N = 128;
-              const isVent = idx => {
-                if (!p.vents) return false;
-                const ang = ((idx + 0.5) / N) * TAU;
-                for (const c of [Math.PI / 4, 3 * Math.PI / 4, 5 * Math.PI / 4, 7 * Math.PI / 4]) {
-                  let da = Math.abs(ang - c); if (da > Math.PI) da = TAU - da;
-                  if (da < Math.min(0.22, Math.max(0.09, 0.65 / R))) return true;
+                if (p.notch) {
+                  const dx = x - R, dy = y, dz = z - Hn;
+                  const dNotch = Math.hypot(dx, dy, Math.max(0, -dz) * (notchR / notchDepth)) - notchR;
+                  F = Math.max(F, -dNotch);
                 }
-                return false;
-              };
-              const isNotch = idx => {
-                if (!p.notch) return false;
-                const ang = ((idx + 0.5) / N) * TAU;
-                let da = Math.min(ang, TAU - ang);
-                return da < Math.min(0.16, Math.max(0.06, 0.45 / R));
-              };
-              let volSum = 0;
-              for (let i = 0; i < N; i++) {
-                const zA = isVent(i) ? slotH : 0, zB = isNotch(i) ? Hn - notchH : Hn;
-                const zAp = isVent((i + N - 1) % N) ? slotH : 0, zBp = isNotch((i + N - 1) % N) ? Hn - notchH : Hn;
-                const zAn = isVent((i + 1) % N) ? slotH : 0, zBn = isNotch((i + 1) % N) ? Hn - notchH : Hn;
-                const t0 = i / N * TAU, t1 = (i + 1) / N * TAU, c0 = Math.cos(t0), s0 = Math.sin(t0), c1 = Math.cos(t1), s1 = Math.sin(t1);
-                const o0 = [R * c0, R * s0], o1 = [R * c1, R * s1], i0 = [Ri * c0, Ri * s0], i1 = [Ri * c1, Ri * s1];
-                const tm = (t0 + t1) / 2, rm = (R + Ri) / 2, ctr = [rm * Math.cos(tm), rm * Math.sin(tm), (zA + zB) / 2];
-                quad([...o0, zB], [...o1, zB], [...i1, zB], [...i0, zB], ctr);
-                quad([...o0, zA], [...o1, zA], [...i1, zA], [...i0, zA], ctr);
-                quad([...o0, zA], [...o1, zA], [...o1, zB], [...o0, zB], ctr);
-                quad([...i0, zA], [...i1, zA], [...i1, zB], [...i0, zB], ctr);
-                if (zA < zAp) quad([...o0, zA], [...i0, zA], [...i0, zAp], [...o0, zAp], ctr);
-                if (zB > zBp) quad([...o0, zBp], [...i0, zBp], [...i0, zB], [...o0, zB], ctr);
-                if (zA < zAn) quad([...o1, zA], [...i1, zA], [...i1, zAn], [...o1, zAn], ctr);
-                if (zB > zBn) quad([...o1, zBn], [...i1, zBn], [...i1, zB], [...o1, zB], ctr);
-                volSum += Math.PI * (R * R - Ri * Ri) * (zB - zA) / N;
+                V[(kz * nx + j) * nx + i] = Math.abs(F) < 1e-4 ? (F < 0 ? -1e-4 : 1e-4) : F;
+                if (r < Ri) { tot += zw; if (s >= 0) pore += zw }
               }
-              ringVol = volSum;
             }
           }
 
-          const inner = square ? (2 * Ri) ** 2 : Math.PI * Ri * Ri;
-          let por = inner > 0 ? 1 - barVolIn / (inner * Hn) : 0;
-          if (p.round) {
-            let seed = 12345, hit = 0, cnt = 0;
-            const rnd = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648;
-            const half = Ri, lim = (square ? Ri * Math.SQRT2 : Ri) - rad;
-            for (let s = 0; s < 120000; s++) {
-              const x = (rnd() * 2 - 1) * half, y = (rnd() * 2 - 1) * half, z = rnd() * Hn;
-              if (!square && x * x + y * y > Ri * Ri) continue; cnt++;
-              const i0 = Math.max(0, Math.floor((z - p.w) / p.lh)), i1 = Math.min(n - 1, Math.ceil(z / p.lh));
-              for (let i = i0; i <= i1; i++) {
-                const Ly = layers[i], dz = z - Ly.zc; if (Math.abs(dz) >= rad) continue;
-                const t = x * Ly.nx + y * Ly.ny - Ly.phase, j = Math.round(t / sp), dd = t - j * sp;
-                if (Math.abs(j * sp + Ly.phase) <= lim && dd * dd + dz * dz < rad * rad) { hit++; break }
-              }
-            }
-            por = cnt ? 1 - hit / cnt : 0; barVolIn = (1 - por) * inner * Hn;
-          }
-          por = Math.max(0, Math.min(1, por));
-          const vol = barVolIn + ringVol;
-          const bulkVol = (square ? (2 * R) ** 2 : Math.PI * R * R) * Hn;
-          const overallPor = bulkVol > 0 ? Math.max(0, 1 - vol / bulkVol) : 0;
-          const voidVol = Math.max(0, bulkVol - vol);
-          // Deduct approximate hidden inter-layer contact patches & ring-embedded endcaps from triangle area
-          const fSol = 1 - por;
-          const hiddenOverlap = (!p.round ? 2 * (n - 1) * fSol * fSol * inner : 0) + (ring > 0 ? 2 * bars * (p.round ? Math.PI * rad * rad : p.w * p.lh) : 0);
-          const areaCm2 = Math.max(0, (rawArea - hiddenOverlap) / 100);
+          const mSol = marchScalarField(V, nx, nz, x0, h, hz);
+          const overallPor = bulkVol > 0 ? Math.max(0, 1 - mSol.vol / bulkVol) : 0;
+          const voidVol = Math.max(0, bulkVol - mSol.vol);
+          const por = ring > 0 ? (tot ? pore / tot : overallPor) : overallPor;
           return {
-            smooth: false, T: new Float32Array(T), tris: T.length / 9, n, Hn, sp, bars, ringUsed: ring,
-            por, overallPor, vol, bulkVol, voidVol, areaCm2
+            smooth: false, pos: mSol.pa, idx: mSol.ia, tris: mSol.tris, n, Hn, sp, bars, ringUsed: ring,
+            por, overallPor, vol: mSol.vol, bulkVol, voidVol, areaCm2: mSol.areaCm2,
+            droppedComps: mSol.droppedComps, keptComps: mSol.keptComps, capped, stepUsed: h
           };
         }
 
         return {
-          build: (p, maxVoxels) => p.kind !== 'logpile' ? tpmsMesh(p, maxVoxels) : buildLogpile(p)
+          build: (p, maxVoxels) => p.kind !== 'logpile' ? tpmsMesh(p, maxVoxels) : buildLogpile(p, maxVoxels)
         };
       }
 
@@ -3360,7 +3576,11 @@
         const plate = $('plate').value;
         return {
           plate, square: plate === 'square', dia: v('dia'), H: v('height'), nozzle: v('nozzle') || 0.4,
-          kind: $('kind').value, cell: v('cell'), poro: v('poro') / 100, q: parseInt($('q').value, 10) || 12,
+          kind: $('kind').value, cell: v('cell'), poro: v('poro') / 100,
+          gradeMode: $('gradeMode') ? $('gradeMode').value : 'off',
+          poroEnd: ($('poroEnd') && !isNaN(v('poroEnd')) ? v('poroEnd') : 40) / 100,
+          morphKind: $('morphKind') ? $('morphKind').value : 'none',
+          q: parseInt($('q').value, 10) || 12,
           pore: v('pore'), w: v('strut'), lh: v('layer'), round: $('shape').value !== 'square',
           angles: $('pattern').value.split(',').map(Number), stagger: $('stagger').checked,
           ring: Math.max(0, isNaN(v('ring')) ? 0 : v('ring')), vents: $('vents').checked, notch: $('notch').checked,
@@ -3377,7 +3597,10 @@
         const smooth = p.kind !== 'logpile';
         if (smooth) {
           const okC = p.cell >= 0.5 && p.cell <= 8; mark('cell', okC); if (!okC) bad.push('Unit cell size must be 0.5–8 mm.');
-          const okP = p.poro >= 0.30 && p.poro <= 0.90; mark('poro', okP); if (!okP) bad.push('Target porosity must be 30–90%.');
+          const okP = p.poro >= 0.20 && p.poro <= 0.90; mark('poro', okP); if (!okP) bad.push('Porosity must be 20–90%.');
+          if (p.gradeMode !== 'off' && $('poroEnd')) {
+            const okPe = p.poroEnd >= 0.20 && p.poroEnd <= 0.90; mark('poroEnd', okPe); if (!okPe) bad.push('End porosity must be 20–90%.');
+          } else if ($('poroEnd')) mark('poroEnd', true);
         } else {
           const okPore = p.pore >= 0.05 && p.pore <= 5; mark('pore', okPore); if (!okPore) bad.push('Pore size must be 0.05–5 mm.');
           const okW = p.w >= 0.1 && p.w <= 5; mark('strut', okW); if (!okW) bad.push('Strut width must be 0.1–5 mm.');
@@ -3557,8 +3780,8 @@
           $('sWall').textContent = 'pitch ' + fmt(r.sp) + ' mm · ' + r.bars + ' struts';
         }
         const iso = isoExtractMl(p, r);
-        $('rArea').textContent = (r.smooth ? '' : '~') + fmt(r.areaCm2, 2) + ' cm²';
-        $('sArea').textContent = 'ISO 10993: ~' + fmt(iso.ml, 2) + ' mL @ ' + iso.ratio + ' cm²/mL';
+        $('rArea').textContent = fmt(r.areaCm2, 2) + ' cm²';
+        $('sArea').textContent = 'ISO 10993-12 Tbl 1 (frame): ~' + fmt(iso.ml, 2) + ' mL @ ' + iso.ratio + ' cm²/mL';
         const med = minMediumUl(p, r);
         $('rVoid').textContent = fmt(r.voidVol, 0) + ' µL';
         $('sVoid').textContent = med !== null ? 'min medium ~' + Math.round(med) + ' µL (+0.5 mm cover)' : 'internal void (gel fill vol.)';
@@ -3571,44 +3794,100 @@
         window.__lastBridgeArgs = [p, r, med];
         if (window.__updateScaffoldBridge) window.__updateScaffoldBridge(p, r, med);
         if (window.__updateSimBridge) window.__updateSimBridge();
+        if (window.__updateParetoOptimizer) window.__updateParetoOptimizer();
       }
 
       function updateQC() {
         const out = $('qcOut');
         if (!last) { out.textContent = 'Design a scaffold first.'; return }
         const mMeas = parseFloat($('qcMass').value);
-        if (!(mMeas > 0)) { out.textContent = 'Enter a measured dry mass above to check actual porosity and print calibration.'; return }
+        const poreMeasUm = $('qcPore') ? parseFloat($('qcPore').value) : NaN;
+        if (!(mMeas > 0) && !(poreMeasUm > 0)) {
+          out.textContent = 'Enter a measured dry mass or measured pore size above to check actual porosity and print calibration.';
+          return;
+        }
         const { p, r } = last;
-        const dMeas = parseFloat($('qcDia').value) || p.dia;
-        const hMeas = parseFloat($('qcH').value) || r.Hn;
-        const bulkMeas = (p.square ? dMeas * dMeas : Math.PI * (dMeas / 2) ** 2) * hMeas;
-        const volMeas = mMeas / p.mat.rho; // mg / (g/cm3) == mm3
-        const porOverallMeas = Math.max(0, 1 - volMeas / bulkMeas);
-        const designMass = r.vol * p.mat.rho;
-        const massDiffPct = (mMeas - designMass) / designMass * 100;
-        const porDelta = (porOverallMeas - r.overallPor) * 100;
-        let latLine = '';
-        if (r.ringUsed > 0) {
-          const ringVolEst = r.bulkVol - (p.square ? (p.dia - 2 * r.ringUsed) ** 2 : Math.PI * (p.dia / 2 - r.ringUsed) ** 2) * r.Hn;
-          const innerMeas = Math.max(1e-3, bulkMeas - ringVolEst * (hMeas / r.Hn));
-          const latPorMeas = Math.max(0, Math.min(1, 1 - Math.max(0, volMeas - ringVolEst * (hMeas / r.Hn)) / innerMeas));
-          latLine = ' · Est. lattice-only porosity: <strong class="num">' + fmt(latPorMeas * 100, 1) + '%</strong> (design ' + fmt(r.por * 100, 1) + '%)';
+        const blocks = [];
+        if (mMeas > 0) {
+          const dMeas = parseFloat($('qcDia').value) || p.dia;
+          const hMeas = parseFloat($('qcH').value) || r.Hn;
+          const bulkMeas = (p.square ? dMeas * dMeas : Math.PI * (dMeas / 2) ** 2) * hMeas;
+          const volMeas = mMeas / p.mat.rho;
+          const porOverallMeas = Math.max(0, 1 - volMeas / bulkMeas);
+          const designMass = r.vol * p.mat.rho;
+          const massDiffPct = (mMeas - designMass) / designMass * 100;
+          const porDelta = (porOverallMeas - r.overallPor) * 100;
+          let latLine = '';
+          if (r.ringUsed > 0) {
+            const ringVolEst = r.bulkVol - (p.square ? (p.dia - 2 * r.ringUsed) ** 2 : Math.PI * (p.dia / 2 - r.ringUsed) ** 2) * r.Hn;
+            const innerMeas = Math.max(1e-3, bulkMeas - ringVolEst * (hMeas / r.Hn));
+            const latPorMeas = Math.max(0, Math.min(1, 1 - Math.max(0, volMeas - ringVolEst * (hMeas / r.Hn)) / innerMeas));
+            latLine = ' · Est. lattice-only porosity: <strong class="num">' + fmt(latPorMeas * 100, 1) + '%</strong> (design ' + fmt(r.por * 100, 1) + '%)';
+          }
+          let advice = '', cls = 'good';
+          if (Math.abs(porDelta) <= 3) { advice = 'Within ±3% of design porosity — gravimetric flow calibration looks solid.' }
+          else if (porDelta < 0) {
+            cls = 'bad';
+            const flowAdj = Math.max(85, Math.min(99, Math.round(100 / (1 + massDiffPct / 100))));
+            const porSuggest = r.smooth ? Math.min(88, Math.round((p.poro * 100) - porDelta)) : null;
+            advice = 'Heavier / denser than designed (over-extrusion or line spread). Try lowering slicer flow ratio toward ~' + flowAdj + '%' + (porSuggest ? ', or raising target porosity to ~' + porSuggest + '%' : '') + '.';
+          } else {
+            cls = 'bad';
+            const flowAdj = Math.min(115, Math.max(101, Math.round(100 / (1 + massDiffPct / 100))));
+            advice = 'Lighter / more open than designed (under-extrusion or skipped thin walls). Check Arachne wall generator and consider raising flow ratio toward ~' + flowAdj + '% or thickening walls.';
+          }
+          blocks.push('<div>Actual overall porosity: <strong class="num">' + fmt(porOverallMeas * 100, 1) + '%</strong> (design ' + fmt(r.overallPor * 100, 1) + '%, <span class="' + cls + '">' + (porDelta >= 0 ? '+' : '') + fmt(porDelta, 1) + ' pp</span>)' + latLine + '</div>' +
+            '<div>Mass vs. design: <strong class="num">' + fmt(mMeas, 1) + ' mg</strong> vs. ' + fmt(designMass, 1) + ' mg (<span class="num">' + (massDiffPct >= 0 ? '+' : '') + fmt(massDiffPct, 1) + '%</span>)</div>' +
+            '<div style="margin-top:3px">' + esc(advice) + '</div>');
         }
-        let advice = '', cls = 'good';
-        if (Math.abs(porDelta) <= 3) { advice = 'Within ±3% of design porosity — print calibration looks solid.' }
-        else if (porDelta < 0) {
-          cls = 'bad';
-          const flowAdj = Math.max(85, Math.min(99, Math.round(100 / (1 + massDiffPct / 100))));
-          const porSuggest = r.smooth ? Math.min(88, Math.round((p.poro * 100) - porDelta)) : null;
-          advice = 'Heavier / denser than designed (likely slight over-extrusion or line spread). Try lowering slicer flow ratio toward ~' + flowAdj + '%' + (porSuggest ? ', or raising target porosity to ~' + porSuggest + '%' : '') + '.';
-        } else {
-          cls = 'bad';
-          const flowAdj = Math.min(115, Math.max(101, Math.round(100 / (1 + massDiffPct / 100))));
-          advice = 'Lighter / more open than designed (under-extrusion or skipped thin walls). Check Arachne wall generator and consider raising flow ratio toward ~' + flowAdj + '% or thickening walls.';
+        if (poreMeasUm > 0) {
+          const mode = ($('qcPoreMode') && r.smooth) ? $('qcPoreMode').value : 'throat';
+          const throatUm = (r.smooth ? r.poreThroat : p.pore) * 1000;
+          const maxOpenUm = (r.smooth ? r.poreMax : p.pore) * 1000;
+          const fmtLine = (lbl, refUm) => {
+            const diffUm = poreMeasUm - refUm;
+            const xyCompMm = (refUm - poreMeasUm) / 2000;
+            const pCls = Math.abs(diffUm) <= Math.max(25, refUm * 0.08) ? 'good' : 'bad';
+            const pTip = Math.abs(diffUm) <= Math.max(25, refUm * 0.08)
+              ? 'Closely matches CAD ' + lbl + '.'
+              : (diffUm < 0
+                ? 'Printed narrower than CAD ' + lbl + ' by ' + Math.round(Math.abs(diffUm)) + ' µm → slicer X-Y Hole Compensation +' + fmt(Math.abs(xyCompMm), 3) + ' mm.'
+                : 'Printed wider than CAD ' + lbl + ' by ' + Math.round(diffUm) + ' µm → slicer X-Y Contour Compensation +' + fmt(Math.abs(xyCompMm), 3) + ' mm.');
+            return '<div>Measured <strong class="num">' + Math.round(poreMeasUm) + ' µm</strong> vs. CAD ' + lbl + ' <strong class="num">' + Math.round(refUm) + ' µm</strong> (<span class="' + pCls + '">' + (diffUm >= 0 ? '+' : '') + Math.round(diffUm) + ' µm</span>) — ' + esc(pTip) + '</div>';
+          };
+          // A mean pore size always lies between the narrowest throat and the largest opening of the same
+          // geometry, so it can only be checked against that range, never against one end of it.
+          const meanLine = () => {
+            const tolLo = Math.max(25, throatUm * 0.08), tolHi = Math.max(25, maxOpenUm * 0.08);
+            let cls = 'good', tip;
+            if (poreMeasUm < throatUm - tolLo) {
+              cls = 'bad';
+              tip = 'Mean is below even the CAD narrowest throat, so pores printed too narrow. Try slicer X-Y Hole Compensation of about +' + fmt((throatUm - poreMeasUm) / 2000, 3) + ' mm (conservative, based on the throat), then re-measure.';
+            } else if (poreMeasUm > maxOpenUm + tolHi) {
+              cls = 'bad';
+              tip = 'Mean is above even the CAD largest opening, so pores printed too wide (thin walls). Try X-Y Contour Compensation of about +' + fmt((poreMeasUm - maxOpenUm) / 2000, 3) + ' mm, then re-measure.';
+            } else {
+              tip = 'Within the CAD range. A mean alone cannot give a compensation value: to calibrate X-Y compensation, measure the largest opening (or the throat) and compare it against the same CAD measure.';
+            }
+            return '<div>Measured mean <strong class="num">' + Math.round(poreMeasUm) + ' µm</strong> vs. CAD range <strong class="num">' + Math.round(throatUm) + '–' + Math.round(maxOpenUm) + ' µm</strong> (narrowest throat → largest opening): <span class="' + cls + '">' + (cls === 'good' ? 'within range' : 'outside range') + '</span> — ' + esc(tip) + '</div>';
+          };
+          let poreHtml = '';
+          if (!r.smooth) poreHtml = fmtLine('crisscross gap', throatUm);
+          else if (mode === 'mean') poreHtml = meanLine();
+          else if (mode === 'max') poreHtml = fmtLine('largest opening (max inscribed sphere)', maxOpenUm);
+          else if (mode === 'throat') poreHtml = fmtLine('percolation pore throat (narrowest neck)', throatUm);
+          else poreHtml = fmtLine('largest opening (max inscribed sphere)', maxOpenUm) + fmtLine('percolation pore throat (narrowest neck)', throatUm);
+          blocks.push('<div style="' + (blocks.length ? 'margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)' : '') + '">' + poreHtml + '</div>');
         }
-        out.innerHTML = '<div>Actual overall porosity: <strong class="num">' + fmt(porOverallMeas * 100, 1) + '%</strong> (design ' + fmt(r.overallPor * 100, 1) + '%, <span class="' + cls + '">' + (porDelta >= 0 ? '+' : '') + fmt(porDelta, 1) + ' pp</span>)' + latLine + '</div>' +
-          '<div>Mass vs. design: <strong class="num">' + fmt(mMeas, 1) + ' mg</strong> vs. ' + fmt(designMass, 1) + ' mg (<span class="num">' + (massDiffPct >= 0 ? '+' : '') + fmt(massDiffPct, 1) + '%</span>)</div>' +
-          '<div style="margin-top:4px">' + esc(advice) + '</div>';
+        out.innerHTML = blocks.join('');
+      }
+
+      function syncGradeVis() {
+        if (!$('gradeMode') || !$('gradeEndBox')) return;
+        const gm = $('gradeMode').value;
+        $('gradeEndBox').hidden = gm === 'off';
+        if ($('lPoroStart')) $('lPoroStart').textContent = gm === 'radial' ? 'Core porosity (r=0)' : (gm === 'axial' ? 'Bottom porosity (Z=0)' : 'Target porosity');
+        if ($('lPoroEnd')) $('lPoroEnd').textContent = gm === 'radial' ? 'Outer rim porosity' : 'Top porosity (Z=H)';
       }
 
       function setMode() {
@@ -3617,11 +3896,18 @@
         $('kindHint').textContent = KHINT[$('kind').value] || '';
         $('lPore').textContent = smooth ? 'Pore throat' : 'Pore size (gap)';
         $('lWall').textContent = smooth ? 'Min wall thickness' : 'Strut / rod width';
+        syncGradeVis();
       }
 
       function saveSettings() {
-        try { localStorage.setItem('latticeSettings', JSON.stringify(ids.reduce((o, k) => (o[k] = $(k).type === 'checkbox' ? $(k).checked : $(k).value, o), {}))) } catch (e) { }
+        try {
+          localStorage.setItem('latticeSettings', JSON.stringify(allSavedIds.reduce((o, k) => {
+            if ($(k)) o[k] = $(k).type === 'checkbox' ? $(k).checked : $(k).value;
+            return o;
+          }, {})));
+        } catch (e) { }
       }
+      window.__saveLatticeSettings = saveSettings;
 
       let activeReq = 0;
       async function update(geomChanged = true) {
@@ -3696,17 +3982,34 @@
 
       const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++)c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0 } return t })();
       const crc32 = u => { let c = 0xffffffff; for (let i = 0; i < u.length; i++)c = CRC[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0 };
-      function zip(files) {
+      async function deflateRaw(u8) {
+        if (typeof CompressionStream === 'undefined') return null;
+        try {
+          const cs = new CompressionStream('deflate-raw');
+          const writer = cs.writable.getWriter();
+          writer.write(u8);
+          writer.close();
+          const buf = await new Response(cs.readable).arrayBuffer();
+          return new Uint8Array(buf);
+        } catch (e) { return null; }
+      }
+      async function zip(files) {
         const enc = new TextEncoder(), parts = [], cen = []; let off = 0;
         for (const f of files) {
-          const name = enc.encode(f.name), data = f.data, crc = crc32(data);
+          const name = enc.encode(f.name), raw = f.data, crc = crc32(raw);
+          const comp = await deflateRaw(raw);
+          const useDeflate = comp && comp.length < raw.length;
+          const payload = useDeflate ? comp : raw;
+          const method = useDeflate ? 8 : 0;
           const h = new DataView(new ArrayBuffer(30));
-          h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint32(14, crc, true); h.setUint32(18, data.length, true); h.setUint32(22, data.length, true); h.setUint16(26, name.length, true);
-          parts.push(new Uint8Array(h.buffer), name, data);
+          h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(8, method, true);
+          h.setUint32(14, crc, true); h.setUint32(18, payload.length, true); h.setUint32(22, raw.length, true); h.setUint16(26, name.length, true);
+          parts.push(new Uint8Array(h.buffer), name, payload);
           const c = new DataView(new ArrayBuffer(46));
-          c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint32(16, crc, true); c.setUint32(20, data.length, true); c.setUint32(24, data.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
+          c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(10, method, true);
+          c.setUint32(16, crc, true); c.setUint32(20, payload.length, true); c.setUint32(24, raw.length, true); c.setUint16(28, name.length, true); c.setUint32(42, off, true);
           cen.push(new Uint8Array(c.buffer), name);
-          off += 30 + name.length + data.length;
+          off += 30 + name.length + payload.length;
         }
         const csize = cen.reduce((s, u) => s + u.length, 0), e = new DataView(new ArrayBuffer(22));
         e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
@@ -3718,7 +4021,7 @@
         const extras = (p.vents ? '_vents' : '') + (p.notch ? '_notch' : '');
         return p.kind === 'logpile'
           ? fit + '_logpile_pore' + Math.round(p.pore * 1000) + 'um_strut' + Math.round(p.w * 1000) + 'um' + extras
-          : fit + '_' + p.kind + '_cell' + Math.round(p.cell * 1000) + 'um_por' + Math.round(p.poro * 100) + extras;
+          : fit + '_' + p.kind + (p.gradeMode && p.gradeMode !== 'off' ? '_' + p.gradeMode + Math.round(p.poro * 100) + 'to' + Math.round(p.poroEnd * 100) + (p.morphKind && p.morphKind !== 'none' ? '_to_' + p.morphKind : '') : '_por' + Math.round(p.poro * 100)) + '_cell' + Math.round(p.cell * 1000) + 'um' + extras;
       }
 
       function summary(p, r) {
@@ -3730,7 +4033,7 @@
           ...(r.smooth ? [
             'Structure: ' + $('kind').selectedOptions[0].textContent,
             'Height: ' + fmt(r.Hn) + ' mm',
-            'Unit cell size: ' + fmt(p.cell) + ' mm, target porosity ' + Math.round(p.poro * 100) + '%',
+            'Unit cell size: ' + fmt(p.cell) + ' mm, ' + (p.gradeMode && p.gradeMode !== 'off' ? (p.gradeMode + ' gradient ' + Math.round(p.poro * 100) + '% -> ' + Math.round(p.poroEnd * 100) + '%' + (p.morphKind && p.morphKind !== 'none' ? ' (blending to ' + p.morphKind + ')' : '')) : ('target porosity ' + Math.round(p.poro * 100) + '%')),
             'Pore throat (interconnection): ' + Math.round(r.poreThroat * 1000) + ' um (max opening ' + Math.round(r.poreMax * 1000) + ' um)',
             'Min printable wall thickness: ' + Math.round(r.wallMin * 1000) + ' um (max node ' + Math.round(r.wallMax * 1000) + ' um)',
             'Slicer tips: layer height ~' + fmt(Math.max(0.06, p.nozzle * 0.25)) + ' mm, 100% infill, Arachne walls, ironing off; supports usually not needed.'
@@ -3743,7 +4046,7 @@
           ]),
           'Handling ring: ' + fmt(r.ringUsed) + ' mm' + (p.vents ? ', bottom vent slots' : '') + (p.notch ? ', top orientation notch' : ''),
           'Lattice porosity: ' + fmt(r.por * 100, 1) + '%' + (r.ringUsed > 0 ? ' (overall with ring: ' + fmt(r.overallPor * 100, 1) + '%)' : ''),
-          'Surface area: ' + (r.smooth ? '' : '~') + fmt(r.areaCm2, 2) + ' cm2 (ISO 10993-12 extract: ~' + fmt(iso.ml, 2) + ' mL @ ' + iso.ratio + ' cm2/mL)',
+          'Surface area: ' + fmt(r.areaCm2, 2) + ' cm2 (ISO 10993-12 Table 1 frame extract: ~' + fmt(iso.ml, 2) + ' mL @ ' + iso.ratio + ' cm2/mL)',
           'Internal void volume: ' + fmt(r.voidVol, 1) + ' uL' + (med !== null ? ' | Min medium to submerge (+0.5 mm): ~' + Math.round(med) + ' uL' : ''),
           'Plastic volume: ' + fmt(r.vol, 1) + ' mm3 (est. mass ' + fmt(r.vol * p.mat.rho, 1) + ' mg)',
           '',
@@ -3754,11 +4057,16 @@
           ...CLEAN.map(c => '- ' + c)
         ];
         const mMeas = parseFloat($('qcMass').value);
+        const poreMeas = $('qcPore') ? parseFloat($('qcPore').value) : NaN;
         if (mMeas > 0) {
           const dMeas = parseFloat($('qcDia').value) || p.dia, hMeas = parseFloat($('qcH').value) || r.Hn;
           const bulkMeas = (p.square ? dMeas * dMeas : Math.PI * (dMeas / 2) ** 2) * hMeas;
           const porM = Math.max(0, 1 - (mMeas / p.mat.rho) / bulkMeas) * 100;
-          lines.push('', 'Post-print QC: measured mass ' + fmt(mMeas, 1) + ' mg, dim ' + fmt(dMeas, 2) + ' x ' + fmt(hMeas, 2) + ' mm -> actual overall porosity ' + fmt(porM, 1) + '% (design ' + fmt(r.overallPor * 100, 1) + '%).');
+          lines.push('', 'Post-print gravimetric QC: measured mass ' + fmt(mMeas, 1) + ' mg, dim ' + fmt(dMeas, 2) + ' x ' + fmt(hMeas, 2) + ' mm -> actual overall porosity ' + fmt(porM, 1) + '% (design ' + fmt(r.overallPor * 100, 1) + '%).');
+        }
+        if (poreMeas > 0) {
+          const pModeLbl = ($('qcPoreMode') && r.smooth) ? $('qcPoreMode').selectedOptions[0].textContent : 'crisscross gap';
+          lines.push((mMeas > 0 ? '' : '\n') + 'Post-print pore QC: measured ' + Math.round(poreMeas) + ' um [' + pModeLbl + '] vs. CAD throat ' + Math.round((r.smooth ? r.poreThroat : p.pore) * 1000) + ' um' + (r.smooth ? ' / largest opening ' + Math.round(r.poreMax * 1000) + ' um' : '') + '.');
         }
         return lines.join('\n');
       }
@@ -3782,11 +4090,12 @@
         const blob = new Blob([stlFromResult(r)], { type: 'model/stl' });
         saveBlob(fname, blob, 'STL saved — ready to open in your slicer.');
       });
-      $('dlZip').addEventListener('click', () => {
+      $('dlZip').addEventListener('click', async () => {
         if (!last) return;
         const { p, r } = last, tag = fileTag(p), fname = 'lattice_' + tag + '.zip';
-        const blob = zip([{ name: 'lattice_' + tag + '.stl', data: stlFromResult(r) }, { name: 'settings_' + tag + '.txt', data: new TextEncoder().encode(summary(p, r)) }]);
-        saveBlob(fname, blob, 'ZIP saved with STL and lab settings file.');
+        $('msg').textContent = 'Compressing ZIP…';
+        const blob = await zip([{ name: 'lattice_' + tag + '.stl', data: stlFromResult(r) }, { name: 'settings_' + tag + '.txt', data: new TextEncoder().encode(summary(p, r)) }]);
+        saveBlob(fname, blob, 'Compressed ZIP saved with STL and lab settings file.');
       });
       $('copy').addEventListener('click', async () => {
         if (!last) return;
@@ -3815,7 +4124,7 @@
       // Restore saved settings
       try {
         const s = JSON.parse(localStorage.getItem('latticeSettings') || 'null');
-        if (s) for (const k of ids) if (k in s && $(k)) { if ($(k).type === 'checkbox') $(k).checked = !!s[k]; else $(k).value = s[k] }
+        if (s) for (const k of allSavedIds) if (k in s && $(k)) { if ($(k).type === 'checkbox') $(k).checked = !!s[k]; else $(k).value = s[k] }
       } catch (e) { }
       if (!MAT[$('mat').value]) $('mat').value = 'pla_nat';
       if (!KHINT[$('kind').value]) $('kind').value = 'gyroid';
@@ -3826,20 +4135,22 @@
         const ev = ($(k).tagName === 'SELECT' || $(k).type === 'checkbox') ? 'change' : 'input';
         $(k).addEventListener(ev, () => {
           if (k === 'dia' && WELL[$('plate').value]) { $('plate').value = 'custom'; syncDia() }
-          if (k === 'kind') setMode();
+          if (k === 'kind' || k === 'gradeMode') setMode();
           if (k === 'mat') { matNotes(); later(false); return }
           if (k === 'nozzle') { later(false); return }
           later(true);
         });
       }
-      for (const qk of ['qcMass', 'qcDia', 'qcH']) $(qk).addEventListener('input', updateQC);
+      for (const qk of ['qcMass', 'qcDia', 'qcH', 'qcPore', 'qcPoreMode']) if ($(qk)) $(qk).addEventListener($(qk).tagName === 'SELECT' ? 'change' : 'input', () => { saveSettings(); updateQC(); });
 
       // Quick lab presets for Tab 1
       const PRESETS = {
-        std: { plate: '24', dia: '15.1', height: '1.8', nozzle: '0.4', kind: 'gyroid', cell: '1.5', poro: '60', q: '12', ring: '0.8', vents: false, notch: false },
-        bone02: { plate: '24', dia: '15.1', height: '1.8', nozzle: '0.2', kind: 'gyroid', cell: '0.9', poro: '60', q: '12', ring: '0.6', vents: true, notch: true },
-        astm: { plate: 'custom', dia: '10.0', height: '10.0', nozzle: '0.4', kind: 'gyroid', cell: '2.0', poro: '65', q: '12', ring: '0', vents: false, notch: false },
-        refa: { plate: 'square', dia: '9.7', height: '9.7', nozzle: '0.4', kind: 'gyroid', cell: '2.4', poro: '75', q: '12', ring: '0', vents: false, notch: false },
+        std: { plate: '24', dia: '15.1', height: '1.8', nozzle: '0.4', kind: 'gyroid', cell: '1.5', poro: '60', gradeMode: 'off', poroEnd: '40', morphKind: 'none', q: '12', ring: '0.8', vents: false, notch: false },
+        bone02: { plate: '24', dia: '15.1', height: '1.8', nozzle: '0.2', kind: 'gyroid', cell: '0.9', poro: '60', gradeMode: 'off', poroEnd: '40', morphKind: 'none', q: '12', ring: '0.6', vents: true, notch: true },
+        cortical: { plate: '24', dia: '15.1', height: '2.4', nozzle: '0.2', kind: 'gyroid', cell: '1.2', poro: '72', gradeMode: 'radial', poroEnd: '38', morphKind: 'none', q: '12', ring: '0.6', vents: true, notch: true },
+        osteochon: { plate: '24', dia: '15.1', height: '3.2', nozzle: '0.4', kind: 'gyroid', cell: '2.6', poro: '55', gradeMode: 'axial', poroEnd: '72', morphKind: 'diamond', q: '12', ring: '0.8', vents: true, notch: false },
+        astm: { plate: 'custom', dia: '10.0', height: '10.0', nozzle: '0.4', kind: 'gyroid', cell: '2.0', poro: '65', gradeMode: 'off', poroEnd: '40', morphKind: 'none', q: '12', ring: '0', vents: false, notch: false },
+        refa: { plate: 'square', dia: '9.7', height: '9.7', nozzle: '0.4', kind: 'gyroid', cell: '2.4', poro: '75', gradeMode: 'off', poroEnd: '40', morphKind: 'none', q: '12', ring: '0', vents: false, notch: false },
         refb: { plate: 'square', dia: '10.0', height: '9.6', nozzle: '0.4', kind: 'logpile', shape: 'round', pore: '0.8', strut: '0.8', layer: '0.64', pattern: '0,90', stagger: false, ring: '0', vents: false, notch: false }
       };
       $('scafPresets').querySelectorAll('[data-pr]').forEach(btn => btn.addEventListener('click', () => {
@@ -3915,7 +4226,7 @@
       const M_GA2O3 = 187.44, M_GA = 69.723, M_2GA = 2 * M_GA;
       const LOG_KEY = 'boneFormulationLog_v1';
       const STATE_KEY = 'boneFormulationState_v1';
-      const stateIds = ['f_preset', 'f_sizeMode', 'f_nWells', 'f_overage', 'f_fillUl', 'f_batchVol', 'f_ggConc', 'f_acyl', 'f_laPct', 'f_basis', 'f_haVal', 'f_bgVal', 'f_glassType', 'f_gaVal', 'f_gaUnit', 'f_xSalt', 'f_xMethod', 'f_bathMm', 'f_bathVol', 'f_intMm', 'f_stockMm', 'f_plate', 'f_medMl'];
+      const stateIds = ['f_preset', 'f_sizeMode', 'f_nWells', 'f_overage', 'f_fillUl', 'f_batchVol', 'f_ggConc', 'f_acyl', 'f_laPct', 'f_basis', 'f_haVal', 'f_bgVal', 'f_glassType', 'f_gaVal', 'f_gaUnit', 'f_xSalt', 'f_xMethod', 'f_bathMm', 'f_bathVol', 'f_intMm', 'f_stockMm', 'f_plate', 'f_medMl', 'f_isoRatio', 'f_isoAbs'];
 
       const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
       const fmt = (v, d = 2) => Number(v).toFixed(d);
@@ -3940,7 +4251,7 @@
           glassType: $('f_glassType').value, gaVal: isNaN(v('f_gaVal')) ? 0 : v('f_gaVal'), gaUnit: $('f_gaUnit').value,
           xSalt: $('f_xSalt').value, xMethod: $('f_xMethod').value,
           bathMm: v('f_bathMm'), bathVol: v('f_bathVol'), intMm: v('f_intMm'), stockMm: v('f_stockMm'),
-          plate: $('f_plate').value, medMl: v('f_medMl'), note: $('f_batchNote').value.trim()
+          plate: $('f_plate').value, medMl: v('f_medMl'), isoRatio: v('f_isoRatio') || 0.1, isoAbs: v('f_isoAbs') > 0 ? v('f_isoAbs') : 0, note: $('f_batchNote').value.trim()
         };
       }
 
@@ -3997,14 +4308,17 @@
         const gaCeilingUgMl = wellGaUg / p.medMl;
         const gaCeilingUm = (gaCeilingUgMl / M_GA) * 1000;
         const ga10PctUm = gaCeilingUm * 0.10;
-        const isoVolMl = wellDryMg / 100;
+        const isoRatio = p.isoRatio || 0.1;
+        const isoAbs = p.isoAbs > 0 ? p.isoAbs : 0;
+        const isoAbsMl = (wellDryMg / 1000) * isoAbs;
+        const isoVolMl = (wellDryMg / 1000) / isoRatio + isoAbsMl;
 
         return {
           ok: true, netVolMl, totalVolMl, wellFillMl,
           ggMg, laMg, haGgMg, haMg, bgMg, dryMg, ggDryPct, haDryPct, bgDryPct, haWv, bgWv, totalSolidsWv,
           salt, bathSaltMg, intStockUl, stock10mLMg, solidDispMl, waterMl,
           glass, wtFracGa2O3, wtFracGa,
-          wellDryMg, wellGgMg, wellHaMg, wellBgMg, bgDoseMgMl, wellGaUg, gaCeilingUgMl, gaCeilingUm, ga10PctUm, isoVolMl
+          wellDryMg, wellGgMg, wellHaMg, wellBgMg, bgDoseMgMl, wellGaUg, gaCeilingUgMl, gaCeilingUm, ga10PctUm, isoVolMl, isoRatio, isoAbs, isoAbsMl
         };
       }
 
@@ -4018,7 +4332,7 @@
         if (p.bgVal > 0 && p.xSalt !== 'none' && p.xMethod === 'internal' && p.intMm >= 5) {
           W.push({ cls: 'danger', t: 'Premature clumping risk: combining internal ' + c.salt.name + ' (' + p.intMm + ' mM) with Ga-bioglass releases Ca²⁺ and trivalent Ga³⁺ simultaneously, which can instantly clump anionic gellan gum before casting. Prefer an external soak bath or lower internal salt.' });
         } else if (p.bgVal > 0 && p.xSalt === 'none') {
-          W.push({ cls: 'info', t: 'Bioglass self-crosslinking mode: Ca²⁺/Ga³⁺ ions leaching from the glass will gel the gellan gum directly (as in Astanina et al. 2023). Add glass at ~50–55 °C right before casting so it sets in the mould rather than the beaker.' });
+          W.push({ cls: 'info', t: 'Bioglass self-crosslinking mode: multivalent ions leaching from bioactive glass crosslink gellan gum directly without external salt (Astanina et al., Front. Chem. 2023, DOI: 10.3389/fchem.2023.1133374; rheokinetics in Astanina et al., Mater. Today Commun. 2025, DOI: 10.1016/j.mtcomm.2025.114133). Add glass at ~50–55 °C right before casting so it sets in the mould rather than the beaker.' });
         }
         if (p.haVal === 0 && p.bgVal === 0) W.push({ cls: 'info', t: 'Pure gellan gum lacks RGD cell-adhesion motifs — cells typically stay rounded on plain gellan. Great as a negative control, while HA or gelatin/collagen provides attachment sites in test groups.' });
         if (p.haVal > 0 && p.bgVal > 0) W.push({ cls: 'info', t: 'Thesis design note: be ready to justify why both HA and Ga-bioglass are present (e.g. HA provides day-0 mineral stiffness & protein/cell adhesion without raising pH, while Ga-BG delivers controlled Ga³⁺ ions). Keep all 4 factorial controls in your study.' });
@@ -4108,7 +4422,9 @@
         $('f_rGaWt').textContent = fmt(c.wtFracGa * 100, 2) + ' wt%';
         $('f_sGaWt').textContent = fmt(c.wtFracGa2O3 * 100, 2) + ' wt% Ga₂O₃ · ' + fmt(c.wellGaUg, 1) + ' µg Ga/well';
         $('f_rIso').textContent = fmt(c.isoVolMl, 2) + ' mL';
-        $('f_sIso').textContent = 'at 0.1 g/mL dry mass (ISO 10993-12)';
+        $('f_sIso').textContent = c.isoAbs > 0
+          ? (c.isoRatio + ' g/mL dry mass + ' + fmt(c.isoAbsMl, 2) + ' mL absorbed (' + c.isoAbs + ' mL/g, ISO 10993-12)')
+          : (c.isoRatio + ' g/mL dry mass only — enter measured absorption to add swell volume');
         $('f_bTag').textContent = p.batchId;
 
         const rows = [];
@@ -4182,7 +4498,7 @@
           '- Bioglass dose: ' + fmt(c.bgDoseMgMl, 2) + ' mg/mL medium',
           '- Elemental Ga in glass: ' + fmt(c.wtFracGa * 100, 2) + ' wt% (' + fmt(c.wellGaUg, 1) + ' ug Ga/scaffold)',
           '- Ga3+ ceiling (100% release): ' + fmt(c.gaCeilingUm, 0) + ' uM (10% release est.: ~' + fmt(c.ga10PctUm, 0) + ' uM)',
-          '- ISO 10993-12 extract vol (0.1 g/mL): ' + fmt(c.isoVolMl, 2) + ' mL',
+          '- ISO 10993-12 extract vol (' + c.isoRatio + ' g/mL Table 1' + (c.isoAbs > 0 ? ' + ' + c.isoAbs + ' mL/g absorbed' : ', absorption not measured') + '): ' + fmt(c.isoVolMl, 2) + ' mL',
           ...(p.note ? ['', 'Notes: ' + p.note] : [])
         ].join('\n');
       }
@@ -4316,19 +4632,8 @@
       ];
       const COND_MAP = Object.fromEntries(CONDS.map(c => [c.id, c]));
 
-      const BULK_MAT = {
-        pla_nat: { name: 'PLA (natural)', Es: 2800, sigS: 48 },
-        pla_med: { name: 'PLA (medical)', Es: 2800, sigS: 48 },
-        pcl_med: { name: 'PCL (medical)', Es: 380, sigS: 15 },
-        petg_nat: { name: 'PETG (natural)', Es: 1900, sigS: 42 }
-      };
-      const GA_PARAMS = {
-        gyroid: { name: 'Gyroid', cE: 0.45, mE: 1.95, cS: 0.50, mS: 1.65 },
-        gsheet: { name: 'Gyroid sheet', cE: 0.65, mE: 1.35, cS: 0.65, mS: 1.25 },
-        diamond: { name: 'Diamond', cE: 0.50, mE: 1.85, cS: 0.55, mS: 1.55 },
-        schwarzp: { name: 'Schwarz P', cE: 0.40, mE: 1.75, cS: 0.45, mS: 1.50 },
-        logpile: { name: 'Crisscross', cE: 0.52, mE: 2.00, cS: 0.55, mS: 1.70 }
-      };
+      const WC = window.__WORKBENCH_CONSTANTS;
+      const BULK_MAT = WC.POLYMERS;
 
       let brush = 'full', painting = false;
       let plateWells = {};
@@ -4368,7 +4673,8 @@
             leachPct: $('p_leachPct').value, t50: $('p_t50').value, kpN: $('p_kpN').value,
             winLo: $('p_winLo').value, winHi: $('p_winHi').value,
             toxHi: $('p_toxHi').value, construct: $('p_construct').value,
-            icpData: $('p_icpData').value
+            icpData: $('p_icpData').value,
+            mechData: $('p_mechData') ? $('p_mechData').value : ''
           }));
         } catch (e) { }
       }
@@ -4497,10 +4803,56 @@
 
       function simulateBiomech(scaf, construct) {
         const bm = BULK_MAT[scaf.matKey] || BULK_MAT.pla_nat;
-        const gp = GA_PARAMS[scaf.kind] || GA_PARAMS.gyroid;
+        const gp = WC.getTopologyParams(scaf.kind, scaf.matKey, scaf.nozzle);
         const rhoRel = Math.max(0.05, Math.min(0.95, 1 - scaf.por));
-        const E_frame = bm.Es * gp.cE * Math.pow(rhoRel, gp.mE);
-        const sig_frame = bm.sigS * gp.cS * Math.pow(rhoRel, gp.mS);
+        const isGraded = scaf.kind !== 'logpile' && (scaf.gradeMode === 'axial' || scaf.gradeMode === 'radial');
+        const doMorph = isGraded && scaf.morphKind && scaf.morphKind !== 'none' && scaf.morphKind !== scaf.kind;
+        const gp2 = doMorph ? WC.getTopologyParams(scaf.morphKind, scaf.matKey, scaf.nozzle) : gp;
+
+        let E_frame, sig_frame, gradeModel = '';
+        if (!isGraded) {
+          E_frame = bm.Es * gp.cE * Math.pow(rhoRel, gp.mE);
+          sig_frame = bm.sigS * gp.cS * Math.pow(rhoRel, gp.mS);
+        } else {
+          const N = 32, p0 = scaf.poroStart, p1 = scaf.poroEnd;
+          if (scaf.gradeMode === 'axial') {
+            // Reuss series bound under uniaxial Z-load: 1/E_eff = integral(dz / E(z)); weakest horizontal layer yields first
+            const porShift = scaf.por - 0.5 * (p0 + p1);
+            let invESum = 0, minSig = Infinity;
+            for (let i = 0; i < N; i++) {
+              const w = (i + 0.5) / N;
+              const locRho = Math.max(0.05, Math.min(0.95, 1 - (p0 + w * (p1 - p0) + porShift)));
+              const E1 = bm.Es * gp.cE * Math.pow(locRho, gp.mE);
+              const S1 = bm.sigS * gp.cS * Math.pow(locRho, gp.mS);
+              const Eloc = doMorph ? ((1 - w) * E1 + w * (bm.Es * gp2.cE * Math.pow(locRho, gp2.mE))) : E1;
+              const Sloc = doMorph ? ((1 - w) * S1 + w * (bm.sigS * gp2.cS * Math.pow(locRho, gp2.mS))) : S1;
+              invESum += 1 / Math.max(1e-4, Eloc);
+              if (Sloc < minSig) minSig = Sloc;
+            }
+            E_frame = N / invESum;
+            sig_frame = minSig;
+            gradeModel = 'Reuss Z-series' + (doMorph ? ' + blend' : '');
+          } else {
+            // Voigt parallel bound under uniaxial Z-compression of concentric radial shells (dA = d(r^2) on disk or square)
+            const porShift = scaf.por - (p0 / 3 + (2 * p1) / 3);
+            let eSum = 0, sSum = 0;
+            for (let i = 0; i < N; i++) {
+              const rLo = i / N, rHi = (i + 1) / N;
+              const dA = rHi * rHi - rLo * rLo;
+              const w = (2 / 3) * (rHi * rHi * rHi - rLo * rLo * rLo) / dA;
+              const locRho = Math.max(0.05, Math.min(0.95, 1 - (p0 + w * (p1 - p0) + porShift)));
+              const E1 = bm.Es * gp.cE * Math.pow(locRho, gp.mE);
+              const S1 = bm.sigS * gp.cS * Math.pow(locRho, gp.mS);
+              const Eloc = doMorph ? ((1 - w) * E1 + w * (bm.Es * gp2.cE * Math.pow(locRho, gp2.mE))) : E1;
+              const Sloc = doMorph ? ((1 - w) * S1 + w * (bm.sigS * gp2.cS * Math.pow(locRho, gp2.mS))) : S1;
+              eSum += dA * Eloc;
+              sSum += dA * Sloc;
+            }
+            E_frame = eSum;
+            sig_frame = sSum;
+            gradeModel = 'Voigt radial' + (doMorph ? ' + blend' : '');
+          }
+        }
         const E_gel = 0.15, sig_gel = 0.04;
         const isGelOnly = construct === 'gel';
         const isHybrid = construct === 'hybrid_coat' || construct === 'hybrid_fill';
@@ -4517,8 +4869,8 @@
         // Static O2 diffusion path (mm)
         const bottomSealed = scaf.ringUsed > 0 && !scaf.vents;
         const diffPathMm = bottomSealed ? scaf.Hn : scaf.Hn / 2;
-        const o2LimitMm = construct === 'frame' ? 2.0 : (construct === 'hybrid_coat' ? 1.2 : 0.45);
-        return { bm, gp, rhoRel, E, E_withRing, ringFrac, sig, E_frame, openPores, kDarcy_e9: kDarcy_m2 * 1e9, diffPathMm, o2LimitMm, bottomSealed };
+        const o2LimitMm = construct === 'frame' ? 2.0 : (construct === 'hybrid_coat' ? 1.2 : 0.20);
+        return { bm, gp, gp2, doMorph, gradeModel, rhoRel, E, E_withRing, ringFrac, sig, E_frame, openPores, kDarcy_e9: kDarcy_m2 * 1e9, diffPathMm, o2LimitMm, bottomSealed };
       }
 
       let lastGaChartMeta = null, lastSweepMeta = null;
@@ -4608,7 +4960,71 @@
         $('p_boneSvg').innerHTML = s;
       }
 
-      function drawSweepChart(scaf, mech, construct) {
+      function parseMechData(txt) {
+        const out = [];
+        for (const raw of String(txt || '').split(/\r?\n/)) {
+          const m = raw.trim().match(/^([0-9]+(?:\.[0-9]+)?)\s*[,;\t\s]+\s*([0-9]+(?:\.[0-9]+)?)$/);
+          if (m) {
+            const por = parseFloat(m[1]), mod = parseFloat(m[2]);
+            if (por > 5 && por < 98 && mod > 0) out.push({ por, mod });
+          }
+        }
+        return out.sort((a, b) => a.por - b.por);
+      }
+
+      function fitMechModel(pts, Es, defaultMe) {
+        if (!pts.length || !(Es > 0)) return null;
+        if (pts.length === 1) {
+          const rho = 1 - pts[0].por / 100;
+          const cE = Math.max(0.02, Math.min(2.5, (pts[0].mod / Es) / Math.pow(rho, defaultMe)));
+          return { cE, mE: defaultMe, nPts: 1, r2: null, rmse: 0 };
+        }
+        // Log-linear regression: ln(E*/Es) = ln(cE) + mE * ln(1 - por/100)
+        const xs = pts.map(p => Math.log(Math.max(0.02, 1 - p.por / 100)));
+        const ys = pts.map(p => Math.log(Math.max(1e-5, p.mod / Es)));
+        const mx = xs.reduce((a, b) => a + b, 0) / xs.length;
+        const my = ys.reduce((a, b) => a + b, 0) / ys.length;
+        let num = 0, den = 0;
+        for (let i = 0; i < xs.length; i++) { num += (xs[i] - mx) * (ys[i] - my); den += (xs[i] - mx) ** 2; }
+        let mE = den > 1e-6 ? num / den : defaultMe;
+        mE = Math.max(0.8, Math.min(3.5, mE));
+        const lnC = my - mE * mx;
+        const cE = Math.max(0.02, Math.min(2.5, Math.exp(lnC)));
+        const meanMod = pts.reduce((a, b) => a + b.mod, 0) / pts.length;
+        let sse = 0, sst = 0;
+        for (const p of pts) {
+          const pred = Es * cE * Math.pow(1 - p.por / 100, mE);
+          sse += (pred - p.mod) ** 2;
+          sst += (p.mod - meanMod) ** 2;
+        }
+        const r2 = sst > 1e-6 ? 1 - sse / sst : 1;
+        return { cE, mE, nPts: pts.length, r2, rmse: Math.sqrt(sse / pts.length) };
+      }
+
+      function renderConstantsTable(scaf) {
+        const wrap = $('p_constTableWrap');
+        if (!wrap) return;
+        const bm = BULK_MAT[scaf.matKey] || BULK_MAT.pla_nat;
+        const gp = WC.getTopologyParams(scaf.kind, scaf.matKey, scaf.nozzle);
+        const rows = [
+          ['Corning 12- / 24-well ID & vol.', '22.1 mm (0.76–1.14 mL) · 15.6 mm (0.38–0.57 mL)', 'mm / mL', true, 'Corning Cell Culture Selection Guide (CLS-CC-026)'],
+          ['Solid frame extract ratio (Tab 1)', '6 (<0.5 mm wall) / 3 (≥0.5 mm wall)', 'cm²/mL', true, 'ISO 10993-12:2021, Table 1 (defined solid geometry)'],
+          ['Porous hydrogel extract ratio (Tab 2)', ($('f_isoRatio') ? $('f_isoRatio').value : '0.1') + (($('f_isoAbs') && parseFloat($('f_isoAbs').value) > 0) ? ' + ' + parseFloat($('f_isoAbs').value) + ' mL/g absorbed' : ' (absorption not entered)'), 'g dry/mL', true, 'ISO 10993-12:2021, Table 1 mass extraction ratios (0.1 or 0.2 g/mL + absorbed vehicle volume)'],
+          ['Active filament (' + bm.short + ')', 'ρ = ' + bm.rho + ' · E_s = ' + bm.Es + ' · σ_s = ' + bm.sigS, 'g/cm³ · MPa', !!bm.cited, bm.source],
+          ['Trabecular bone modulus band', '50 – 500 (planning target within 10–3,000 anatomical range)', 'MPa', 'Chosen band', 'Morgan, Unnikrisnan & Hussein, Annu. Rev. Biomed. Eng. 2018 (DOI: 10.1146/annurev-bioeng-062117-121139; PMCID: PMC6053074) report 10–3,000 MPa across human sites; 50–500 MPa is used as the mid-density cancellous target band'],
+          ['Gibson–Ashby (' + gp.name + ')', 'C_E = ' + fmt(gp.cE, 3) + ', m_E = ' + fmt(gp.mE, 2), 'dimensionless', !!gp.calibrated, gp.calibrated ? ('Lab calibrated for ' + gp.name + ' + ' + bm.short + ' @ ' + fmt(scaf.nozzle, 1) + ' mm nozzle (n=' + gp.nPts + ' ASTM F2150 coupon(s))') : 'Uncalibrated planning assumption after Gibson & Ashby (10.1017/CBO9781139878326) — calibrate per filament & nozzle in Sim 2 above'],
+          ['Kozeny–Carman constant c_K', '5.0', 'dimensionless', false, 'Packed-bed / porous-media approximation k = φ³ / (c_K S_v²) — validate via permeation'],
+          ['45S5 Ga₂O₃ doping range', '0 – 5.0', 'mol%', true, 'Hanaei et al., Biomed. Mater. 2024 (10.1088/1748-605X/ad76f1)'],
+          ['Leachable Ga³⁺ & selective window', $('p_leachPct').value + '% pool · ' + $('p_winLo').value + '–' + $('p_winHi').value + ' active · ' + $('p_toxHi').value + ' max', '% / µM', false, 'Editable planning assumptions — calibrate via ICP-OES (Sim 1) & MTT/LIVE-DEAD assays'],
+          ['Static O₂ diffusion depth limit', '0.20 (solid gel, cited) · 1.2 (coated, assumed) · 2.0 (open frame, assumed)', 'mm', false, 'Dense avascular hydrogel limit is 100–200 µm (0.10–0.20 mm; Rouwkema et al., Trends Biotechnol. 2008, DOI: 10.1016/j.tibtech.2008.04.009). The 1.2 mm and 2.0 mm open-macropore static well heuristics are uncalibrated planning assumptions — verify core viability via LIVE/DEAD cross-sections']
+        ];
+        wrap.innerHTML = '<table class="const-tbl"><thead><tr><th>Parameter</th><th>Active Value</th><th>Unit</th><th>Status</th><th>Source DOI / Calibration Note</th></tr></thead><tbody>' +
+          rows.map(r => '<tr><td><strong>' + esc(r[0]) + '</strong></td><td class="num">' + esc(r[1]) + '</td><td class="num">' + esc(r[2]) + '</td><td>' +
+            (typeof r[3] === 'string' ? '<span class="pill-warn">' + esc(r[3]) + '</span>' : (r[3] ? '<span class="pill-ok">' + (r[0].startsWith('Gibson') && gp.calibrated ? 'Calibrated ✓' : 'Cited') + '</span>' : '<span class="pill-warn">Assumption</span>')) +
+            '</td><td style="color:var(--mute)">' + esc(r[4]) + '</td></tr>').join('') + '</tbody></table>';
+      }
+
+      function drawSweepChart(scaf, mech, construct, mechPts = []) {
         const W = 680, H = 200, L = 58, R = 24, T = 22, B = 36, pw = W - L - R, ph = H - T - B;
         const isGelOnly = construct === 'gel', isHybrid = construct === 'hybrid_coat' || construct === 'hybrid_fill';
         const evalE = por => {
@@ -4618,7 +5034,8 @@
         };
         const pors = []; for (let p = 35; p <= 85; p += 2.5) pors.push(p);
         const vals = pors.map(evalE);
-        const maxY = Math.max(550, Math.max(...vals) * 1.08);
+        const ptMax = mechPts.length ? Math.max(...mechPts.map(p => p.mod)) : 0;
+        const maxY = Math.max(550, Math.max(...vals) * 1.08, ptMax * 1.15);
         const xOf = por => L + ((por - 35) / 50) * pw;
         const yOf = v => T + ph - (Math.min(v, maxY) / maxY) * ph;
         lastSweepMeta = { W, L, R, T, ph, pw, maxY, evalE };
@@ -4638,12 +5055,16 @@
         }
         const path = pors.map((p, i) => (i ? 'L' : 'M') + xOf(p).toFixed(1) + ',' + yOf(vals[i]).toFixed(1)).join(' ');
         s += '<path d="' + path + '" fill="none" stroke="var(--info)" stroke-width="2.4"/>';
+        for (const pt of mechPts) {
+          if (pt.por < 35 || pt.por > 85) continue;
+          s += '<circle cx="' + xOf(pt.por).toFixed(1) + '" cy="' + yOf(pt.mod).toFixed(1) + '" r="4.8" fill="var(--ok)" stroke="var(--panel)" stroke-width="1.8"/>';
+        }
         const curPor = Math.max(35, Math.min(85, scaf.por * 100));
         const xCur = xOf(curPor), yCur = yOf(mech.E);
         s += '<line x1="' + xCur.toFixed(1) + '" y1="' + T + '" x2="' + xCur.toFixed(1) + '" y2="' + (T + ph) + '" stroke="var(--acc)" stroke-dasharray="4,3" stroke-width="1.5"/>';
         s += '<circle cx="' + xCur.toFixed(1) + '" cy="' + yCur.toFixed(1) + '" r="5.5" fill="var(--acc)" stroke="var(--panel)" stroke-width="2"/>';
         s += '<g id="p_swXhair" visibility="hidden"><line id="p_swXL" x1="0" y1="' + T + '" x2="0" y2="' + (T + ph) + '" stroke="var(--ink)" stroke-opacity="0.45" stroke-dasharray="3,2"/><circle id="p_swXC" cx="0" cy="0" r="4.5" fill="var(--info)" stroke="var(--panel)" stroke-width="1.8"/></g>';
-        s += '<text x="' + Math.min(W - R - 60, Math.max(L + 60, xCur)).toFixed(1) + '" y="' + (T - 6) + '" text-anchor="middle" font-size="10.5" fill="var(--acc)" font-weight="600">Current: ' + fmt(curPor, 1) + '% → ' + (mech.E < 1 ? fmt(mech.E, 2) : fmt(mech.E, 0)) + ' MPa</text>';
+        s += '<text x="' + Math.min(W - R - 60, Math.max(L + 60, xCur)).toFixed(1) + '" y="' + (T - 6) + '" text-anchor="middle" font-size="10.5" fill="var(--acc)" font-weight="600">' + (mech.gradeModel && construct !== 'gel' ? ('Graded (' + esc(mech.gradeModel) + ', avg ' + fmt(curPor, 1) + '%) → ') : ('Current: ' + fmt(curPor, 1) + '% → ')) + (mech.E < 1 ? fmt(mech.E, 2) : fmt(mech.E, 0)) + ' MPa</text>';
         s += '<text x="14" y="' + (T + ph / 2) + '" transform="rotate(-90 14 ' + (T + ph / 2) + ')" text-anchor="middle" font-size="11" fill="var(--info)" font-weight="600">Est. Modulus (MPa)</text>';
         s += '<text x="' + (L + pw / 2) + '" y="' + (H - 2) + '" text-anchor="middle" font-size="11" fill="var(--mute)">Lattice porosity sweep — ' + esc(mech.gp.name) + ' (' + esc(mech.bm.name) + ')</text>';
         $('p_sweepSvg').innerHTML = s;
@@ -4683,12 +5104,17 @@
         const scaf = ba ? {
           plate: ba[0].plate, kind: ba[0].kind, matKey: ba[0].matKey || 'pla_nat', rho: ba[0].mat.rho,
           dia: ba[0].dia, Hn: ba[1].Hn, por: ba[1].por, overallPor: ba[1].overallPor,
+          gradeMode: (ba[0].kind !== 'logpile' && ba[0].gradeMode) ? ba[0].gradeMode : 'off',
+          poroStart: typeof ba[0].poro === 'number' ? ba[0].poro : ba[1].por,
+          poroEnd: typeof ba[0].poroEnd === 'number' ? ba[0].poroEnd : ba[1].por,
+          morphKind: ba[0].morphKind || 'none',
           vol: ba[1].vol, bulkVol: ba[1].bulkVol, voidVol: ba[1].voidVol, areaCm2: ba[1].areaCm2,
           ringUsed: ba[1].ringUsed, vents: ba[0].vents, nozzle: ba[0].nozzle,
           poreThroat: ba[1].smooth ? ba[1].poreThroat : ba[0].pore
         } : {
           plate: '24', kind: 'gyroid', matKey: 'pla_nat', rho: 1.24, dia: 15.1, Hn: 1.8,
-          por: 0.60, overallPor: 0.484, vol: 166.3, bulkVol: 322.4, voidVol: 156.1, areaCm2: 8.45,
+          por: 0.60, overallPor: 0.484, gradeMode: 'off', poroStart: 0.60, poroEnd: 0.60, morphKind: 'none',
+          vol: 166.3, bulkVol: 322.4, voidVol: 156.1, areaCm2: 8.45,
           ringUsed: 0.8, vents: false, nozzle: 0.4, poreThroat: 0.697
         };
         const fs = window.__lastFormState;
@@ -4732,7 +5158,7 @@
         const totalFilamentG = (nScaf * scaf.vol * scaf.rho) / 1000;
         const totalCells = nCells * cellsPerWell;
 
-        $('p_syncInfo').innerHTML = 'Linked: <strong>' + esc((GA_PARAMS[scaf.kind] || GA_PARAMS.gyroid).name) + '</strong> (' + fmt(scaf.por * 100, 1) + '% por, ' + fmt(scaf.areaCm2, 2) + ' cm²) · Form: <strong class="num">' + form.fillUl + ' µL</strong> gel / <strong class="num">' + fmt(form.medMl, 2) + ' mL</strong> med · Ga³⁺ ceiling <strong class="num">' + Math.round(form.gaCeilingUm) + ' µM</strong>';
+        $('p_syncInfo').innerHTML = 'Linked: <strong>' + esc(WC.getTopologyParams(scaf.kind, scaf.matKey, scaf.nozzle).name) + '</strong> (' + fmt(scaf.por * 100, 1) + '% por, ' + fmt(scaf.areaCm2, 2) + ' cm²) · Form: <strong class="num">' + form.fillUl + ' µL</strong> gel / <strong class="num">' + fmt(form.medMl, 2) + ' mL</strong> med · Ga³⁺ ceiling <strong class="num">' + Math.round(form.gaCeilingUm) + ' µM</strong>';
         $('p_totScaf').textContent = String(nScaf);
         $('p_subScaf').textContent = nScaf ? ('~' + fmt(totalFilamentG, 2) + ' g filament (' + fmt(scaf.vol * scaf.rho, 0) + ' mg ea.)') : 'paint scaffold wells above';
         $('p_totGel').textContent = fmt(gelTotalMl, 2) + ' mL';
@@ -4793,26 +5219,33 @@
         const construct = $('p_construct').value;
         const mech = simulateBiomech(scaf, construct);
         $('p_simE').textContent = mech.E < 1 ? fmt(mech.E, 2) + ' MPa' : fmt(mech.E, 0) + ' MPa';
+        const gmSuffix = (mech.gradeModel && construct !== 'gel') ? ' · ' + mech.gradeModel : '';
         $('p_simESub').textContent = (scaf.ringUsed > 0 && construct !== 'gel')
-          ? ('with ' + fmt(scaf.ringUsed, 1) + ' mm ring: ~' + fmt(mech.E_withRing, 0) + ' MPa axial')
-          : (mech.E >= 50 && mech.E <= 500 ? 'within trabecular bone (50–500 MPa)' : (mech.E < 50 ? 'softer than trabecular bone' : 'stiffer than trabecular bone'));
+          ? ('with ' + fmt(scaf.ringUsed, 1) + ' mm ring: ~' + fmt(mech.E_withRing, 0) + ' MPa' + gmSuffix)
+          : ((mech.E >= 50 && mech.E <= 500 ? 'within trabecular bone (50–500 MPa)' : (mech.E < 50 ? 'softer than trabecular bone' : 'stiffer than trabecular bone')) + gmSuffix);
         $('p_ringNote').innerHTML = (scaf.ringUsed > 0 && construct !== 'gel')
           ? '<strong style="color:var(--warn)">Ring bias:</strong> Solid outer ring (' + Math.round(mech.ringFrac * 100) + '% area) stiffens compression tests to ~' + fmt(mech.E_withRing, 0) + ' MPa. Use Ring = 0 for ASTM F2150 coupons.'
           : 'Ring = 0 mm: compression testing directly reflects lattice modulus.';
         $('p_simSig').textContent = mech.sig < 1 ? fmt(mech.sig, 2) + ' MPa' : fmt(mech.sig, 1) + ' MPa';
-        $('p_simSigSub').textContent = 'trabecular bone ref: 2–12 MPa';
+        $('p_simSigSub').textContent = (mech.gradeModel && scaf.gradeMode === 'axial' && construct !== 'gel') ? 'weakest Z-layer limit · bone ref: 2–12 MPa' : 'trabecular bone ref: 2–12 MPa';
         $('p_simK').textContent = !mech.openPores ? '< 0.001' : fmt(mech.kDarcy_e9, 2) + ' ×10⁻⁹ m²';
         $('p_simKSub').textContent = !mech.openPores ? 'gel-filled pores (hydrogel diffusion)' : 'trabecular bone ref: 0.1–5.0 ×10⁻⁹ m²';
         const o2Ok = mech.diffPathMm <= mech.o2LimitMm;
         $('p_simO2').textContent = o2Ok ? 'Low hypoxia risk' : 'Check core O₂';
-        $('p_simO2Sub').textContent = 'path ' + fmt(mech.diffPathMm, 2) + ' mm vs ~' + fmt(mech.o2LimitMm, 2) + ' mm limit' + (mech.bottomSealed ? ' (enable vents!)' : '');
+        // Suggest vents only when opening the underside would bring the path under the limit
+        const ventsWouldFix = construct !== 'gel' && mech.bottomSealed && (scaf.Hn / 2) <= mech.o2LimitMm;
+        const o2Tip = o2Ok ? '' : (ventsWouldFix ? ' — enable bottom vent slots' : ' — thinner construct or perfusion needed');
+        $('p_simO2Sub').textContent = 'path ' + fmt(mech.diffPathMm, 2) + ' mm vs ~' + fmt(mech.o2LimitMm, 2) + ' mm limit' + o2Tip;
         const mb = $('p_mechBadge');
         if (mech.E >= 50 && mech.E <= 500 && o2Ok) { mb.className = 'pill-ok'; mb.textContent = 'Trabecular bone match' }
         else if (construct === 'gel') { mb.className = 'pill-warn'; mb.textContent = 'Mechanically soft hydrogel' }
-        else { mb.className = 'pill-warn'; mb.textContent = !o2Ok ? 'Check vents / thickness' : 'Outside 50–500 MPa band' }
+        else { mb.className = 'pill-warn'; mb.textContent = !o2Ok ? (ventsWouldFix ? 'Enable vents (O₂)' : 'Check thickness (O₂)') : 'Outside 50–500 MPa band' }
 
+        const mechPts = $('p_mechData') ? parseMechData($('p_mechData').value) : [];
         drawBoneBar(mech.E, mech.E_withRing, scaf.ringUsed > 0 && construct !== 'gel');
-        drawSweepChart(scaf, mech, construct);
+        drawSweepChart(scaf, mech, construct, mechPts);
+        renderConstantsTable(scaf);
+        renderLegacyCalib(scaf);
       }
 
       window.__updateSimBridge = renderPlateAndSims;
@@ -4867,6 +5300,65 @@
       $('p_clearIcp').addEventListener('click', () => { $('p_icpData').value = ''; $('p_icpOut').textContent = ''; savePlateState(); renderPlateAndSims() });
       $('p_icpData').addEventListener('input', () => { savePlateState(); renderPlateAndSims() });
 
+      $('p_fitMech').addEventListener('click', () => {
+        const pts = parseMechData($('p_mechData').value);
+        if (!pts.length) { $('p_mechOut').textContent = 'Enter at least 1 valid "porosity_%, modulus_MPa" line.'; return; }
+        const { scaf } = getActiveState();
+        const bm = BULK_MAT[scaf.matKey] || BULK_MAT.pla_nat;
+        const defGp = WC.DEFAULT_TOPOLOGIES[scaf.kind] || WC.DEFAULT_TOPOLOGIES.gyroid;
+        const fit = fitMechModel(pts, bm.Es, defGp.mE);
+        if (!fit) return;
+        WC.setTopologyCalib(scaf.kind, scaf.matKey, scaf.nozzle, fit.cE, fit.mE, fit.nPts, fit.r2);
+        $('p_mechOut').innerHTML = 'Calibrated <strong>' + esc(defGp.name + ' · ' + bm.short + ' · ' + fmt(scaf.nozzle, 1) + ' mm') + '</strong>: <strong>C_E = ' + fmt(fit.cE, 3) + '</strong>, <strong>m_E = ' + fmt(fit.mE, 2) + '</strong>' +
+          (fit.r2 !== null ? ' (R² = ' + fmt(fit.r2, 3) + ', RMSE = ' + fmt(fit.rmse, 1) + ' MPa)' : ' (1-point scale factor)');
+        savePlateState(); renderPlateAndSims();
+        if (window.__updateParetoOptimizer) window.__updateParetoOptimizer();
+      });
+      $('p_resetMech').addEventListener('click', () => {
+        const { scaf } = getActiveState();
+        WC.resetTopologyCalib(scaf.kind, scaf.matKey, scaf.nozzle);
+        $('p_mechData').value = '';
+        $('p_mechOut').textContent = 'Restored default Gibson–Ashby planning constants for ' + (WC.DEFAULT_TOPOLOGIES[scaf.kind] || WC.DEFAULT_TOPOLOGIES.gyroid).name + '.';
+        savePlateState(); renderPlateAndSims();
+        if (window.__updateParetoOptimizer) window.__updateParetoOptimizer();
+      });
+      $('p_mechData').addEventListener('input', () => { savePlateState(); renderPlateAndSims() });
+
+      var legacyBoxOpened = false; // var: renderLegacyCalib can run before this line during init
+      function renderLegacyCalib(scaf) {
+        const box = $('p_mechLegacy');
+        if (!box) return;
+        const kinds = WC.legacyCalibKinds();
+        if (!kinds.length) { box.hidden = true; box.innerHTML = ''; return; }
+        const bm = BULK_MAT[scaf.matKey] || BULK_MAT.pla_nat;
+        const names = kinds.map(k => WC.DEFAULT_TOPOLOGIES[k].name).join(', ');
+        const scope = bm.short + ' · ' + fmt(scaf.nozzle, 1) + ' mm';
+        box.hidden = false;
+        box.innerHTML = '<strong style="color:var(--warn)">Earlier calibrations not in use:</strong> ' + esc(names) +
+          ' fit(s) saved by an older version are not tied to a filament or nozzle, so they are not being applied. ' +
+          'If they were measured with <strong>' + esc(scope) + '</strong>, assign them; otherwise discard them and re-fit with the right setup. ' +
+          '<span class="actions" style="display:inline-flex;margin-left:4px">' +
+          '<button type="button" class="act ghost sm" data-legacy="adopt">Assign to ' + esc(scope) + '</button>' +
+          '<button type="button" class="act ghost sm" data-legacy="discard">Discard</button></span>';
+        if (!legacyBoxOpened && $('p_mechCalBox')) { $('p_mechCalBox').open = true; legacyBoxOpened = true; }
+      }
+      $('p_mechLegacy').addEventListener('click', ev => {
+        const btn = ev.target.closest('[data-legacy]');
+        if (!btn) return;
+        const { scaf } = getActiveState();
+        if (btn.dataset.legacy === 'adopt') {
+          const { adopted, kept } = WC.adoptLegacyCalib(scaf.matKey, scaf.nozzle);
+          const bm = BULK_MAT[scaf.matKey] || BULK_MAT.pla_nat;
+          $('p_mechOut').textContent = (adopted.length ? 'Assigned ' + adopted.map(k => WC.DEFAULT_TOPOLOGIES[k].name).join(', ') + ' to ' + bm.short + ' · ' + fmt(scaf.nozzle, 1) + ' mm.' : '') +
+            (kept.length ? ' Kept ' + kept.map(k => WC.DEFAULT_TOPOLOGIES[k].name).join(', ') + ' aside: a newer fit already exists for that setup.' : '');
+        } else {
+          WC.discardLegacyCalib();
+          $('p_mechOut').textContent = 'Discarded earlier unscoped calibrations.';
+        }
+        savePlateState(); renderPlateAndSims();
+        if (window.__updateParetoOptimizer) window.__updateParetoOptimizer();
+      });
+
       $('p_fillFact').addEventListener('click', () => fillFactorial(false));
       $('p_fillMoat').addEventListener('click', () => fillFactorial(true));
       $('p_clearPlate').addEventListener('click', () => { plateWells = {}; savePlateState(); renderPlateAndSims() });
@@ -4881,7 +5373,7 @@
       try {
         const st = JSON.parse(localStorage.getItem(PLATE_KEY) || 'null');
         if (st && st.wells) {
-          for (const [k, id] of [['plateType', 'p_plateType'], ['days', 'p_days'], ['refDays', 'p_refDays'], ['refFrac', 'p_refFrac'], ['seedVal', 'p_seedVal'], ['seedUnit', 'p_seedUnit'], ['leachPct', 'p_leachPct'], ['t50', 'p_t50'], ['kpN', 'p_kpN'], ['winLo', 'p_winLo'], ['winHi', 'p_winHi'], ['toxHi', 'p_toxHi'], ['construct', 'p_construct'], ['icpData', 'p_icpData']]) {
+          for (const [k, id] of [['plateType', 'p_plateType'], ['days', 'p_days'], ['refDays', 'p_refDays'], ['refFrac', 'p_refFrac'], ['seedVal', 'p_seedVal'], ['seedUnit', 'p_seedUnit'], ['leachPct', 'p_leachPct'], ['t50', 'p_t50'], ['kpN', 'p_kpN'], ['winLo', 'p_winLo'], ['winHi', 'p_winHi'], ['toxHi', 'p_toxHi'], ['construct', 'p_construct'], ['icpData', 'p_icpData'], ['mechData', 'p_mechData']]) {
             if (k in st && $(id)) {
               let v = st[k];
               if (k === 'construct' && v === 'hybrid') v = 'hybrid_coat';
@@ -4915,6 +5407,7 @@
         'boneFormulationState_v1',
         'boneFormulationLog_v1',
         'bonePlatePlan_v1',
+        'boneMechCalib_v1',
         PAPERS_KEY,
         NOTES_KEY,
         PREFS_KEY,
@@ -5063,10 +5556,27 @@
         }
       }
 
+      let dirtyTimer = 0;
       function markDirty() {
+        clearTimeout(dirtyTimer);
+        dirtyTimer = 0;
         backupMeta.dirtyCount = (backupMeta.dirtyCount || 0) + 1;
         saveBackupMeta();
         renderBackupStatus();
+      }
+      function markDirtyDebounced() {
+        if (!dirtyTimer) {
+          dirtyTimer = setTimeout(() => {
+            dirtyTimer = 0;
+            backupMeta.dirtyCount = (backupMeta.dirtyCount || 0) + 1;
+            saveBackupMeta();
+            renderBackupStatus();
+          }, 15000);
+        }
+      }
+      function safeHttpUrl(raw) {
+        const s = String(raw || '').trim();
+        return /^https?:\/\//i.test(s) ? s : '';
       }
 
       function markBackedUp() {
@@ -5242,7 +5752,7 @@
           const doi = cleanDoi(rec.doi);
           const date = normalizeDate(rec.da, rec.py);
           const pages = rec.sp ? (rec.ep ? `${rec.sp}-${rec.ep}` : rec.sp) : '';
-          const url = rec.url || (doi ? `https://doi.org/${doi}` : '');
+          const url = safeHttpUrl(rec.url) || (doi ? `https://doi.org/${doi}` : '');
           const tags = [...new Set(rec.tags.flatMap(t => t.split(',')).map(t => t.trim()).filter(Boolean))];
           const recObj = {
             id: uid('p'),
@@ -5371,14 +5881,16 @@
         return { added, skipped };
       }
 
-      function savePapers(quiet = false) {
+      function savePapers(mode = false) {
         try { localStorage.setItem(PAPERS_KEY, JSON.stringify(papers)); } catch (e) { }
-        if (!quiet) markDirty();
+        if (mode === 'debounced') markDirtyDebounced();
+        else if (!mode) markDirty();
       }
 
-      function saveNotes(quiet = false) {
+      function saveNotes(mode = false) {
         try { localStorage.setItem(NOTES_KEY, JSON.stringify(notes)); } catch (e) { }
-        if (!quiet) markDirty();
+        if (mode === 'debounced') markDirtyDebounced();
+        else if (!mode) markDirty();
       }
 
       function savePrefs() {
@@ -5604,8 +6116,9 @@
             : '<span class="pill-warn">Date missing</span>');
         const authArr = p.authors || [];
         const authDisp = authArr.length > 4 ? authArr.slice(0, 4).join(', ') + ` + ${authArr.length - 4}` : (authArr.join(', ') || 'Unknown author');
-        const titleHtml = p.url
-          ? `<a class="paper-title" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
+        const safeUrl = safeHttpUrl(p.url) || (p.doi ? 'https://doi.org/' + cleanDoi(p.doi) : '');
+        const titleHtml = safeUrl
+          ? `<a class="paper-title" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a>`
           : `<span class="paper-title">${esc(p.title)}</span>`;
         const isOpen = openDrawers.has(p.id);
         const isSel = selectedIds.has(p.id);
@@ -5661,7 +6174,7 @@
           '<button type="button" class="act ghost sm" data-act="del">Delete</button>' +
           '</div>' +
           `<div class="paper-drawer"${isOpen ? '' : ' hidden'}>` +
-          (p.abstract ? `<p class="paper-abs"><strong>Abstract:</strong> ${esc(p.abstract)}</p>` : '<p class="paper-abs"><em>No abstract stored.</em></p>') +
+          (p.abstract ? `<p class="paper-abs"><strong>Abstract:</strong> ${esc(p.abstract)}</p>` : `<p class="paper-abs"><em>No abstract stored locally (copyright-safe metadata).</em>${p.doi ? ' <button type="button" class="act ghost sm" data-act="fetchAbs" style="margin-left:6px">Fetch abstract (OpenAlex / Crossref)</button>' : ''}</p>`) +
           '<div class="ext-grid">' +
           `<label>Material / System<input type="text" data-ext="system" value="${esc(ex.system)}" placeholder="e.g. LA-GG + HA + 5 mol% Ga-BG"></label>` +
           `<label>Cell Line / Model<input type="text" data-ext="cells" value="${esc(ex.cells)}" placeholder="e.g. Saos-2, MG-63, MC3T3-E1"></label>` +
@@ -5705,8 +6218,9 @@
           const ex = ensureExtract(p);
           const cat = catById(p.category);
           const st = (STATUS_META[p.readingStatus] || STATUS_META.to_read).label;
-          const studyHtml = p.url
-            ? `<a class="mat-study" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(shortStudyLabel(p))}</a>`
+          const safeUrl = safeHttpUrl(p.url) || (p.doi ? 'https://doi.org/' + cleanDoi(p.doi) : '');
+          const studyHtml = safeUrl
+            ? `<a class="mat-study" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">${esc(shortStudyLabel(p))}</a>`
             : `<span class="mat-study">${esc(shortStudyLabel(p))}</span>`;
           return `<tr data-pid="${esc(p.id)}">` +
             `<td>${studyHtml}<span class="mat-sub" title="${esc(p.title)}">${esc(p.title)}</span></td>` +
@@ -5944,7 +6458,7 @@
         const p = papers.find(x => x.id === tr.dataset.pid);
         if (!p) return;
         ensureExtract(p)[inp.dataset.mext] = inp.value;
-        savePapers();
+        savePapers('debounced');
         const filled = papers.filter(hasExtractData).length;
         $('r_viewMatrix').textContent = filled ? `Compare Matrix (${filled})` : 'Compare Matrix';
       });
@@ -6132,6 +6646,49 @@
           const c = formatCitation(p, style, idx);
           copyText(act === 'copyIn' ? c.inText : c.ref, $('r_libMsg'),
             act === 'copyIn' ? `Copied in-text citation: ${c.inText}` : `Copied ${style.toUpperCase()} reference.`);
+        } else if (act === 'fetchAbs') {
+          if (!p.doi) return;
+          btn.disabled = true;
+          btn.textContent = 'Fetching…';
+          (async () => {
+            const doi = cleanDoi(p.doi);
+            let absText = '';
+            try {
+              const oaResp = await fetch('https://api.openalex.org/works/https://doi.org/' + encodeURIComponent(doi));
+              if (oaResp.ok) {
+                const oa = await oaResp.json();
+                const inv = oa && oa.abstract_inverted_index;
+                if (inv && typeof inv === 'object') {
+                  const words = [];
+                  for (const [w, idxs] of Object.entries(inv)) {
+                    if (Array.isArray(idxs)) for (const posIdx of idxs) words[posIdx] = w;
+                  }
+                  absText = words.filter(Boolean).join(' ').trim();
+                }
+              }
+            } catch (_) { }
+            if (!absText) {
+              try {
+                const crResp = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi));
+                if (crResp.ok) {
+                  const cr = await crResp.json();
+                  const rawAbs = cr && cr.message && cr.message.abstract;
+                  if (rawAbs) absText = String(rawAbs).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                }
+              } catch (_) { }
+            }
+            if (absText) {
+              p.abstract = absText;
+              openDrawers.add(p.id);
+              savePapers();
+              renderResearch();
+              $('r_libMsg').textContent = 'Fetched abstract into your local browser library.';
+            } else {
+              btn.disabled = false;
+              btn.textContent = 'No open abstract found';
+              $('r_libMsg').textContent = 'Publisher does not expose an open abstract via OpenAlex or Crossref for ' + doi + '.';
+            }
+          })();
         } else if (act === 'del') {
           papers = papers.filter(x => x.id !== p.id);
           openDrawers.delete(p.id);
@@ -6172,7 +6729,7 @@
           const p = papers.find(x => x.id === card.dataset.pid);
           if (!p) return;
           ensureExtract(p)[extEl.dataset.ext] = extEl.value;
-          savePapers();
+          savePapers('debounced');
           const filled = papers.filter(hasExtractData).length;
           $('r_viewMatrix').textContent = filled ? `Compare Matrix (${filled})` : 'Compare Matrix';
           return;
@@ -6184,7 +6741,7 @@
         const p = papers.find(x => x.id === card.dataset.pid);
         if (!p) return;
         p.notes = el.value;
-        savePapers();
+        savePapers('debounced');
       });
 
       // Event delegation for notebook cards
@@ -6215,7 +6772,7 @@
         n.updated = new Date().toLocaleDateString();
         const tsEl = card.querySelector('.note-ts');
         if (tsEl) tsEl.textContent = 'Saved ' + n.updated;
-        saveNotes();
+        saveNotes('debounced');
       });
 
       $('r_addNoteBtn').addEventListener('click', () => {
@@ -6502,6 +7059,7 @@
                 restoredKeys++;
               }
             }
+            if (window.__WORKBENCH_CONSTANTS) window.__WORKBENCH_CONSTANTS.reloadCalib();
             loadAllResearchState();
             markBackedUp();
             renderResearch();
@@ -6580,6 +7138,278 @@
       renderResearch();
       renderNotes();
     }
+
+    // =========================================================================
+    // v5: Inverse Pareto Target Optimizer (Linked to Unified Constants & Lab Calib)
+    // =========================================================================
+    {
+      const $ = id => document.getElementById(id);
+      const WC = window.__WORKBENCH_CONSTANTS;
+      const TPMS_LUT = {"gyroid": {"poro": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "throat": [0.2708, 0.3031, 0.3379, 0.3697, 0.3942, 0.4263, 0.4644, 0.4921, 0.5256, 0.5538, 0.5967, 0.6339, 0.6719], "wall": [0.5256, 0.4921, 0.4644, 0.4263, 0.3942, 0.3697, 0.3379, 0.3031, 0.2708, 0.2421, 0.2009, 0.1612, 0.1241]}, "gsheet": {"poro": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "throat": [0.1612, 0.1719, 0.2009, 0.2182, 0.2421, 0.2568, 0.2708, 0.2906, 0.3031, 0.3209, 0.3379, 0.3488, 0.3697], "wall": [0.2344, 0.2097, 0.1917, 0.1612, 0.1612, 0.1241, 0.1241, 0.1094, 0.0728, 0.0728, 0.0469, 0.0469, 0.0469]}, "diamond": {"poro": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "throat": [0.1917, 0.2097, 0.2421, 0.2708, 0.2906, 0.3209, 0.3434, 0.3697, 0.3942, 0.4394, 0.4437, 0.496, 0.522], "wall": [0.3942, 0.3697, 0.3434, 0.3209, 0.2906, 0.2708, 0.2421, 0.2097, 0.1917, 0.1612, 0.1241, 0.0728, 0.0469]}, "schwarzp": {"poro": [0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9], "throat": [0.2097, 0.2639, 0.3209, 0.3797, 0.4263, 0.4725, 0.5147, 0.5606, 0.6031, 0.6488, 0.6915, 0.737, 0.8252], "wall": [0.6031, 0.5606, 0.5147, 0.4725, 0.4263, 0.3797, 0.3209, 0.2639, 0.2097, 0.1241, 0.0, 0.0, 0.0]}};
+
+      function interpLut(kind, poroFrac) {
+        const entry = TPMS_LUT[kind];
+        if (!entry) return { throat: 0.45, wall: 0.32 };
+        const ps = entry.poro, n = ps.length;
+        if (poroFrac <= ps[0]) return { throat: entry.throat[0], wall: entry.wall[0] };
+        if (poroFrac >= ps[n - 1]) return { throat: entry.throat[n - 1], wall: entry.wall[n - 1] };
+        const f = (poroFrac - ps[0]) / 0.05;
+        const i = Math.min(n - 2, Math.max(0, Math.floor(f)));
+        const t = f - i;
+        return {
+          throat: entry.throat[i] * (1 - t) + entry.throat[i + 1] * t,
+          wall: entry.wall[i] * (1 - t) + entry.wall[i + 1] * t
+        };
+      }
+
+      let chartMeta = null;
+
+      function applyCandidate(cand) {
+        if (!cand) return;
+        const meta = WC.getTopologyParams(cand.kind, $('mat').value, parseFloat($('nozzle').value) || 0.4);
+        $('kind').value = cand.kind;
+        if ($('gradeMode')) $('gradeMode').value = 'off';
+        if (cand.kind === 'logpile') {
+          $('strut').value = cand.strut.toFixed(2);
+          $('pore').value = cand.poreMm.toFixed(2);
+          $('layer').value = (cand.strut * 0.80).toFixed(2);
+        } else {
+          $('cell').value = cand.cell.toFixed(2);
+          $('poro').value = String(Math.round(cand.poro * 100));
+        }
+        $('kind').dispatchEvent(new Event('change'));
+        if (cand.kind === 'logpile') $('pore').dispatchEvent(new Event('input'));
+        else $('cell').dispatchEvent(new Event('input'));
+        if ($('msg')) $('msg').textContent = `Applied Pareto candidate: ${meta.name} (${Math.round(cand.poro * 100)}% por, ${Math.round(cand.throatUm)} µm throat, ~${Math.round(cand.E)} MPa).`;
+      }
+
+      function runParetoSweep() {
+        if (!$('opt_svg') || !$('opt_targetE')) return;
+        const targetE = Math.max(1, parseFloat($('opt_targetE').value) || 120);
+        const minPoreUm = Math.max(50, parseFloat($('opt_minPore').value) || 400);
+        const noz = parseFloat($('nozzle').value) || 0.4;
+        const dia = parseFloat($('dia').value) || 15.1;
+        const ring = Math.max(0, parseFloat($('ring').value) || 0);
+        const innerSpan = Math.max(2.0, dia - 2 * ring);
+        const matKey = $('mat').value || 'pla_nat';
+        const Es = (WC.POLYMERS[matKey] || WC.POLYMERS.pla_nat).Es;
+
+        const feasible = [];
+        const rejected = [];
+
+        for (const kind of ['gyroid', 'diamond', 'gsheet', 'schwarzp']) {
+          const gp = WC.getTopologyParams(kind, matKey, noz);
+          for (let porPct = 34; porPct <= 84; porPct += 2) {
+            const poro = porPct / 100;
+            const u = interpLut(kind, poro);
+            if (u.wall <= 0.01 || u.throat <= 0.01) continue;
+            const E = Es * gp.cE * Math.pow(1 - poro, gp.mE);
+            for (let cell = 0.6; cell <= 4.21; cell += 0.2) {
+              if (innerSpan / cell < 2.2) continue;
+              const wallMm = u.wall * cell;
+              const throatMm = u.throat * cell;
+              const throatUm = throatMm * 1000;
+              const okPrint = wallMm >= noz * 0.98 && throatMm >= noz * 0.75;
+              const okBio = throatUm >= minPoreUm;
+              const cand = { kind, poro, cell: +cell.toFixed(2), E, throatUm, wallUm: wallMm * 1000, ok: okPrint && okBio };
+              if (cand.ok) feasible.push(cand);
+              else if (porPct % 4 === 0 && Math.round(cell * 10) % 4 === 0) rejected.push(cand);
+            }
+          }
+        }
+
+        const gpLp = WC.getTopologyParams('logpile', matKey, noz);
+        for (const strut of [noz, +(noz * 1.25).toFixed(2), +(noz * 1.5).toFixed(2)]) {
+          for (let poreMm = Math.max(noz * 0.6, 0.2); poreMm <= 1.8; poreMm += 0.12) {
+            if (innerSpan / (strut + poreMm) < 2.2) continue;
+            const poro = poreMm / (strut + poreMm);
+            if (poro < 0.32 || poro > 0.85) continue;
+            const E = Es * gpLp.cE * Math.pow(1 - poro, gpLp.mE);
+            const throatUm = poreMm * 1000;
+            const ok = strut >= noz * 0.98 && throatUm >= minPoreUm;
+            const cand = { kind: 'logpile', poro, strut, poreMm: +poreMm.toFixed(2), cell: +(strut + poreMm).toFixed(2), E, throatUm, wallUm: strut * 1000, ok };
+            if (ok) feasible.push(cand);
+            else rejected.push(cand);
+          }
+        }
+
+        for (const c of feasible) {
+          const relErrE = Math.abs(c.E - targetE) / Math.max(10, targetE);
+          const poreBonus = Math.min(0.25, (c.throatUm - minPoreUm) / 4000);
+          c.score = relErrE - poreBonus * 0.25;
+        }
+        feasible.sort((a, b) => a.score - b.score);
+
+        const byE = [...feasible].sort((a, b) => b.E - a.E);
+        const frontier = [];
+        let maxThroatSeen = -1;
+        for (const c of byE) {
+          if (c.throatUm > maxThroatSeen + 2) {
+            frontier.push(c);
+            maxThroatSeen = c.throatUm;
+          }
+        }
+        frontier.reverse();
+
+        const top3 = [];
+        const seenKeys = new Set();
+        for (const c of feasible) {
+          const k = c.kind + '|' + Math.round(c.poro * 20);
+          if (seenKeys.has(k)) continue;
+          seenKeys.add(k);
+          top3.push(c);
+          if (top3.length === 3) break;
+        }
+
+        renderParetoSvg(feasible, rejected, frontier, top3[0] || null, targetE, minPoreUm);
+        renderParetoCards(top3, noz, matKey, targetE, minPoreUm);
+      }
+
+      function renderParetoSvg(feasible, rejected, frontier, best, targetE, minPoreUm) {
+        const W = 680, H = 225, L = 56, R = 22, T = 18, B = 36, pw = W - L - R, ph = H - T - B;
+        const all = feasible.concat(rejected);
+        const maxE = Math.max(targetE * 1.4, 520, ...all.slice(0, 250).map(c => c.E));
+        const maxP = Math.max(minPoreUm * 1.6, 1200, ...feasible.slice(0, 150).map(c => c.throatUm));
+        const xOf = e => L + (Math.min(maxE, Math.max(0, e)) / maxE) * pw;
+        const yOf = p => T + ph - (Math.min(maxP, Math.max(0, p)) / maxP) * ph;
+
+        let s = '';
+        const xTb1 = xOf(50), xTb2 = xOf(Math.min(500, maxE));
+        if (xTb2 > xTb1) {
+          s += `<rect x="${xTb1.toFixed(1)}" y="${T}" width="${(xTb2 - xTb1).toFixed(1)}" height="${ph}" fill="#1f6f4a" fill-opacity="0.09"/>`;
+          s += `<text x="${((xTb1 + xTb2) / 2).toFixed(1)}" y="${T + 12}" text-anchor="middle" font-size="10" fill="var(--ok)" font-weight="600">Trabecular Bone Band (50–500 MPa)</text>`;
+        }
+
+        for (let i = 0; i <= 4; i++) {
+          const pv = (maxP * i) / 4, yy = yOf(pv);
+          s += `<line x1="${L}" y1="${yy.toFixed(1)}" x2="${W - R}" y2="${yy.toFixed(1)}" stroke="var(--line)" stroke-width="1"/>`;
+          s += `<text x="${L - 6}" y="${(yy + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--mute)" font-family="IBM Plex Mono,monospace">${Math.round(pv)}</text>`;
+        }
+        for (let i = 0; i <= 5; i++) {
+          const ev = (maxE * i) / 5, xx = xOf(ev);
+          s += `<text x="${xx.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="10" fill="var(--mute)" font-family="IBM Plex Mono,monospace">${Math.round(ev)}</text>`;
+        }
+
+        const yGate = yOf(minPoreUm), xTarg = xOf(targetE);
+        s += `<line x1="${L}" y1="${yGate.toFixed(1)}" x2="${W - R}" y2="${yGate.toFixed(1)}" stroke="var(--info)" stroke-dasharray="4,3" stroke-width="1.3"/>`;
+        s += `<text x="${W - R - 4}" y="${Math.max(T + 11, yGate - 4).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--info)" font-weight="600">Min throat ${Math.round(minPoreUm)} µm</text>`;
+        s += `<line x1="${xTarg.toFixed(1)}" y1="${T}" x2="${xTarg.toFixed(1)}" y2="${T + ph}" stroke="var(--acc)" stroke-dasharray="4,3" stroke-width="1.4"/>`;
+        s += `<text x="${Math.min(W - R - 38, Math.max(L + 38, xTarg)).toFixed(1)}" y="${T + ph - 5}" text-anchor="middle" font-size="10" fill="var(--acc)" font-weight="600">Target ${Math.round(targetE)} MPa</text>`;
+
+        for (let i = 0; i < rejected.length; i += 2) {
+          const c = rejected[i];
+          s += `<circle cx="${xOf(c.E).toFixed(1)}" cy="${yOf(c.throatUm).toFixed(1)}" r="2.2" fill="#9ca3af" fill-opacity="0.32"/>`;
+        }
+
+        const plotted = [];
+        const keepSet = new Set([...feasible.slice(0, 90), ...frontier]);
+        for (let i = 0; i < feasible.length; i++) {
+          if (i % 3 === 0 || keepSet.has(feasible[i])) plotted.push(feasible[i]);
+        }
+        for (const c of plotted) {
+          const col = WC.getTopologyParams(c.kind).color;
+          s += `<circle cx="${xOf(c.E).toFixed(1)}" cy="${yOf(c.throatUm).toFixed(1)}" r="3.2" fill="${col}" fill-opacity="0.78"/>`;
+        }
+
+        if (frontier.length >= 2) {
+          const pts = frontier.map((c, i) => (i ? 'L' : 'M') + xOf(c.E).toFixed(1) + ',' + yOf(c.throatUm).toFixed(1)).join(' ');
+          s += `<path d="${pts}" fill="none" stroke="var(--ink)" stroke-opacity="0.55" stroke-width="1.8" stroke-dasharray="3,2"/>`;
+        }
+
+        if (best) {
+          const bx = xOf(best.E), by = yOf(best.throatUm);
+          s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7.5" fill="none" stroke="var(--acc)" stroke-width="2.2"/>`;
+          s += `<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="4.2" fill="${WC.getTopologyParams(best.kind).color}" stroke="var(--panel)" stroke-width="1.5"/>`;
+        }
+
+        s += `<circle id="opt_xhair" cx="0" cy="0" r="6" fill="none" stroke="var(--ink)" stroke-width="1.8" visibility="hidden"/>`;
+        s += `<text x="14" y="${T + ph / 2}" transform="rotate(-90 14 ${T + ph / 2})" text-anchor="middle" font-size="10.5" fill="var(--mute)" font-weight="600">Pore Throat (µm)</text>`;
+        s += `<text x="${L + pw / 2}" y="${H - 2}" text-anchor="middle" font-size="10.5" fill="var(--mute)">Gibson–Ashby Axial Modulus E* (MPa) · dashed curve = Pareto frontier</text>`;
+
+        $('opt_svg').innerHTML = s;
+        chartMeta = { W, H, L, R, T, B, pw, ph, maxE, maxP, plotted };
+      }
+
+      function renderParetoCards(top3, noz, matKey, targetE, minPoreUm) {
+        const el = $('opt_recs');
+        if (!el) return;
+        if (!top3.length) {
+          const tip = matKey === 'pcl_med' && targetE > 90
+            ? 'Medical PCL has a soft bulk modulus (380 MPa). Lower Target E* below ~75 MPa or switch filament to PLA / PETG.'
+            : `No printable lattice meets both ${Math.round(targetE)} MPa and ≥${Math.round(minPoreUm)} µm pores on a ${noz} mm nozzle. Try switching to a 0.2 mm nozzle or easing Target E*.`;
+          el.innerHTML = `<div class="pareto-card" style="grid-column:1/-1;color:var(--warn)"><strong>0 feasible candidates found.</strong> ${tip}</div>`;
+          return;
+        }
+        el.innerHTML = top3.map((c, idx) => {
+          const meta = WC.getTopologyParams(c.kind, matKey, noz);
+          const dimTxt = c.kind === 'logpile'
+            ? `strut ${c.strut.toFixed(2)} mm · gap ${c.poreMm.toFixed(2)} mm`
+            : `cell ${c.cell.toFixed(1)} mm · ${Math.round(c.poro * 100)}% por`;
+          const calTag = meta.calibrated ? ' · Calibrated' : '';
+          return `<div class="pareto-card${idx === 0 ? ' best' : ''}">` +
+            `<div>` +
+            `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px">` +
+            `<strong><i class="pareto-dot" style="background:${meta.color}"></i>${idx === 0 ? '★ #1 ' : '#' + (idx + 1) + ' '}${meta.name}</strong>` +
+            `<span class="num" style="font-weight:600;color:var(--acc)">${Math.round(c.E)} MPa</span>` +
+            `</div>` +
+            `<div class="num" style="font-size:11.5px;color:var(--mute);margin-top:2px">${dimTxt}${calTag}</div>` +
+            `<div class="num" style="font-size:11.5px;margin-top:3px">Throat: <strong>${Math.round(c.throatUm)} µm</strong> · Min wall: <strong>${Math.round(c.wallUm)} µm</strong></div>` +
+            `</div>` +
+            `<button type="button" class="act ${idx === 0 ? '' : 'ghost '}sm" data-optidx="${idx}">Apply to 3D Scaffold</button>` +
+            `</div>`;
+        }).join('');
+
+        el.querySelectorAll('[data-optidx]').forEach(btn => {
+          btn.addEventListener('click', () => applyCandidate(top3[Number(btn.dataset.optidx)]));
+        });
+      }
+
+      function nearestPlotted(e) {
+        if (!chartMeta || !chartMeta.plotted.length) return null;
+        const m = chartMeta, rect = $('opt_svg').getBoundingClientRect();
+        const sx = (e.clientX - rect.left) / rect.width * m.W;
+        const sy = (e.clientY - rect.top) / rect.height * m.H;
+        let best = null, bestD2 = 400;
+        for (const c of m.plotted) {
+          const cx = m.L + (Math.min(m.maxE, c.E) / m.maxE) * m.pw;
+          const cy = m.T + m.ph - (Math.min(m.maxP, c.throatUm) / m.maxP) * m.ph;
+          const d2 = (cx - sx) ** 2 + (cy - sy) ** 2;
+          if (d2 < bestD2) { bestD2 = d2; best = { c, cx, cy }; }
+        }
+        return best;
+      }
+
+      if ($('opt_svg')) {
+        $('opt_svg').addEventListener('mousemove', e => {
+          const hit = nearestPlotted(e);
+          const xh = $('opt_xhair');
+          if (!hit) { if (xh) xh.setAttribute('visibility', 'hidden'); return; }
+          if (xh) { xh.setAttribute('cx', hit.cx.toFixed(1)); xh.setAttribute('cy', hit.cy.toFixed(1)); xh.setAttribute('visibility', 'visible'); }
+          const c = hit.c;
+          const meta = WC.getTopologyParams(c.kind, $('mat').value, parseFloat($('nozzle').value) || 0.4);
+          const spec = c.kind === 'logpile' ? `strut ${c.strut} mm` : `cell ${c.cell} mm, ${Math.round(c.poro * 100)}% por`;
+          $('opt_hover').innerHTML = `<span><strong>${meta.name}</strong> (${spec}) → <strong>${Math.round(c.E)} MPa</strong></span><span>Throat <strong>${Math.round(c.throatUm)} µm</strong> · Wall <strong>${Math.round(c.wallUm)} µm</strong> (click to apply)</span>`;
+        });
+        $('opt_svg').addEventListener('mouseleave', () => {
+          const xh = $('opt_xhair'); if (xh) xh.setAttribute('visibility', 'hidden');
+        });
+        $('opt_svg').addEventListener('click', e => {
+          const hit = nearestPlotted(e);
+          if (hit) applyCandidate(hit.c);
+        });
+      }
+
+      for (const id of ['opt_targetE', 'opt_minPore']) {
+        if ($(id)) $(id).addEventListener('input', () => {
+          if (window.__saveLatticeSettings) window.__saveLatticeSettings();
+          runParetoSweep();
+        });
+      }
+
+      window.__updateParetoOptimizer = runParetoSweep;
+      setTimeout(runParetoSweep, 60);
+    }
+
   </script>
 </body>
 
